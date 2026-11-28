@@ -1,0 +1,53 @@
+.chat-demo-container {
+    width: 100%
+}
+
+/*BeginHide*/ ::deep /*EndHide*/.demo-chat {
+    width: 100%;
+    height: 400px;
+}
+
+    /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message {
+        padding: 9px 15px;
+        border: 1px solid;
+        border-radius: 8px;
+        font-family: monospace;
+    }
+
+    /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-ai-label {
+        display: block;
+        width: 103px;
+        height: 20px;
+        margin-bottom: 8px;
+    }
+
+        /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-assistant-message {
+            border-color: var(--dxds-color-bg-inverted, black);
+            border-start-start-radius: 0;
+            width: 100%;
+            align-self: self-start;
+        }
+
+        .theme-blazing-dark .chat-demo-container /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-assistant-message {
+            border-color: var(--dxds-color-bg-inverted, white);
+        }
+
+        /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-user-message {
+            border-color: transparent;
+            border-start-end-radius: 0;
+            background-color: var(--dxds-color-bg-inverted, black);
+            color: var(--dxds-color-content-inverted, white);
+            align-self: self-end;
+        }
+
+        .theme-blazing-dark .chat-demo-container /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-user-message {
+            background-color: var(--dxds-color-bg-inverted, white);
+            color: var(--dxds-color-content-on-color, black);
+        }
+
+        /*BeginHide*/ ::deep /*EndHide*/.demo-chat .demo-chat-message.demo-error-message {
+            border-color: transparent;
+            background-color: rgb(255, 183, 194);
+            color: black;
+            align-self: center;
+        }

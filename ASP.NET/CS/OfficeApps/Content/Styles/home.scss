@@ -1,0 +1,192 @@
+﻿@import "./_common.scss";
+
+$mainContainerMaxWidth: 827px;
+
+.app-header-toolbar
+{
+    border: none;
+}
+
+.app-content
+{
+    background-color: #f3f3f3;
+
+    width: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* smooth scrolling for iOS */
+}
+
+.title
+{
+    text-decoration: none;
+    padding: 0 20px;
+    color: #fff;
+    @include demoFont(18px, $appContentToolbarHeight);
+}
+
+.info
+{
+    background-color: #db6307;
+    text-align: center;
+    font-size: 0;
+
+    .search-wrapper
+    {
+        display: none;
+        box-sizing: border-box;
+        max-width: $mainContainerMaxWidth;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px 7px 7px;
+    }
+
+    .apps-selector-menu-wrapper
+    {
+        display: inline-block;
+        padding: 20px 7px 20px;
+    }
+
+    .apps-selector-menu
+    {
+        text-align: center;
+        background: none;
+
+        .menu-item
+        {
+            min-width: 100px !important; /* TODO: workaround */
+            margin: 1px;
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.15);
+            text-align: center;
+            @include demoFont(12px);
+
+            > *
+            {
+                padding-top: 25px !important;
+            }
+
+            img
+            {
+                margin-right: 0 !important;
+            }
+
+            &.buy, &.trial
+            {
+                display: none;
+            }
+
+            @media (min-width: $minDesktopLayoutWidth)
+            {
+                &.buy, &.trial
+                {
+                    display: block;
+                }
+            }
+
+            a
+            {
+                box-sizing: border-box;
+                height: 100%;
+
+                span
+                {
+                    margin-top: 14px;
+                    letter-spacing: 0.1px;
+                    white-space: normal;
+                }
+            }
+        }
+
+        .menu-item-selected
+        {
+            background-color: #f87c1d;
+        }
+
+        .menu-separator
+        {
+            display: none;
+        }
+    }
+}
+
+.last-documents
+{
+    background-color: #f3f3f3;
+    box-sizing: border-box;
+
+    .file-manager
+    {
+        max-width: $mainContainerMaxWidth;
+        margin: 0 auto;
+        box-sizing: border-box;
+        padding: 32px 7px 7px;
+        background-color: #f3f3f3;
+
+        @media (min-width: $minDesktopLayoutWidth)
+        {
+            padding-bottom: 32px;
+        }
+
+        > *
+        {
+            padding: 0 12px;
+            border: none;
+            box-shadow: 0px 2px 8px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .files-header
+        {
+            color: #666;
+            padding-bottom: 38px;
+            @include demoFont(18px);
+        }
+
+        .last-date-header
+        {
+            color: #666;
+            vertical-align: bottom;
+            @include demoFont(11px);
+        }
+
+        .last-date-header, .last-date-cell
+        {
+            text-align: right;
+        }
+
+        .file-manager-header, .file-manager-cell
+        {
+            border: none;
+            border-bottom: 1px solid #eaeaea !important;
+        }
+
+        .focused-row, .focused-row.hover-row
+        {
+            background-color: $focusedRowColor;
+            color: #444;
+        }
+
+        .file-manager-cell
+        {
+            padding-top: 11px;
+
+            .fm-location
+            {
+                padding-top: 3px;
+                display: block;
+                color: #999;
+                line-height: 1 !important;
+                @include demoFont(12px);
+            }
+        }
+
+        .dxsplLCC
+        {
+            overflow-x: hidden !important;
+        }
+        /* TODO: css system class */
+        .dxgvHSDC, .dxgvCSD
+        {
+            border: none;
+        }
+    }
+}

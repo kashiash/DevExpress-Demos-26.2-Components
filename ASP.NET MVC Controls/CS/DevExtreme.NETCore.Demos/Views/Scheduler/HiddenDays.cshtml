@@ -1,0 +1,90 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.Appointment>
+
+@{
+    var visibleDays = new[] {
+        new { Index = 0, Text = "Sunday", Visible = true },
+        new { Index = 1, Text = "Monday", Visible = true },
+        new { Index = 2, Text = "Tuesday", Visible = true },
+        new { Index = 3, Text = "Wednesday", Visible = false },
+        new { Index = 4, Text = "Thursday", Visible = true },
+        new { Index = 5, Text = "Friday", Visible = false },
+        new { Index = 6, Text = "Saturday", Visible = true }
+    };
+}
+
+<div class="hidden-days-demo">
+    <div class="scheduler-container">
+        @(Html.DevExtreme().Scheduler()
+            .ID("scheduler")
+            .DataSource(Model, "AppointmentId")
+            .TimeZone("America/Los_Angeles")
+            .Views(views => {
+                views.Add().Type(SchedulerViewType.Week);
+                views.Add().Type(SchedulerViewType.WorkWeek);
+                views.Add().Type(SchedulerViewType.Month);
+                views.Add().Type(SchedulerViewType.TimelineWeek);
+                views.Add().Type(SchedulerViewType.Agenda);
+            })
+            .CurrentView(SchedulerViewType.Week)
+            .CurrentDate(new DateTime(2021, 4, 26))
+            .StartDayHour(9)
+            .Height(730)
+            .TextExpr("Text")
+            .StartDateExpr("StartDate")
+            .EndDateExpr("EndDate")
+            .AllDayExpr("AllDay")
+            .HiddenWeekDays(new[] { DayOfWeek.Wednesday, DayOfWeek.Friday })
+        )
+    </div>
+
+    <div class="options">
+        <div class="caption">Visible Week Days</div>
+        @foreach(var day in visibleDays) {
+            <div class="option" data-day-index="@day.Index">
+                @(Html.DevExtreme().CheckBox()
+                    .Value(day.Visible)
+                    .Text(day.Text)
+                    .OnValueChanged("onDayToggle")
+                )
+            </div>
+        }
+        <div class="validation-message">
+            The hiddenWeekDays option cannot hide all days of the week. At least one day must remain visible.
+        </div>
+    </div>
+</div>
+
+<script>
+    const allDays = [0, 1, 2, 3, 4, 5, 6];
+    let visibleDays = [0, 1, 2, 4, 6];
+
+    function getScheduler() {
+        return $("#scheduler").dxScheduler("instance");
+    }
+
+    function applyHiddenWeekDays() {
+        const hiddenWeekDays = allDays.filter((day) => visibleDays.indexOf(day) === -1);
+        $(".hidden-days-demo").toggleClass("is-invalid", visibleDays.length === 0);
+        getScheduler().option("hiddenWeekDays", hiddenWeekDays);
+    }
+
+    function onDayToggle(e) {
+        const dayIndex = Number($(e.element).closest(".option").data("dayIndex"));
+        const visibleDayIndex = visibleDays.indexOf(dayIndex);
+
+        if(e.value && visibleDayIndex === -1) {
+            visibleDays.push(dayIndex);
+            visibleDays.sort((left, right) => left - right);
+        }
+
+        if(!e.value && visibleDayIndex > -1) {
+            visibleDays.splice(visibleDayIndex, 1);
+        }
+
+        applyHiddenWeekDays();
+    }
+
+    $(function() {
+        applyHiddenWeekDays();
+    });
+</script>

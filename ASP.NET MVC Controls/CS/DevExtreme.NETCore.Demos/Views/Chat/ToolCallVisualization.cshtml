@@ -1,0 +1,491 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+
+@section ExternalDependencies {
+    <script type="module">
+        import { AzureOpenAI } from "https://esm.sh/openai@7.5.0";
+
+        window.AzureOpenAI = AzureOpenAI;
+    </script>
+}
+
+<div class="demo-container">
+    <div class="ai-chat-card">
+        @(Html.DevExtreme().Toolbar()
+            .ID("dx-ai-chat-toolbar")
+            .Items(items => {
+                items.Add()
+                    .Location(ToolbarItemLocation.Before)
+                    .Text("AI Assistant")
+                    .CssClass("ai-chat-title");
+
+                items.Add()
+                    .Location(ToolbarItemLocation.After)
+                    .Widget(w => w
+                        .Button()
+                        .Icon("clearhistory")
+                        .StylingMode(ButtonStylingMode.Text)
+                        .Hint("Clear chat")
+                        .OnClick("onClearButtonClick")
+                    );
+            })
+            .OnInitialized("toolbarInitialized")
+        )
+        @(Html.DevExtreme().Chat()
+            .ID("dx-ai-chat")
+            .Height(710)
+            .User(user => user.Id(Model.CurrentUser.Id))
+            .DataSource(new JS("dataSource"))
+            .ReloadOnChange(false)
+            .ShowAvatar(true)
+            .ShowDayHeaders(false)
+            .SpeechToTextEnabled(true)
+            .ToolCallOptions(options => options.ExpandAll(false))
+            .OnMessageEntered("onMessageEntered")
+            .OnInitialized("chatInitialized")
+            .EmptyViewTemplate(new JS("emptyViewTemplate"))
+        )
+    </div>
+
+    <div class="options">
+        <div class="caption">Options</div>
+
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .Value(false)
+                .Text("Expand all tool calls")
+                .OnValueChanged("expandAllValueChanged")
+            )
+        </div>
+    </div>
+</div>
+
+<script>
+    var instance;
+    var toolbar;
+    var store = [];
+    var isProcessing = false;
+
+    DevExpress.localization.loadMessages({
+        en: {
+            "dxChat-emptyListMessage": "Chat is Empty",
+            "dxChat-emptyListPrompt": "Click a tile below to call a function.",
+            "dxChat-textareaPlaceholder": "Ask AI Assistant...",
+        },
+    });
+
+    var deployment = "demo-mini";
+    var apiVersion = "2024-02-01";
+    var endpoint = "https://public-api.devexpress.com/demo-openai";
+    var apiKey = "DEMO";
+    var ALERT_TIMEOUT = 1000 * 60;
+    var MAX_TOOL_ROUNDS = 3;
+    var TOOL_DELAY = 700;
+    var TOOL_ERROR_TEXT = "Failed to execute the tool";
+
+    var user = { id: "@Model.CurrentUser.Id" };
+    var assistant = {
+        id: "assistant",
+        name: "AI Assistant",
+        avatarUrl: "@Url.Content("~/images/Chat/ai-assistant-avatar.svg")",
+    };
+
+    var suggestionCards = [
+        {
+            title: "Single Tool",
+            description: "Find out the current time in Barcelona and Los Angeles offices.",
+            prompt: "Check the current time in Barcelona, Spain and Los Angeles, US.",
+        },
+        {
+            title: "Multiple Tools",
+            description: "Check the current weather and time in Barcelona. Look up USD-to-EUR exchange rate.",
+            prompt: "Check the current weather conditions in Barcelona, Spain, the current time in Barcelona, Spain, and the exchange rate from USD to EUR.",
+        },
+        {
+            title: "Error State",
+            description: "Check the weather in London and Atlantis. The request for Atlantis fails.",
+            prompt: "Check the current weather conditions in London, UK and in Atlantis, Atlantis.",
+        },
+    ];
+
+    var SYSTEM_PROMPT = `
+    You are a helpful assistant.
+    Use the tools to answer questions about the weather, the current time in offices, and exchange rates.
+    Always call a tool instead of guessing.
+    Pass the country as a short name (such as UK or US), cities without the country, and currencies as ISO codes.
+    When a question needs several tools, call all of them at once.
+    If a tool fails, say so briefly.
+    Keep answers short.
+    `;
+
+    var tools = [
+        {
+            type: "function",
+            function: {
+                name: "getWeather",
+                description: "Get the current weather for a city",
+                parameters: {
+                    type: "object",
+                    properties: {
+                        country: { type: "string", description: "The short country name, such as UK or US" },
+                        city: { type: "string", description: "The city name" },
+                    },
+                    required: ["country", "city"],
+                },
+            },
+        },
+        {
+            type: "function",
+            function: {
+                name: "getCurrentTime",
+                description: "Get the current local time in the offices of one or several cities",
+                parameters: {
+                    type: "object",
+                    properties: {
+                        locations: { type: "array", items: { type: "string" }, description: "City names without the country, such as Barcelona" },
+                    },
+                    required: ["locations"],
+                },
+            },
+        },
+        {
+            type: "function",
+            function: {
+                name: "getExchangeRate",
+                description: "Get the exchange rate between two currencies",
+                parameters: {
+                    type: "object",
+                    properties: {
+                        fromCurrency: { type: "string", description: "The ISO code of the source currency" },
+                        toCurrency: { type: "string", description: "The ISO code of the target currency" },
+                    },
+                    required: ["fromCurrency", "toCurrency"],
+                },
+            },
+        },
+    ];
+
+    var weatherByCity = {
+        "london": "15°C (59°F)",
+        "barcelona": "21°C (70°F)",
+        "los angeles": "24°C (75°F)",
+        "new york": "12°C (54°F)",
+    };
+    var timeByCity = {
+        "london": "09:18 (UTC+00:00) Greenwich Mean Time",
+        "barcelona": "10:18 (UTC+01:00) Central European Time",
+        "los angeles": "01:18 (UTC−08:00) Pacific Time (US & Canada)",
+        "new york": "04:18 (UTC−05:00) Eastern Time (US & Canada)",
+    };
+    var dollarRates = {
+        USD: 1,
+        EUR: 0.92,
+        GBP: 0.79,
+        JPY: 149.5,
+    };
+
+    var toolImplementations = {
+        getWeather: ({ city }) => {
+            const weather = weatherByCity[String(city).toLowerCase()];
+
+            if (!weather) {
+                throw new Error(TOOL_ERROR_TEXT);
+            }
+
+            return weather;
+        },
+        getCurrentTime: ({ locations }) => (locations ?? [])
+            .map((location) => `${location}: ${timeByCity[String(location).toLowerCase()] ?? "unknown time zone"}`)
+            .join("\n"),
+        getExchangeRate: ({ fromCurrency, toCurrency }) => {
+            const from = dollarRates[String(fromCurrency).toUpperCase()];
+            const to = dollarRates[String(toCurrency).toUpperCase()];
+
+            if (!from || !to) {
+                throw new Error(TOOL_ERROR_TEXT);
+            }
+
+            const rate = Math.round((to / from) * 10000) / 10000;
+
+            return `1 ${String(fromCurrency).toUpperCase()} = ${rate} ${String(toCurrency).toUpperCase()}`;
+        },
+    };
+
+    var messages = [
+        { role: "system", content: SYSTEM_PROMPT },
+    ];
+    var chatService;
+
+    function chatInitialized({ component }) {
+        instance = component;
+    }
+
+    function toolbarInitialized({ component }) {
+        toolbar = component;
+    }
+
+    $(() => {
+        chatService = new AzureOpenAI({
+            dangerouslyAllowBrowser: true,
+            deployment,
+            endpoint,
+            apiVersion,
+            apiKey,
+        });
+    });
+
+    function wait(delay) {
+        return new Promise((resolve) => {
+            setTimeout(resolve, delay);
+        });
+    }
+
+    async function requestModel(messageList) {
+        const params = {
+            messages: messageList,
+            model: deployment,
+            tools,
+            tool_choice: "auto",
+            max_completion_tokens: 1000,
+            temperature: 0.7,
+        };
+
+        const response = await chatService.chat.completions.create(params, { maxRetries: 0 });
+
+        return response.choices[0].message;
+    }
+
+    async function runTool(call) {
+        const { name } = call.function;
+        let args = {};
+
+        try {
+            args = JSON.parse(call.function.arguments || "{}");
+        } catch {
+            return {
+                name, arguments: {}, status: "error", result: "Invalid tool arguments",
+            };
+        }
+
+        await wait(TOOL_DELAY);
+
+        try {
+            const implementation = toolImplementations[name];
+
+            if (!implementation) {
+                throw new Error(TOOL_ERROR_TEXT);
+            }
+
+            const value = implementation(args);
+            const result = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+
+            return {
+                name, arguments: args, status: "success", result,
+            };
+        } catch (err) {
+            return {
+                name, arguments: args, status: "error", result: err.message,
+            };
+        }
+    }
+
+    async function getAIResponse(messageList, toolCalls = [], round = 0) {
+        const answer = await requestModel(messageList);
+        const calls = (answer.tool_calls ?? []).filter(({ type }) => type === "function");
+
+        if (!calls.length) {
+            return { text: answer.content ?? "", toolCalls };
+        }
+
+        if (round === MAX_TOOL_ROUNDS) {
+            throw new Error("The model requested too many tool calls. Try rephrasing your request.");
+        }
+
+        messageList.push({
+            role: "assistant",
+            content: answer.content,
+            tool_calls: calls,
+        });
+
+        const results = await Promise.all(calls.map(runTool));
+
+        results.forEach((result, index) => {
+            messageList.push({
+                role: "tool",
+                tool_call_id: calls[index].id,
+                content: result.status === "error" ? `Error: ${result.result}` : result.result,
+            });
+        });
+
+        return getAIResponse(messageList, [...toolCalls, ...results], round + 1);
+    }
+
+    function getErrorMessage(err) {
+        if (err instanceof Error) return err.message;
+        if (typeof err === "string") return err;
+        return "Unknown error";
+    }
+
+    function alertError(message) {
+        instance.option({
+            alerts: [{
+                message,
+            }],
+        });
+
+        setTimeout(() => {
+            instance.option({ alerts: [] });
+        }, ALERT_TIMEOUT);
+    }
+
+    function toggleDisabledState(disabled, event) {
+        instance.option("disabled", disabled);
+        toolbar.option("items[1].options.disabled", disabled);
+
+        if (disabled) {
+            event?.target.blur();
+        } else {
+            event?.target.focus();
+        }
+    }
+
+    async function processMessageSending(message, event) {
+        isProcessing = true;
+        toggleDisabledState(true, event);
+
+        const historyLength = messages.length;
+
+        messages.push({ role: "user", content: message.text });
+        instance.option({ typingUsers: [assistant] });
+
+        try {
+            const { text, toolCalls } = await getAIResponse(messages);
+
+            instance.option({ typingUsers: [] });
+
+            messages.push({ role: "assistant", content: text });
+
+            renderAssistantMessage(text, toolCalls);
+        } catch (err) {
+            instance.option({ typingUsers: [] });
+            messages.length = historyLength;
+            alertError(getErrorMessage(err));
+        } finally {
+            isProcessing = false;
+            toggleDisabledState(false, event);
+        }
+    }
+
+    function renderAssistantMessage(text, toolCalls) {
+        const message = {
+            id: Date.now(),
+            timestamp: new Date(),
+            author: assistant,
+            text,
+        };
+
+        if (toolCalls.length) {
+            message.toolCalls = toolCalls;
+        }
+
+        dataSource.store().push([{ type: "insert", data: message }]);
+    }
+
+    function onClearButtonClick() {
+        store.length = 0;
+        messages.length = 1;
+        instance.option({ alerts: [], typingUsers: [] });
+        dataSource.reload();
+    }
+
+    function sendSuggestion(prompt) {
+        if (isProcessing) {
+            return;
+        }
+
+        const message = {
+            id: Date.now(),
+            timestamp: new Date(),
+            author: user,
+            text: prompt,
+        };
+
+        dataSource.store().push([{ type: "insert", data: message }]);
+
+        if (!instance.option("alerts").length) {
+            processMessageSending(message);
+        }
+    }
+
+    function createSuggestionCard(card) {
+        return $("<button>")
+            .attr({ type: "button" })
+            .addClass("chat-suggestion-card")
+            .append(
+                $("<div>").addClass("chat-suggestion-card-title").text(card.title),
+                $("<div>").addClass("chat-suggestion-card-description").text(card.description),
+            )
+            .on("click", () => {
+                sendSuggestion(card.prompt);
+            });
+    }
+
+    function emptyViewTemplate(data, element) {
+        const $suggestionCards = $("<div>").addClass("chat-suggestion-cards");
+
+        suggestionCards.forEach((card) => {
+            $suggestionCards.append(createSuggestionCard(card));
+        });
+
+        $("<div>")
+            .append(
+                $("<div>").addClass("dx-chat-messagelist-empty-message").text(data.texts.message),
+                $("<div>").addClass("dx-chat-messagelist-empty-prompt").text(data.texts.prompt),
+                $suggestionCards,
+            )
+            .appendTo(element);
+    }
+
+    function onMessageEntered({ message, event }) {
+        if (isProcessing) {
+            return;
+        }
+
+        dataSource.store().push([{ type: "insert", data: { id: Date.now(), ...message } }]);
+
+        if (!instance.option("alerts").length) {
+            processMessageSending(message, event);
+        }
+    }
+
+    function expandAllValueChanged({ value }) {
+        instance.option("toolCallOptions.expandAll", value);
+    }
+
+    const customStore = new DevExpress.data.CustomStore({
+        key: "id",
+        load: () => {
+            const d = $.Deferred();
+
+            setTimeout(() => {
+                d.resolve([...store]);
+            });
+
+            return d.promise();
+        },
+        insert: (message) => {
+            const d = $.Deferred();
+
+            setTimeout(() => {
+                store.push(message);
+                d.resolve();
+            });
+
+            return d.promise();
+        },
+    });
+
+    const dataSource = new DevExpress.data.DataSource({
+        store: customStore,
+        paginate: false,
+    });
+</script>

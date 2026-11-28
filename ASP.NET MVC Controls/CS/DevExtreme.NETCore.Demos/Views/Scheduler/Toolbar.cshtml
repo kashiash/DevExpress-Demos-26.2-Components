@@ -1,0 +1,105 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.SchedulerResourcesViewModel
+
+<script>
+const dataSource = new DevExpress.data.DataSource(@Html.Raw(Json.Serialize(Model.Appointments)));
+</script>
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(new JS("dataSource"))
+    .TimeZone("America/Los_Angeles")
+    .Views(new[] {
+        SchedulerViewType.Day,
+        SchedulerViewType.Week,
+        SchedulerViewType.WorkWeek,
+        SchedulerViewType.Month,
+    })
+    .CurrentView(SchedulerViewType.WorkWeek)
+    .CurrentDate(Model.CurrentDate)
+    .StartDayHour(9)
+    .EndDayHour(19)
+    .Resources(res => {
+        res.Add()
+            .FieldExpr("AssigneeId")
+            .ValueExpr("Id")
+            .Label("Assignee")
+            .Icon("user")
+            .DisplayExpr("Text")
+            .AllowMultiple(true)
+            .DataSource(Model.Assignees);
+    })
+    .Height(600)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .AllDayExpr("AllDay")
+    .RecurrenceRuleExpr("RecurrenceRule")
+    .RecurrenceExceptionExpr("RecurrenceException")
+    .Toolbar(toolbar => {
+        toolbar.Items(items => {
+            items.Add().Name(SchedulerPredefinedToolbarItem.Today);
+            items.Add().Name(SchedulerPredefinedToolbarItem.DateNavigator);
+            items.Add()
+                .Location(ToolbarItemLocation.Before)
+                .LocateInMenu(ToolbarItemLocateInMenuMode.Auto)
+                .Widget(w => w.Button()
+                    .Icon("plus")
+                    .Text("New Appointment")
+                    .StylingMode(ButtonStylingMode.Outlined)
+                    .OnClick("onAddButtonClick")
+                );
+            items.Add()
+                .Location(ToolbarItemLocation.Before)
+                .LocateInMenu(ToolbarItemLocateInMenuMode.Auto)
+                .Widget(w => w.SelectBox()
+                    .Placeholder("Select Employee")
+                    .DataSource(Model.Assignees)
+                    .ShowClearButton(true)
+                    .DisplayExpr("Text")
+                    .ValueExpr("Id")
+                    .InputAttr("aria-label", "Select Employee")
+                    .Width(200)
+                    .OnValueChanged("onSelectChange")
+                );
+            items.Add()
+                .Location(ToolbarItemLocation.After)
+                .LocateInMenu(ToolbarItemLocateInMenuMode.Auto)
+                .Name(SchedulerPredefinedToolbarItem.ViewSwitcher);
+        });
+    })
+)
+
+<script>
+    function onAddButtonClick() {
+        const scheduler = $("#scheduler").dxScheduler("instance");
+        const selected = scheduler.option("selectedCellData");
+
+        if (selected.length) {
+            scheduler.showAppointmentPopup({
+                ...selected[0].groups,
+                AllDay: selected[0].allDay,
+                StartDate: new Date(selected[0].startDateUTC),
+                EndDate: new Date(selected.at(-1).endDateUTC),
+            }, true);
+        } else {
+            const currentDate = scheduler.option("currentDate");
+            const cellDuration = scheduler.option("cellDuration") * 60 * 1000; // ms
+            const currentTime = currentDate.getTime();
+            const roundTime = Math.round(currentTime / cellDuration) * cellDuration;
+
+            scheduler.showAppointmentPopup({
+                StartDate: new Date(roundTime),
+                EndDate: new Date(roundTime + cellDuration),
+            }, true);
+        }
+    }
+
+    function onSelectChange(e) {
+        const scheduler = $("#scheduler").dxScheduler("instance");
+        const dataSource = scheduler.option("dataSource");
+        const filter = e.value ? ["AssigneeId", "contains", e.value] : null;
+
+        dataSource.filter(filter);
+        scheduler.option("dataSource", dataSource);
+    }
+</script>

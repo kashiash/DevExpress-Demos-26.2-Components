@@ -1,0 +1,26 @@
+﻿.imageContainer
+{
+    display: table;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.description
+{
+    padding-top: 120px;
+    padding-bottom: 120px;
+    display: table;
+    margin: 0 auto;
+}
+.imageContainer > img
+{
+    border: 1px solid #cacaca;
+    margin: 0 5px;
+}
+@media (max-width: 576px)
+{
+    .imageContainer > img
+    {
+        display: table-cell;
+        margin: 5px 0;
+    }
+}

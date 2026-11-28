@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>News On This Day</title>
+    <link></link>
+    <description>1</description>
+    <language>en-US</language>
+    <webMaster></webMaster>
+    <lastBuildDate></lastBuildDate>
+    <ttl>60</ttl>
+    <item>
+      <title>New AiGen Functionality in CodeRush for Visual Studio</title>
+      <link>javascript:void(0)</link>
+      <description>
+        AI-assisted coding tools live or die by two factors: speed and quality of the code response. If an AI response takes too long, or if it regenerates more code than necessary, developers won't use it for small, focused changes.
+        With this release, CodeRush’s AiGen takes significant leaps forward on both fronts. The improvements are all about making AI genuinely fast and useful during day-to-day development - where precision, latency, and context matter most.
+      </description>
+      <pubDate>26 February 2026</pubDate>
+      <image>
+        <url>~/NewsControl/Images/AiGen2(blog).png</url>
+        <title>New AiGen Functionality in CodeRush for Visual Studio</title>
+        <link>javascript:void(0)</link>
+      </image>
+    </item>
+    <item>
+      <title>Blazor — June 2026 Roadmap (v26.1)</title>
+      <link>javascript:void(1)</link>
+      <description>
+        As you will see below, we expect to continue extending the capabilities of individual components — but we also want to invest in larger initiatives that span multiple release cycles.
+        Many of these initiatives require foundational work (architecture, styling infrastructure, interaction layers, and design-system alignment) before we can commit to a specific release or prepare a complete feature list. Some of this work will not be delivered in the first half of the year (including v26.1).
+        Even with our evolving objectives, we want to be transparent about what we are focusing on, why some details are not available yet, and what direction we hope to move toward over time.
+      </description>
+      <pubDate>24 February 2026</pubDate>
+      <image>
+        <url>~/NewsControl/Images/Blazor Roadmap v26.1.png</url>
+        <title>Blazor — June 2026 Roadmap (v26.1)</title>
+        <link>javascript:void(1)</link>
+      </image>
+    </item>
+    <item>
+      <title>Reporting and BI Dashboard — June 2026 Roadmap (v26.1)</title>
+      <link>javascript:void(2)</link>
+      <description>
+        Thank you for choosing DevExpress Reports and DevExpress BI Dashboard for your software development needs. Our June 2026 release (v26.1) will include features designed to advance AI-powered report design workflows, extend accessibility and export compliance, strengthen security, and enhance BI Dashboard customization and platform integration.
+      </description>
+      <pubDate>23 February 2026</pubDate>
+      <image>
+        <url>~/NewsControl/Images/Reporting BI Dashboard Roadmap v26.1.png</url>
+        <title>Reporting and BI Dashboard — June 2026 Roadmap (v26.1)</title>
+        <link>javascript:void(2)</link>
+      </image>
+    </item>
+    <item>
+      <title>WPF — June 2026 Roadmap (v26.1)</title>
+      <link>javascript:void(5)</link>
+      <description>
+        In this blog post, I’ll highlight WPF-related features/capabilities we expect to ship in our upcoming mid-year release (v26.1, June 2026).
+        As always, if you have questions or suggestions, feel free to share your thoughts in the survey at the end of this post or submit a ticket via the DevExpress Support Center.
+      </description>
+      <pubDate>23 February 2026</pubDate>
+      <image>
+        <url>~/NewsControl/Images/WPF Roadmap v26.1.png</url>
+        <title>WPF — June 2026 Roadmap (v26.1)</title>
+        <link>javascript:void(5)</link>
+      </image>
+    </item>
+    <item>
+      <title>DevExpress Blazor AI Chat — Agent2Agent (A2A) Protocol Integration</title>
+      <link>javascript:void(4)</link>
+      <description>
+        Modern AI-powered applications increasingly implement automated functions through specialized AI agents. The statistics show impressive growth: in 2025, 85% of organizations have integrated AI agents into at least one workflow. Users now expect conversational interfaces for various business tasks: customer service automation, personalized shopping assistance, financial transaction management, content creation, and streamlined workflow coordination.
+      </description>
+      <pubDate>8 January 2026</pubDate>
+      <image>
+        <url>~/NewsControl/Images/Blazor A2A Protocol Integration.png</url>
+        <title>DevExpress Blazor AI Chat — Agent2Agent (A2A) Protocol Integration</title>
+        <link>javascript:void(4)</link>
+      </image>
+    </item>
+    <item>
+      <title>Transform Your Development Experience with the DevExpress Documentation MCP Server</title>
+      <link>javascript:void(6)</link>
+      <description>
+        The Model Context Protocol (MCP) transforms the way AI assistants interact with external tools and data sources. Developed by Anthropic, MCP is an open standard that allows developers to establish secure, two-way connections between databases, APIs, and AI-powered tools. Instead of building a separate custom integration each time an AI application needs to connect to a data source or API, MCP offers a single, standardized interface. This means each AI app and each external resource only need to connect once, and from there, everything can work together seamlessly.
+      </description>
+      <pubDate>16 October 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/Model Context Protocol.png</url>
+        <title>Transform Your Development Experience with the DevExpress Documentation MCP Server</title>
+        <link>javascript:void(6)</link>
+      </image>
+    </item>
+    <item>
+      <title>Advanced AI Setup for AiGen and AiFind in CodeRush for Visual Studio</title>
+      <link>javascript:void(7)</link>
+      <description>
+        This post explores advanced setup options for CodeRush's AI-powered features. CodeRush currently supports two AI providers — OpenAI’s direct API and Microsoft’s Azure OpenAI Service. An API key is needed for either service.
+      </description>
+      <pubDate>9 September 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/Advanced Ai Setup CodeRush.png</url>
+        <title>Advanced AI Setup for AiGen and AiFind in CodeRush for Visual Studio</title>
+        <link>javascript:void(7)</link>
+      </image>
+    </item>
+    <item>
+      <title>DevExpress Blazor AI Chat — Tool Call Confirmation</title>
+      <link>javascript:void(8)</link>
+      <description>
+        Modern AI-powered applications often execute tools automatically in response to user queries. While this automation embraces the potential of LLMs and improves user experiences, it can introduce security risks when sensitive operations are invoked without explicit user consent — for example, modifying databases, sending emails, or making API calls to external services.
+      </description>
+      <pubDate>18 August 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/Blazor Ai Chat Tool Call Confirmation.png</url>
+        <title>DevExpress Blazor AI Chat — Tool Call Confirmation</title>
+        <link>javascript:void(8)</link>
+      </image>
+    </item>
+    <item>
+      <title>XAF (Cross-Platform .NET App UI and Web API Service) — Year-End Roadmap (v25.2)</title>
+      <link>javascript:void(9)</link>
+      <description>
+        This blog post outlines some of our XAF-related development plans for the second half of 2025 (v25.2) and beyond. The announcement within this post is important and I don't wish to minimize its impact. My goal is to give everyone as much advance notice as possible.
+      </description>
+      <pubDate>15 August 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/XAF Roadmap v25.2.png</url>
+        <title>XAF (Cross-Platform .NET App UI and Web API Service) — Year-End Roadmap (v25.2)</title>
+        <link>javascript:void(9)</link>
+      </image>
+    </item>
+    <item>
+      <title>DevExtreme — Year-End Roadmap v25.2 (React, Angular, Vue, jQuery and ASP.NET Core)</title>
+      <link>javascript:void(10)</link>
+      <description>
+        In this blog post, I’ll review major features we expect to ship in our year end release (v25.2 - December 2025). These features apply to both DevExtreme JavaScript/TypeScript (React, Angular, Vue, jQuery) and DevExtreme-based ASP.NET Core/ASP.NET MVC5 Controls.
+      </description>
+      <pubDate>14 August 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/DevExtreme Roadmap 25.2.png</url>
+        <title>DevExtreme — Year-End Roadmap v25.2 (React, Angular, Vue, jQuery and ASP.NET Core)</title>
+        <link>javascript:void(10)</link>
+      </image>
+    </item>
+    <item>
+      <title>File and Document Processing APIs — New PowerPoint Presentation API Library</title>
+      <link>javascript:void(11)</link>
+      <description>
+        We are happy to announce the CTP release of our new .NET PowerPoint Presentation API library (available with v25.1.4+). This library was designed to help you create, read, edit, convert, merge, split, and print Microsoft PowerPoint files within .NET apps.
+      </description>
+      <pubDate>13 August 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/Presentation  API 2025.png</url>
+        <title>File and Document Processing APIs — New PowerPoint Presentation API Library</title>
+        <link>javascript:void(11)</link>
+      </image>
+    </item>
+    <item>
+      <title>WinForms — Year-End Roadmap (v25.2)</title>
+      <link>javascript:void(12)</link>
+      <description>
+        This post details WinForms-related features/capabilities we expect to introduce in our year-end update (v25.2). If you have questions or suggestions, feel free to submit your thoughts in the survey at the end of this post or submit a ticket via the DevExpress Support Center - your feedback is always welcome.
+      </description>
+      <pubDate>12 August 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/WinForms Roadmap 25.2.png</url>
+        <title>WinForms — Year-End Roadmap (v25.2)</title>
+        <link>javascript:void(12)</link>
+      </image>
+    </item>
+    <item>
+      <title>Changes and Future Plans: New Angular Configuration Components</title>
+      <link>javascript:void(13)</link>
+      <description>
+        If you've worked with the DevExtreme Angular components in the past, you likely encountered configuration components — those with dxo- and dxi- prefixes. These helper components simplify widget setup, align with Angular architectural principles, and enhance readability. They are especially useful for nested options — for example, configuring paging options for dx-data-grid using the dxo-pager component.
+      </description>
+      <pubDate>7 July 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/DevExtreme Angular.png</url>
+        <title>Changes and Future Plans: New Angular Configuration Components</title>
+        <link>javascript:void(13)</link>
+      </image>
+    </item>
+    <item>
+      <title>New VCL Subscription for Delphi/C++ Builder: Modern Web, Reporting, and BI Dashboard Solutions</title>
+      <link>javascript:void(14)</link>
+      <description>
+        As the title of this blog posts suggests, we've created a new VCL subscription (VCL Subscription +). This new subscription will offer access to our JavaScript/ASP.NET Core/Blazor UI libraries and allow you to integrate ExpressReports (a new AI-powered reporting solution for VCL developers) within your next VCL application.
+      </description>
+      <pubDate>2 July 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/VCL Important Changes.png</url>
+        <title>New VCL Subscription for Delphi/C++ Builder: Modern Web, Reporting, and BI Dashboard Solutions</title>
+        <link>javascript:void(14)</link>
+      </image>
+    </item>
+    <item>
+      <title>DevExtreme JavaScript Chat Meets DevExpress BI Dashboard — AI-powered Data Analysis</title>
+      <link>javascript:void(15)</link>
+      <description>
+        In this post, I'll describe how you can leverage the capabilities of the DevExpress JavaScript Chat (dxChat) component and incorporate an AI Assistant within the DevExpress BI Dashboard. As you'll see below, the dxChat component is connected to Open AI hosted in Microsoft Azure and uses the Assistants API for data analysis purposes (users can analyze dashboard data conversationally).
+      </description>
+      <pubDate>9 June 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/BI Dashboard Integrate Ai assistant.png</url>
+        <title>DevExtreme JavaScript Chat Meets DevExpress BI Dashboard — AI-powered Data Analysis</title>
+        <link>javascript:void(15)</link>
+      </image>
+    </item>
+    <item>
+      <title>DevExpress Blazor AI Chat — Build a Multi-LLM Chat Application</title>
+      <link>javascript:void(16)</link>
+      <description>
+        AI services offer a variety of models tailored to meet user needs, preferences, and resource constraints. As you'd expect, models have strengths/weaknesses — some are optimized for coding tasks, while others are better suited for creative writing or real-time information retrieval.
+      </description>
+      <pubDate>6 May 2025</pubDate>
+      <image>
+        <url>~/NewsControl/Images/Blazor Build Multi-LLM Chat Application.png</url>
+        <title>DevExpress Blazor AI Chat — Build a Multi-LLM Chat Application</title>
+        <link>javascript:void(16)</link>
+      </image>
+    </item>
+  </channel>
+</rss>

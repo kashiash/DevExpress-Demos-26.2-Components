@@ -1,0 +1,6 @@
+/*BeginHide*/ ::deep .allowed-drop-target-combobox {
+    width: 100px;
+} /*EndHide*/
+/*BeginHide*/ ::deep /*EndHide*/.grid {
+    height: 420px;
+}

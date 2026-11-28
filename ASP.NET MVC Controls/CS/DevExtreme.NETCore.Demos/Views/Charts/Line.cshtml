@@ -1,0 +1,63 @@
+﻿<div id="chart-demo">
+    @(Html.DevExtreme().Chart()
+        .ID("line-chart")
+        .Palette(VizPalette.Violet)
+        .CommonSeriesSettings(s => s
+            .ArgumentField("Country")
+            .Type(SeriesType.Line)
+        )
+        .Margin(m => m.Bottom(20))
+        .ArgumentAxis(a => a
+            .ValueMarginsEnabled(false)
+            .DiscreteAxisDivisionMode(DiscreteAxisDivisionMode.CrossLabels)
+            .Grid(g => g.Visible(true))
+        )
+        .Series(s => {
+            s.Add().ValueField("Hydro").Name("Hydro-electric");
+            s.Add().ValueField("Oil").Name("Oil");
+            s.Add().ValueField("Gas").Name("Natural gas");
+            s.Add().ValueField("Coal").Name("Coal");
+            s.Add().ValueField("Nuclear").Name("Nuclear");
+        })
+        .Legend(l => l
+            .VerticalAlignment(VerticalEdge.Bottom)
+            .HorizontalAlignment(HorizontalAlignment.Center)
+            .ItemTextPosition(Position.Bottom)
+        )
+        .Title(t => t
+            .Text("Energy Consumption in 2024")
+            .Subtitle(s => s.Text("(Millions of Tons, Oil Equivalent)"))
+        )
+        .Export(e => e.Enabled(true))
+        .Tooltip(t => t.Enabled(true))
+        .DataSource(new[] {
+            new { Country = "USA", Hydro = 60, Oil = 940, Gas = 910, Coal = 210, Nuclear = 230 },
+            new { Country = "Japan", Hydro = 20, Oil = 170, Gas = 85, Coal = 120, Nuclear = 35 },
+            new { Country = "India", Hydro = 40, Oil = 260, Gas = 60, Coal = 620, Nuclear = 10 },
+            new { Country = "Germany", Hydro = 7, Oil = 110, Gas = 85, Coal = 35, Nuclear = 5 },
+            new { Country = "Canada", Hydro = 90, Oil = 110, Gas = 120, Coal = 5, Nuclear = 20 },
+            new { Country = "Brazil", Hydro = 110, Oil = 150, Gas = 50, Coal = 15, Nuclear = 5 }
+        })
+    )
+
+    <div class="options">
+        <div class="caption">Options</div>
+        <div class="option">
+            <span>Series Type</span>
+            @(Html.DevExtreme().SelectBox()
+                .DataSource(new[] {
+                    SeriesType.Line,
+                    SeriesType.StackedLine,
+                    SeriesType.FullStackedLine
+                })
+                .Value(SeriesType.Line)
+                .InputAttr("aria-label", "Series Type")
+                .OnValueChanged(@<text>
+                    function (e) {
+                        $("#line-chart").dxChart("option", "commonSeriesSettings.type", e.value);
+                    }
+                </text>)
+            )
+        </div>
+    </div>
+</div>

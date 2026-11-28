@@ -1,0 +1,19 @@
+using System.Web;
+using DevExpress.Web.ASPxScheduler;
+
+namespace DevExpress.Web.Demos.Bootstrap {
+    public partial class HorizontalAlldayAreaAppointment : System.Web.UI.UserControl {
+        public HorizontalAppointmentTemplateContainer TemplateContainer { get { return (HorizontalAppointmentTemplateContainer)Parent; } }
+
+        public string GetSubject() {
+            return HttpUtility.HtmlEncode(TemplateContainer.AppointmentViewInfo.Appointment.Subject);
+        }
+        public string GetLocationText() {
+            var location = TemplateContainer.AppointmentViewInfo.Appointment.Location;
+            if(string.IsNullOrEmpty(location))
+                return string.Empty;
+            else
+                return string.Format("({0})", HttpUtility.HtmlEncode(location));
+        }
+    }
+}

@@ -1,0 +1,143 @@
+.app-header-toolbar {
+  border: none;
+}
+
+.app-content {
+  background-color: #f3f3f3;
+  width: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* smooth scrolling for iOS */
+}
+
+.title {
+  text-decoration: none;
+  padding: 0 20px;
+  color: #fff;
+  font: 18px "Segoe UI", Helvetica, "Droid Sans", Tahoma, Geneva, sans-serif;
+  line-height: 41px;
+}
+
+.info {
+  background-color: #db6307;
+  text-align: center;
+  font-size: 0;
+}
+.info .search-wrapper {
+  display: none;
+  box-sizing: border-box;
+  max-width: 827px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 7px 7px;
+}
+.info .apps-selector-menu-wrapper {
+  display: inline-block;
+  padding: 20px 7px 20px;
+}
+.info .apps-selector-menu {
+  text-align: center;
+  background: none;
+}
+.info .apps-selector-menu .menu-item {
+  min-width: 100px !important; /* TODO: workaround */
+  margin: 1px;
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.15);
+  text-align: center;
+  font: 12px "Segoe UI", Helvetica, "Droid Sans", Tahoma, Geneva, sans-serif;
+  line-height: 24px;
+}
+.info .apps-selector-menu .menu-item > * {
+  padding-top: 25px !important;
+}
+.info .apps-selector-menu .menu-item img {
+  margin-right: 0 !important;
+}
+.info .apps-selector-menu .menu-item.buy, .info .apps-selector-menu .menu-item.trial {
+  display: none;
+}
+@media (min-width: 601px) {
+  .info .apps-selector-menu .menu-item.buy, .info .apps-selector-menu .menu-item.trial {
+    display: block;
+  }
+}
+.info .apps-selector-menu .menu-item a {
+  box-sizing: border-box;
+  height: 100%;
+}
+.info .apps-selector-menu .menu-item a span {
+  margin-top: 14px;
+  letter-spacing: 0.1px;
+  white-space: normal;
+}
+.info .apps-selector-menu .menu-item-selected {
+  background-color: #f87c1d;
+}
+.info .apps-selector-menu .menu-separator {
+  display: none;
+}
+
+.last-documents {
+  background-color: #f3f3f3;
+  box-sizing: border-box;
+}
+.last-documents .file-manager {
+  max-width: 827px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 32px 7px 7px;
+  background-color: #f3f3f3;
+}
+@media (min-width: 601px) {
+  .last-documents .file-manager {
+    padding-bottom: 32px;
+  }
+}
+.last-documents .file-manager > * {
+  padding: 0 12px;
+  border: none;
+  box-shadow: 0px 2px 8px 0 rgba(0, 0, 0, 0.2);
+}
+.last-documents .file-manager .files-header {
+  color: #666;
+  padding-bottom: 38px;
+  font: 18px "Segoe UI", Helvetica, "Droid Sans", Tahoma, Geneva, sans-serif;
+  line-height: 24px;
+}
+.last-documents .file-manager .last-date-header {
+  color: #666;
+  vertical-align: bottom;
+  font: 11px "Segoe UI", Helvetica, "Droid Sans", Tahoma, Geneva, sans-serif;
+  line-height: 24px;
+}
+.last-documents .file-manager .last-date-header, .last-documents .file-manager .last-date-cell {
+  text-align: right;
+}
+.last-documents .file-manager .file-manager-header, .last-documents .file-manager .file-manager-cell {
+  border: none;
+  border-bottom: 1px solid #eaeaea !important;
+}
+.last-documents .file-manager .focused-row, .last-documents .file-manager .focused-row.hover-row {
+  background-color: rgba(248, 124, 29, 0.1);
+  color: #444;
+}
+.last-documents .file-manager .file-manager-cell {
+  padding-top: 11px;
+}
+.last-documents .file-manager .file-manager-cell .fm-location {
+  padding-top: 3px;
+  display: block;
+  color: #999;
+  line-height: 1 !important;
+  font: 12px "Segoe UI", Helvetica, "Droid Sans", Tahoma, Geneva, sans-serif;
+  line-height: 24px;
+}
+.last-documents .file-manager .dxsplLCC {
+  overflow-x: hidden !important;
+}
+.last-documents .file-manager {
+  /* TODO: css system class */
+}
+.last-documents .file-manager .dxgvHSDC, .last-documents .file-manager .dxgvCSD {
+  border: none;
+}

@@ -1,0 +1,54 @@
+﻿@page "/Grid/Selection/Multiple"
+@layout DataProviderAccessArea<INwindDataProvider>
+
+<DemoPageSectionComponent Id="Grid-Selection-Multiple" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        @inject NwindDataService NwindDataService
+
+        <div class="grid-container">
+
+            <DxGrid Data="@Products"
+                    KeyFieldName="ProductId"
+                    PageSize="20"
+                    SelectionMode="GridSelectionMode.Multiple"
+                    AllowSelectRowByClick="true"
+                    @bind-SelectedDataItems="@SelectedDataItems"
+                    SizeMode="Params.SizeMode"
+                    HighlightRowOnHover="true">
+                <Columns>
+                    <DxGridDataColumn FieldName="ProductName" MinWidth="100" />
+                    <DxGridDataColumn FieldName="CategoryId" Caption="Category" MinWidth="100">
+                        <EditSettings>
+                            <DxComboBoxSettings Data="Categories" ValueFieldName="CategoryId" TextFieldName="CategoryName" />
+                        </EditSettings>
+                    </DxGridDataColumn>
+                    <DxGridDataColumn FieldName="UnitPrice" DisplayFormat="c" Width="15%" />
+                    <DxGridDataColumn FieldName="UnitsInStock" Caption="Units in Stock" Width="15%" />
+                </Columns>
+            </DxGrid>
+
+            <GridSelectionProductsPanel Caption="Selected products:"
+                                        AriaLabel="Selected products"
+                                        Data="@SelectedProducts"
+                                        SizeMode="Params.SizeMode" />
+
+        </div>
+    </ChildContentWithParameters>
+
+    @code {
+        IEnumerable<Product> Products { get; set; } = Array.Empty<Product>();
+
+        IReadOnlyList<Category> Categories { get; set; } = Array.Empty<Category>();
+
+        IReadOnlyList<object> SelectedDataItems { get; set; } = Array.Empty<object>();
+
+        IEnumerable<Product> SelectedProducts => SelectedDataItems.Cast<Product>();
+
+        protected override async Task OnInitializedAsync() {
+            Categories = (await NwindDataService.GetCategoriesAsync()).ToList();
+            Products = await NwindDataService.GetProductsAsync();
+
+            SelectedDataItems = Products.Skip(1).Take(4).ToList();
+        }
+    }
+</DemoPageSectionComponent>

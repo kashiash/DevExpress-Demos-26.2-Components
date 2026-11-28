@@ -1,0 +1,270 @@
+﻿@import "../../Content/Styles/_common.scss";
+
+.view-visible-interval
+{
+    @include demoFont(16px);
+}
+
+.view-visible-interval-wrapper
+{
+    height: $toolbarHeight;
+
+    table
+    {
+        height: 100%;
+    }
+}
+
+.app-header-toolbar
+{
+    .mobile-menu .menu-item.today
+    {
+        text-align: center;
+
+        span
+        {
+            color: #fff;
+            position: relative;
+            top: 10px;
+            @include demoFont(11px);
+            font-weight: bold;
+            margin-left: -100%;
+        }
+    }
+}
+
+.view-selector
+{
+    border: none;
+    margin-bottom: 16px;
+
+    .view-selector-item
+    {
+        background-color: #fff;
+        border: none;
+        padding-left: 8px;
+        padding-right: 8px;
+        font-size: 14px;
+    }
+
+    .view-selector-separator
+    {
+        display: none;
+    }
+}
+
+.resource-selector
+{
+    border: none;
+
+    .resource-selector-item
+    {
+        padding-left: 14px;
+        padding-right: 14px;
+        border-top: 1px solid #fff;
+        border-bottom: 1px solid #fff;
+        color: #666;
+    }
+}
+
+.calendars-title
+{
+    display: block;
+    padding: 8px 16px;
+    @include demoFont(16px);
+    font-weight: 600;
+    background-color: #f4f4f4;
+    color: #022222;
+}
+
+.app-left-panel
+{
+    .dxMonthGrid
+    {
+        font-size: 13px;
+    }
+}
+
+.mobile-header-right-content
+{
+    display: inline-block;
+    color: #fff;
+}
+
+.mobile-date-navigator-wrapper
+{
+    .dxeCalendar_#{$themePostfix}
+    {
+        border: none;
+    }
+
+    position: fixed;
+    top: $toolbarHeight;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.date-navigator-wrapper
+{
+    .dxeCalendar_#{$themePostfix}
+    {
+        border: none;
+    }
+
+    .date-navigator-header
+    {
+        padding-bottom: 0.6em;
+    }
+}
+
+.mobile-appointment-view-form-wrapper
+{
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    position: fixed;
+    background-color: #fff;
+
+    @media (min-width: $minDesktopLayoutWidth)
+    {
+        display: none;
+    }
+
+    .mobile-appointment-view-form
+    {
+        .subject-wrapper
+        {
+            padding-top: 14px;
+            padding-bottom: 14px;
+
+            .subject
+            {
+                font-size: 17px;
+                font-weight: 600;
+                letter-spacing: 0.2px;
+            }
+        }
+
+        .additional-info
+        {
+            padding-top: 14px;
+            padding-bottom: 14px;
+        }
+    }
+}
+
+.appointment-edit-form-background
+{
+    background-color: #fff;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    z-index: 500;
+}
+
+.scheduler-wrapper
+{
+    height: 100%;
+
+    &.month-view {
+        overflow-y: auto;
+    }
+
+    .scheduler
+    {
+        border: none;
+
+        .dxscRendererTable
+        {
+            box-sizing: border-box;
+            border: none;
+            /* Workaround for iOS */
+            margin-left: -1px;
+        }
+        // TODO: remove when theme bug will fixed
+        .dxscToolbarContainer_Office365
+        {
+            border-radius: 0;
+            border: none;
+        }
+
+        @media (max-width: $minDesktopLayoutWidth - 1)
+        {
+            .dxmodalSys
+            {
+                padding: 0 !important;
+                z-index: 1000 !important;
+                overflow-x: hidden;
+            }
+
+            .dxsc-modal.dxsc-modal-appoinment
+            {
+                padding: 0 !important;
+                margin: 0 !important;
+                height: 100%;
+                min-width: 320px;
+
+                .dxsc-modal-appoinment
+                {
+                    box-sizing: border-box;
+                    padding: $toolbarHeight + 1 0 !important;
+                    min-height: 100%;
+                }
+
+                .dxpc-header
+                {
+                    display: none;
+                }
+
+                .buttons
+                {
+                    display: none;
+                }
+            }
+
+            .dxpcModalBackLite_#{$themePostfix}
+            {
+                z-index: 999 !important;
+
+                &[id^=AptFrmContainer]
+                {
+                    opacity: 1 !important;
+                    background-color: #fff;
+                }
+            }
+
+            .time-ruler-hours-item
+            {
+                width: 25px;
+            }
+        }
+    }
+
+    &.active
+    {
+        position: absolute;
+        z-index: 1;
+        height: 100%;
+
+        &:before
+        {
+            height: 100%;
+        }
+    }
+
+    &:before
+    {
+        content: ' ';
+        position: absolute;
+        z-index: 1000; /* TODO: extract to var */
+        color: transparent;
+        width: 100%;
+        height: 46px;
+
+        @media (min-width: $minDesktopLayoutWidth)
+        {
+            display: none;
+        }
+    }
+}

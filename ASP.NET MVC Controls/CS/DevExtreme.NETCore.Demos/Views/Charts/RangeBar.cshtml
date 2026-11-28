@@ -1,0 +1,39 @@
+﻿@(Html.DevExtreme().Chart()
+    .ID("chart")
+    .Palette(VizPalette.Violet)
+    .Title("Crude Oil Prices in 2024")
+    .Tooltip(t => t.Enabled(true))
+    .CommonSeriesSettings(s => s
+        .ArgumentField("Date")
+        .Type(SeriesType.RangeBar)
+        .MinBarSize(2)
+    )
+    .Series(s => {
+        s.Add().RangeValue1Field("AVal1").RangeValue2Field("AVal2").Name("ANS West Coast");
+        s.Add().RangeValue1Field("TVal1").RangeValue2Field("TVal2").Name("West Texas Intermediate");
+    })
+    .ValueAxis(a => a
+        .Add()
+        .Title(t => t.Text("$ per barrel"))
+    )
+    .ArgumentAxis(a => a.Label(l => l.Format(Format.Month)))
+    .Export(e => e.Enabled(true))
+    .Legend(l => l
+        .VerticalAlignment(VerticalEdge.Bottom)
+        .HorizontalAlignment(HorizontalAlignment.Center)
+    )
+    .DataSource(new[] {
+        new { Date = new DateTime(2024, 1, 1), AVal1 = 72, AVal2 = 78, TVal1 = 70, TVal2 = 74 },
+        new { Date = new DateTime(2024, 2, 1), AVal1 = 74, AVal2 = 80, TVal1 = 73, TVal2 = 77 },
+        new { Date = new DateTime(2024, 3, 1), AVal1 = 78, AVal2 = 84, TVal1 = 78, TVal2 = 81 },
+        new { Date = new DateTime(2024, 4, 1), AVal1 = 82, AVal2 = 90, TVal1 = 82, TVal2 = 85 },
+        new { Date = new DateTime(2024, 5, 1), AVal1 = 77, AVal2 = 84, TVal1 = 77, TVal2 = 80 },
+        new { Date = new DateTime(2024, 6, 1), AVal1 = 76, AVal2 = 83, TVal1 = 78, TVal2 = 80 },
+        new { Date = new DateTime(2024, 7, 1), AVal1 = 78, AVal2 = 86, TVal1 = 80, TVal2 = 82 },
+        new { Date = new DateTime(2024, 8, 1), AVal1 = 73, AVal2 = 81, TVal1 = 74, TVal2 = 77 },
+        new { Date = new DateTime(2024, 9, 1), AVal1 = 67, AVal2 = 74, TVal1 = 68, TVal2 = 70 },
+        new { Date = new DateTime(2024, 10, 1), AVal1 = 69, AVal2 = 76, TVal1 = 70, TVal2 = 72 },
+        new { Date = new DateTime(2024, 11, 1), AVal1 = 67, AVal2 = 73, TVal1 = 68, TVal2 = 70 },
+        new { Date = new DateTime(2024, 12, 1), AVal1 = 68, AVal2 = 74, TVal1 = 69, TVal2 = 71 }
+    })
+)

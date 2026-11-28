@@ -1,0 +1,16 @@
+﻿@inject IWebHostEnvironment env
+
+@{
+    var documentPath = System.IO.Path.Combine(
+        env.ContentRootPath,
+        DirectoryManagmentUtils.GetDocumentSampleFolderPath(Context), "BreakevenAnalysis3D.xlsx");
+}
+
+@(Html.DevExpress()
+    .Spreadsheet("spreadsheet")
+    .Height("500px")
+    .Width("100%")
+    .ConfirmOnLosingChanges(confirm => confirm.Enabled(false))
+    .DocumentRequestHandlerUrl(Url.Action("DxDocumentRequest"))
+    .Open(documentPath)
+)

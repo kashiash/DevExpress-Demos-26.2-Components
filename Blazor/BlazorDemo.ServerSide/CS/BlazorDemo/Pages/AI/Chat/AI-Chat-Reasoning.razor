@@ -1,0 +1,54 @@
+@page "/AI/Chat/Reasoning"
+
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.AIIntegration.Chat
+@using Microsoft.Extensions.AI
+@using BlazorDemo.Services
+
+<DemoPageSectionComponent Id="AIChat-AgenticUI-Reasoning"
+                          ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <div class="reasoning-demo-container">
+            <DxAIChat HeaderText="AI Assistant"
+                      ShowHeader="true"
+                      ChatResponseProviderServiceKey="@ChatClientKeys.Reasoning"
+                      UseStreaming="true"
+                      CssClass="demo-chat"
+                      SizeMode="Params.SizeMode"
+                      Initialized="OnChatInitialized"
+                      ResponseContentFormat="ResponseContentFormat.Markdown">
+                <PromptSuggestions>
+                    <DxAIChatPromptSuggestion Title="Water jug problem"
+                                              Text="Classic logic puzzle"
+                                              PromptMessage="You have a 3-gallon jug and a 5-gallon jug. How can you measure exactly 4 gallons of water? Explain each step."
+                                              SendOnClick="true"/>
+                    <DxAIChatPromptSuggestion Title="Probability puzzle"
+                                              Text="Math reasoning"
+                                              PromptMessage="A bag contains 3 red balls and 5 blue balls. You draw 2 balls without replacement. What is the probability that both balls are the same color? Show your work step by step."
+                                              SendOnClick="true"/>
+                    <DxAIChatPromptSuggestion Title="Knights and knaves"
+                                              Text="Logical deduction"
+                                              PromptMessage="On an island, every person is either a knight (always tells the truth) or a knave (always lies). You meet two people, A and B. A says 'At least one of us is a knave.' What are A and B?"
+                                              SendOnClick="true"/>
+                </PromptSuggestions>
+                <MessageContentTemplate>
+                    <div>@(new MarkupString(MarkdownRenderHelper.ToHtml(context.Text)))</div>
+                </MessageContentTemplate>
+            </DxAIChat>
+        </div>
+
+        @code {
+            /*BeginHide*/
+            const string SystemPrompt = "Always reason through every question before giving your final answer, regardless of how simple it seems. " + "Format all responses using standard Markdown only. " + "Do not use LaTeX, KaTeX, MathJax, or any other mathematical markup. " + "Express mathematical content in plain text or Markdown (e.g., use C(3,2) instead of \\binom{3}{2}).";
+
+            /*EndHide*/
+
+            void OnChatInitialized(IAIChat chat) {
+                /*BeginHide*/
+                chat.LoadMessages([new(ChatRole.System, SystemPrompt)]);
+                /*EndHide*/
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

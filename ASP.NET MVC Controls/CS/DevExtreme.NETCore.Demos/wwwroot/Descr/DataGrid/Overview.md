@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core Data Grid is a jQuery-powered responsive grid component. Its key features include data shaping, data editing and validation, searching and filtering, layout customization, and so on. You can configure each component with Razor C# syntax to use them in Razor Pages.
+<!--split-->

@@ -1,0 +1,35 @@
+﻿@inject IWebHostEnvironment env
+
+<div class="button-container">
+    <div id="button-save"></div>
+</div>
+<script type="text/javascript">
+    $("#button-save").dxButton({
+        icon: "save",
+        type: "normal",
+        text: "Save copy to file",
+        onClick: function (e) {
+            var spreadsheetState = spreadsheet.getSpreadsheetState();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("SaveToFile")',
+                data: { spreadsheetState: spreadsheetState }
+            });
+        }
+    });
+</script>
+
+@{
+  var documentPath = System.IO.Path.Combine(
+    env.ContentRootPath,
+    DirectoryManagmentUtils.GetDocumentSampleFolderPath(Context), "EmployeeInformation.xlsx");
+}
+
+@(Html.DevExpress()
+    .Spreadsheet("spreadsheet")
+    .Height("500px")
+    .Width("100%")
+    .ConfirmOnLosingChanges(confirm => confirm.Enabled(false))
+    .DocumentRequestHandlerUrl(Url.Action("DxDocumentRequest"))
+    .Open(documentPath)
+)

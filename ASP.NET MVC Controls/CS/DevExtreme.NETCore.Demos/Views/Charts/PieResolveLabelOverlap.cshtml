@@ -1,0 +1,62 @@
+﻿<div id="chart-demo">
+    @(Html.DevExtreme().PieChart()
+        .ID("pie-chart")
+        .Palette(VizPalette.Bright)
+        .Title("Olympic Medals in 2024")
+        .Margin(m => m.Bottom(20))
+        .Legend(l => l.Visible(false))
+        .Animation(a => a.Enabled(false))
+        .ResolveLabelOverlapping(ShiftLabelOverlap.Shift)
+        .Export(e => e.Enabled(true))
+        .Series(s => s
+            .Add()
+            .ArgumentField("Country")
+            .ValueField("Medals")
+            .Label(l => l
+                .Visible(true)
+                .CustomizeText(@<text>
+                    function(arg) {
+                        return arg.argumentText + " (" + arg.percentText + ")";
+                    }
+                </text>)
+            )
+        )
+        .DataSource(new[] {
+            new { Country = "USA", Medals = 126 },
+            new { Country = "Great Britain", Medals = 65 },
+            new { Country = "France", Medals = 64 },
+            new { Country = "Australia", Medals = 53 },
+            new { Country = "Japan", Medals = 45 },
+            new { Country = "Italy", Medals = 40 },
+            new { Country = "Netherlands", Medals = 34 },
+            new { Country = "Germany", Medals = 33 },
+            new { Country = "South Korea", Medals = 32 },
+            new { Country = "Canada", Medals = 27 },
+            new { Country = "New Zealand", Medals = 20 },
+            new { Country = "Hungary", Medals = 19 },
+            new { Country = "Spain", Medals = 18 },
+            new { Country = "Uzbekistan", Medals = 13 }
+        })
+    )
+
+    <div class="options">
+        <div class="caption">Options</div>
+        <div class="option">
+            <span>Label Overlapping Resolution Mode</span>
+            @(Html.DevExtreme().SelectBox()
+                .DataSource(new[] {
+                    ShiftLabelOverlap.Shift,
+                    ShiftLabelOverlap.Hide,
+                    ShiftLabelOverlap.None
+                })
+                .Value(ShiftLabelOverlap.Shift)
+                .InputAttr("aria-label", "Resolution Mode")
+                .OnValueChanged(@<text>
+                    function (e) {
+                        $("#pie-chart").dxPieChart("option", "resolveLabelOverlapping", e.value);
+                    }
+                </text>)
+            )
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+﻿@model DevExpress.XtraReports.Web.WebDocumentViewer.WebDocumentViewerModel
+
+@Html.DevExpress().CallbackPanel(settings => {
+    settings.Name = "reportViewerPanel";
+    settings.CallbackRouteValues = new { Controller = "Reporting", Action = "ReportTemplatesViewerPartial" };
+    settings.Width = Unit.Percentage(100);
+    settings.ClientSideEvents.BeginCallback = "OnReportPreviewBeginCallback";
+    settings.ClientSideEvents.EndCallback = "OnReportPreviewEndCallback";
+    settings.SetContent(() => {
+        Html.DevExpress().WebDocumentViewer(viewerSettings => {
+            viewerSettings.Name = "reportViewer";
+            viewerSettings.Width = Unit.Percentage(100);
+            viewerSettings.Height = Unit.Pixel(600);
+            viewerSettings.ClientSideEvents.CustomizeMenuActions = "function(s, e) { DevExpress.Reporting.Viewer.Settings.EditablePreviewEnabled(false); }";
+        }).Bind(Model).Render();
+    });
+}).GetHtml()

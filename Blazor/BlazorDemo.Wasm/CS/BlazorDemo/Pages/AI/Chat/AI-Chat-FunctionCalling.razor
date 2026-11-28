@@ -1,0 +1,63 @@
+﻿@page "/AI/Chat/ToolCalling"
+
+@using BlazorDemo.Services;
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.AIIntegration.Chat
+
+<DemoPageSectionComponent Id="AIChat-AgenticUI-ToolCalling"
+                          ShowSizeMode="true">
+    <OptionsContent>
+        <OptionCheckBox Label="Use Streaming" @bind-Checked="UseStreaming" />
+        <OptionCheckBox Label="Display Tool Call Details" @bind-Checked="DisplayToolCallDetails" />
+    </OptionsContent>
+    <ChildContentWithParameters Context="Params">
+        <div class="chat-demo-container">
+            <DxAIChat HeaderText="AI Assistant"
+                      ShowHeader="true"
+                      ChatResponseProviderServiceKey="@ChatClientKeys.FunctionCalling"
+                      CssClass="demo-chat" VisibleContentType="@visibleContentType"
+                      UseStreaming="UseStreaming"
+                      ResponseContentFormat="ResponseContentFormat.Markdown"
+                      SizeMode="Params.SizeMode">
+                <EmptyMessageAreaTemplate>
+                    <div class="demo-chat-ui-description">
+                        Click a tile below to call a function
+                    </div>
+                </EmptyMessageAreaTemplate>
+                <PromptSuggestions>
+                    <DxAIChatPromptSuggestion Title="Weather in London"
+                                              Text="Check the current weather conditions in London."
+                                              PromptMessage="Check the current weather conditions in London."
+                                              SendOnClick="true" />
+                    <DxAIChatPromptSuggestion Title="Current Time"
+                                              Text="See the current time and time zone."
+                                              PromptMessage="Find out the current time and time zone details."
+                                              SendOnClick="true" />
+                    <DxAIChatPromptSuggestion Title="Exception Test"
+                                              Text="Trigger an error condition and display the exception."
+                                              PromptMessage="Run a test that triggers an error."
+                                              SendOnClick="true" />
+                </PromptSuggestions>
+                <MessageContentTemplate>
+                    <div>@(new MarkupString(MarkdownRenderHelper.ToHtml(context.Text)))</div>
+                </MessageContentTemplate>
+            </DxAIChat>
+        </div>
+        @code {
+            AIChatVisibleContentTypes visibleContentType = AIChatVisibleContentTypes.All;
+
+            bool UseStreaming { get; set; }
+
+            bool DisplayToolCallDetails {
+                get => visibleContentType.HasFlag(AIChatVisibleContentTypes.FunctionCallInfo);
+                set {
+                    if (value)
+                        visibleContentType |= AIChatVisibleContentTypes.FunctionCallInfo;
+                    else
+                        visibleContentType &= ~AIChatVisibleContentTypes.FunctionCallInfo;
+                }
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

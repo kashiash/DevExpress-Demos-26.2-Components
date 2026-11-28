@@ -1,0 +1,425 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+
+@section ExternalDependencies {
+    <script type="module">
+        import { AzureOpenAI } from "https://esm.sh/openai@4.73.1";
+        import { unified } from "https://esm.sh/unified@11?bundle";
+        import remarkParse from "https://esm.sh/remark-parse@11?bundle";
+        import remarkRehype from "https://esm.sh/remark-rehype@11?bundle";
+        import rehypeStringify from "https://esm.sh/rehype-stringify@10?bundle";
+        import rehypeMinifyWhitespace from "https://esm.sh/rehype-minify-whitespace@6?bundle";
+
+        window.AzureOpenAI = AzureOpenAI;
+        window.unified = unified;
+        window.remarkParse = remarkParse;
+        window.remarkRehype = remarkRehype;
+        window.rehypeMinifyWhitespace = rehypeMinifyWhitespace;
+        window.rehypeStringify = rehypeStringify;
+    </script>
+}
+
+<div class="ai-chat-card">
+    @(Html.DevExtreme().Toolbar()
+        .ID("dx-ai-chat-toolbar")
+        .Items(items => {
+            items.Add()
+                .Location(ToolbarItemLocation.Before)
+                .Text("AI Assistant")
+                .CssClass("ai-chat-title");
+
+            items.Add()
+                .Location(ToolbarItemLocation.After)
+                .Widget(w => w
+                    .Button()
+                    .Icon("clearhistory")
+                    .StylingMode(ButtonStylingMode.Text)
+                    .Hint("Clear chat")
+                    .OnClick("onClearButtonClick")
+                );
+        })
+        .OnInitialized("toolbarInitialized")
+    )
+    @(Html.DevExtreme().Chat()
+        .ID("dx-ai-chat")
+        .Height(710)
+        .User(user => user.Id(Model.CurrentUser.Id))
+        .DataSource(new JS("dataSource"))
+        .ReloadOnChange(false)
+        .ShowAvatar(false)
+        .ShowDayHeaders(false)
+        .SpeechToTextEnabled(true)
+        .SendButtonOptions(opts => opts.Action(SendButtonAction.Send))
+        .OnMessageEntered("onMessageEntered")
+        .OnInitialized("chatInitialized")
+        .MessageTemplate(@<text>
+            <div class="chat-messagebubble-text">
+                <%= convertToHtml(message.text) %>
+            </div>
+        </text>)
+        .EmptyViewTemplate(new JS("emptyViewTemplate"))
+    )
+</div>
+
+<script>
+    var instance;
+    var toolbar;
+    var store = [];
+    var messages = [];
+    var abortController = null;
+
+    DevExpress.localization.loadMessages({
+        en: {
+            "dxChat-emptyListMessage": "Chat is Empty",
+            "dxChat-emptyListPrompt": "AI Assistant is ready to answer your questions.",
+            "dxChat-textareaPlaceholder": "Ask AI Assistant...",
+        },
+    });
+
+    var user = { id: "@Model.CurrentUser.Id" };
+    var assistant = { id: "assistant", name: "AI Assistant" };
+
+    var deployment = "demo-mini";
+    var apiVersion = "2024-02-01";
+    var endpoint = "https://public-api.devexpress.com/demo-openai";
+    var apiKey = "DEMO";
+    var ALERT_TIMEOUT = 1000 * 60;
+
+    var suggestionCards = [
+        {
+            title: "💡 What is DevExtreme?",
+            description: "What is DevExtreme and how can it help me build modern web apps?",
+            prompt: "What is DevExtreme, and which components and frameworks does it support?",
+        },
+        {
+            title: "🚀 Get Started with DevExtreme",
+            description: "How do I get started with DevExtreme in my project?",
+            prompt: "How can I get started with DevExtreme? Include instructions for library installation, linking required CSS/assets, applying an application theme, and coding a simple working app.",
+        },
+        {
+            title: "📄 DevExtreme Licensing",
+            description: "What are the licensing options for DevExtreme?",
+            prompt: "Which DevExtreme license do I need for a commercial project? What licensing options are available?",
+        },
+    ];
+
+    var chatService;
+
+    function chatInitialized({ component }) {
+        instance = component;
+    }
+
+    function toolbarInitialized({ component }) {
+        toolbar = component;
+    }
+
+    $(() => {
+        chatService = new AzureOpenAI({
+            dangerouslyAllowBrowser: true,
+            deployment,
+            endpoint,
+            apiVersion,
+            apiKey,
+        });
+    });
+
+    function createDelayedRenderer({ delay = 20, onRender }) {
+        let queue = [];
+        let rendering = false;
+        let idleResolve = null;
+
+        function notifyIdle() {
+            idleResolve?.();
+            idleResolve = null;
+        }
+
+        function processQueue() {
+            if (!queue.length) {
+                rendering = false;
+                notifyIdle();
+                return;
+            }
+
+            rendering = true;
+            const chunk = queue.shift();
+            onRender(chunk);
+
+            setTimeout(processQueue, delay);
+        }
+
+        function pushChunk(chunk) {
+            queue.push(chunk);
+
+            if (!rendering) {
+                processQueue();
+            }
+        }
+
+        function stop() {
+            queue = [];
+            rendering = false;
+            notifyIdle();
+        }
+
+        function waitForIdle() {
+            if (!rendering) {
+                return Promise.resolve();
+            }
+
+            return new Promise((resolve) => {
+                idleResolve = resolve;
+            });
+        }
+
+        return { pushChunk, stop, waitForIdle };
+    }
+
+    async function getAIResponseStream(messages, { onAborted, onDelta, onError, signal }) {
+        const params = {
+            messages,
+            model: deployment,
+            max_completion_tokens: 1000,
+            temperature: 0.7,
+            stream: true,
+        };
+
+        try {
+            const stream = await chatService.chat.completions.create(params, { signal });
+
+            for await (const event of stream) {
+                const delta = event.choices?.[0]?.delta?.content;
+                if (delta) {
+                    onDelta(delta);
+                }
+            }
+
+            if (signal.aborted) {
+                onAborted();
+            }
+        } catch (e) {
+            onError?.(e);
+            throw e;
+        }
+    }
+
+    function alertLimitReached() {
+        instance.option({
+            alerts: [{ message: "Request limit reached, try again in a minute." }],
+        });
+
+        setTimeout(() => {
+            instance.option({ alerts: [] });
+        }, ALERT_TIMEOUT);
+    }
+
+    function setMainButtonToDefault() {
+        toolbar.option("items[1].options.disabled", false);
+        instance.option({
+            sendButtonOptions: {
+                action: "send",
+                icon: "arrowright",
+                onClick: null,
+            },
+        });
+    }
+
+    function setMainButtonToStop() {
+        toolbar.option("items[1].options.disabled", true);
+        instance.option({
+            sendButtonOptions: {
+                action: "custom",
+                icon: "stopfilled",
+                onClick: stopStreaming,
+            },
+        });
+    }
+
+    function stopStreaming() {
+        if (abortController) {
+            abortController.abort();
+            setMainButtonToDefault();
+        }
+    }
+
+    async function processMessageSending(message) {
+        abortController = new AbortController();
+        setTimeout(setMainButtonToStop, 0);
+
+        messages.push({ role: "user", content: message.text });
+        instance.option({ typingUsers: [assistant] });
+
+        let assistantId;
+        let buffer = "";
+        let typingCleared = false;
+
+        const delayedRenderer = createDelayedRenderer({
+            onRender: (chunk) => {
+                if (!typingCleared) {
+                    instance.option({ typingUsers: [] });
+                    typingCleared = true;
+                }
+
+                if (!assistantId) {
+                    assistantId = insertAssistantPlaceholder();
+                }
+
+                buffer += chunk;
+                updateMessageText(assistantId, buffer);
+            },
+        });
+
+        const onAborted = () => {
+            delayedRenderer.stop();
+        };
+
+        abortController.signal.addEventListener("abort", delayedRenderer.stop);
+
+        try {
+            await getAIResponseStream(messages, {
+                onAborted,
+                onDelta: delayedRenderer.pushChunk,
+                signal: abortController.signal,
+            });
+
+            await delayedRenderer.waitForIdle();
+
+            instance.option({ typingUsers: [] });
+            messages.push({ role: "assistant", content: buffer });
+        } catch (e) {
+            delayedRenderer.stop();
+            instance.option({ typingUsers: [] });
+            messages.pop();
+
+            if (e?.name !== "AbortError" && assistantId) {
+                updateMessageText(assistantId, "");
+                alertLimitReached();
+            }
+        } finally {
+            abortController = null;
+            setMainButtonToDefault();
+        }
+    }
+
+    function insertAssistantPlaceholder() {
+        const id = Date.now();
+
+        dataSource.store().push([{
+            type: "insert",
+            data: {
+                id,
+                timestamp: new Date(),
+                author: assistant,
+                text: "",
+            },
+        }]);
+
+        return id;
+    }
+
+    function updateMessageText(id, text) {
+        dataSource.store().push([{
+            type: "update",
+            key: id,
+            data: { text },
+        }]);
+    }
+
+    function convertToHtml(value) {
+        const result = unified()
+            .use(remarkParse)
+            .use(remarkRehype)
+            .use(rehypeMinifyWhitespace)
+            .use(rehypeStringify)
+            .processSync(value)
+            .toString();
+
+        return result;
+    }
+
+    const customStore = new DevExpress.data.CustomStore({
+        key: "id",
+        load: () => {
+            const d = $.Deferred();
+
+            setTimeout(() => {
+                d.resolve([...store]);
+            });
+
+            return d.promise();
+        },
+        insert: (message) => {
+            const d = $.Deferred();
+
+            setTimeout(() => {
+                store.push(message);
+                d.resolve();
+            });
+
+            return d.promise();
+        },
+    });
+
+    const dataSource = new DevExpress.data.DataSource({
+        store: customStore,
+        paginate: false,
+        pushAggregationTimeout: 0,
+    });
+
+    function onClearButtonClick() {
+        store.length = 0;
+        messages.length = 0;
+        instance.option({ alerts: [], typingUsers: [] });
+        dataSource.reload();
+    }
+
+    function sendSuggestion(prompt) {
+        const message = {
+            id: Date.now(),
+            timestamp: new Date(),
+            author: user,
+            text: prompt,
+        };
+
+        dataSource.store().push([{ type: "insert", data: message }]);
+
+        if (!instance.option("alerts").length) {
+            processMessageSending(message);
+        }
+    }
+
+    function createSuggestionCard(card) {
+        return $("<button>")
+            .attr({ type: "button", tabindex: 0 })
+            .addClass("chat-suggestion-card")
+            .append(
+                $("<div>").addClass("chat-suggestion-card-title").text(card.title),
+                $("<div>").addClass("chat-suggestion-card-prompt").text(card.description),
+            )
+            .on("click", () => {
+                sendSuggestion(card.prompt);
+            });
+    }
+
+    function emptyViewTemplate(data, element) {
+        const $suggestionCards = $("<div>").addClass("chat-suggestion-cards");
+
+        suggestionCards.forEach((card) => {
+            $suggestionCards.append(createSuggestionCard(card));
+        });
+
+        $("<div>")
+            .append(
+                $("<div>").addClass("dx-chat-messagelist-empty-message").text(data.texts.message),
+                $("<div>").addClass("dx-chat-messagelist-empty-prompt").text(data.texts.prompt),
+                $suggestionCards,
+            )
+            .appendTo(element);
+    }
+
+    function onMessageEntered({ message }) {
+        dataSource.store().push([{ type: "insert", data: { id: Date.now(), ...message } }]);
+
+        if (!instance.option("alerts").length) {
+            processMessageSending(message);
+        }
+    }
+</script>

@@ -1,0 +1,14 @@
+﻿[
+	{ "argument": 1000, "value": 20 },
+	{ "argument": 1500, "value": 25 },
+	{ "argument": 7000, "value": 30 },
+	{ "argument": 7500, "value": 45 },
+	{ "argument": 8000, "value": 55 },
+	{ "argument": 8500, "value": 700 },
+	{ "argument": 14000, "value": 82 },
+	{ "argument": 14500, "value": 92 },
+	{ "argument": 15000, "value": 95 },
+	{ "argument": 15500, "value": 1197 },
+  { "argument": 26000, "value": 95 },
+  { "argument": 26500, "value": 90 }
+]

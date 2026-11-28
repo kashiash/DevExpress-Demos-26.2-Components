@@ -1,0 +1,302 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+
+@section ExternalDependencies {
+    <script type="module">
+        import { AzureOpenAI } from "https://esm.sh/openai@4.73.1";
+        import { unified } from "https://esm.sh/unified@11?bundle";
+        import remarkParse from "https://esm.sh/remark-parse@11?bundle";
+        import remarkRehype from "https://esm.sh/remark-rehype@11?bundle";
+        import rehypeStringify from "https://esm.sh/rehype-stringify@10?bundle";
+
+        window.AzureOpenAI = AzureOpenAI;
+        window.unified = unified;
+        window.remarkParse = remarkParse;
+        window.remarkRehype = remarkRehype;
+        window.rehypeStringify = rehypeStringify;
+    </script>
+}
+
+<div class="ai-chat-card">
+    @(Html.DevExtreme().Toolbar()
+        .ID("dx-ai-chat-toolbar")
+        .Items(items => {
+            items.Add()
+                .Location(ToolbarItemLocation.Before)
+                .Text("AI Assistant")
+                .CssClass("ai-chat-title");
+
+            items.Add()
+                .Location(ToolbarItemLocation.After)
+                .Widget(w => w
+                    .Button()
+                    .Icon("clearhistory")
+                    .StylingMode(ButtonStylingMode.Text)
+                    .Hint("Clear chat")
+                    .OnClick("onClearButtonClick")
+                );
+        })
+        .OnInitialized("toolbarInitialized")
+    )
+    @(Html.DevExtreme().Chat()
+        .ID("dx-ai-chat")
+        .Height(710)
+        .User(user => user
+            .Id(Model.CurrentUser.Id)
+        )
+        .DataSource(new JS("dataSource"))
+        .ReloadOnChange(false)
+        .ShowAvatar(false)
+        .ShowDayHeaders(false)
+        .SpeechToTextEnabled(true)
+        .OnMessageEntered("onMessageEntered")
+        .OnInitialized("aiChatInitialized")
+        .MessageTemplate(@<text>
+            <% if (message.text === "Regeneration...") {%><div class="dx-chat-messagebubble-text">Regeneration...</div><%} else { %>
+                <div class="dx-chat-messagebubble-text">
+                    <%= convertToHtml(message.text) %>
+                </div>
+                <div class="dx-bubble-button-container">
+                    @(Html.DevExtreme().Button()
+                        .Icon("copy")
+                        .StylingMode(ButtonStylingMode.Text)
+                        .Hint("Copy")
+                        .OnClick("({ component }) => { onCopyButtonClick(component, message.text); }")
+                    )
+                    @(Html.DevExtreme().Button()
+                        .Icon("refresh")
+                        .StylingMode(ButtonStylingMode.Text)
+                        .Hint("Regenerate")
+                        .OnClick("onRegenerateButtonClick")
+                    )
+                </div>
+            <% } %>
+        </text>)
+    )
+</div>
+
+<script>
+    var instance;
+    var toolbar;
+    var chatService
+    var store = [];
+    var messages = [];
+
+    function aiChatInitialized({ component }) {
+        instance = component;
+    }
+
+    function toolbarInitialized({ component }) {
+        toolbar = component;
+    }
+
+    var assistant = {
+        id: "assistant",
+        name: "Virtual Assistant",
+    };
+    var REGENERATION_TEXT = "Regeneration...";
+    var CHAT_DISABLED_CLASS = "dx-chat-disabled";
+    var ALERT_TIMEOUT = 1000 * 60;
+
+    function alertError(message) {
+        instance.option({
+            alerts: [{
+                message,
+            }],
+        });
+
+        setTimeout(() => {
+            instance.option({ alerts: [] });
+        }, ALERT_TIMEOUT);
+    }
+
+    DevExpress.localization.loadMessages({
+        en: {
+            "dxChat-emptyListMessage": "Chat is Empty",
+            "dxChat-emptyListPrompt": "AI Assistant is ready to answer your questions.",
+            "dxChat-textareaPlaceholder": "Ask AI Assistant...",
+        },
+    });
+
+    const deployment = "demo-mini";
+    const apiVersion = "2024-02-01";
+    const endpoint = "https://public-api.devexpress.com/demo-openai";
+    const apiKey = "DEMO";
+
+    $(() => {
+        chatService = new AzureOpenAI({
+            dangerouslyAllowBrowser: true,
+            deployment,
+            endpoint,
+            apiVersion,
+            apiKey,
+        });
+    });
+
+    async function getAIResponse(messages) {
+        const params = {
+            messages,
+            model: deployment,
+            max_completion_tokens: 1000,
+            temperature: 0.7,
+        };
+
+        const response = await chatService.chat.completions.create(params, { maxRetries: 0 });
+        const data = { choices: response.choices };
+
+        return data.choices[0].message?.content;
+    }
+
+    function getErrorMessage(err) {
+        if (err instanceof Error) return err.message;
+        if (typeof err === "string") return err;
+        return "Unknown error";
+    }
+
+    async function regenerate() {
+        toggleDisabledState(true);
+
+        try {
+            const aiResponse = await getAIResponse(messages.slice(0, -1));
+            
+            updateLastMessage(aiResponse);
+            messages.at(-1).content = aiResponse;
+        } catch (err) {
+            updateLastMessage(messages.at(-1).content);
+            alertError(getErrorMessage(err));
+        } finally {
+            toggleDisabledState(false);
+        }
+    }
+
+    function renderAssistantMessage(text) {
+        const message = {
+            id: Date.now(),
+            timestamp: new Date(),
+            author: assistant,
+            text,
+        };
+
+        dataSource.store().push([{ type: "insert", data: message }]);
+    }
+
+    function updateLastMessage(text) {
+        const items = dataSource.items();
+        const lastMessage = items.at(-1);
+        const data = {
+            text: text ?? REGENERATION_TEXT,
+        };
+
+        dataSource.store().push([{
+            type: "update",
+            key: lastMessage.id,
+            data,
+        }]);
+    }
+
+    function toggleDisabledState(disabled, event) {
+        instance.element().toggleClass(CHAT_DISABLED_CLASS, disabled);
+        toolbar.option("items[1].options.disabled", disabled);
+
+        if (disabled) {
+            event?.target.blur();
+        } else {
+            event?.target.focus();
+        }
+    };
+
+    async function processMessageSending(message, event) {
+        toggleDisabledState(true, event);
+
+        messages.push({ role: "user", content: message.text });
+        instance.option({ typingUsers: [assistant] });
+
+        try {
+            const aiResponse = await getAIResponse(messages);
+
+            await new Promise((resolve) => {
+                setTimeout(resolve, 200);
+            });
+
+            instance.option({ typingUsers: [] });
+
+            messages.push({ role: "assistant", content: aiResponse });
+
+            renderAssistantMessage(aiResponse);
+        } catch (err) {
+            instance.option({ typingUsers: [] });
+            messages.pop();
+            alertError(getErrorMessage(err));
+        } finally {
+            toggleDisabledState(false, event);
+        }
+    }
+
+    function onMessageEntered({ message, event }) {
+        dataSource.store().push([{ type: "insert", data: { id: Date.now(), ...message } }]);
+        instance.option("alerts", []);
+        processMessageSending(message, event);
+    }
+
+    function convertToHtml(value) {
+        const result = unified()
+            .use(remarkParse)
+            .use(remarkRehype)
+            .use(rehypeStringify)
+            .processSync(value)
+            .toString();
+
+        return result;
+    }
+
+    const customStore = new DevExpress.data.CustomStore({
+        key: "id",
+        load: () => {
+            const d = $.Deferred();
+
+            setTimeout(() => {
+                d.resolve([...store]);
+            });
+
+            return d.promise();
+        },
+        insert: (message) => {
+            const d = $.Deferred();
+
+            setTimeout(() => {
+                store.push(message);
+                d.resolve();
+            });
+
+            return d.promise();
+        },
+    });
+
+    const dataSource = new DevExpress.data.DataSource({
+        store: customStore,
+        paginate: false,
+        pushAggregationTimeout: 0,
+    });
+
+    function onCopyButtonClick(component, text) {
+        navigator.clipboard?.writeText(text);
+
+        component.option({ icon: "check" });
+
+        setTimeout(() => {
+            component.option({ icon: "copy" });
+        }, 2500);
+    }
+
+    function onClearButtonClick() {
+        store.length = 0;
+        messages.length = 0;
+        instance.option({ alerts: [], typingUsers: [] });
+        dataSource.reload();
+    }
+
+    function onRegenerateButtonClick() {
+        instance.option("alerts", []);
+        updateLastMessage();
+        regenerate();
+    }
+</script>

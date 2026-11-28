@@ -1,0 +1,31 @@
+[{
+    "country": "USA",
+    "gold": 46,
+    "silver": 37,
+    "bronze": 38
+}, {
+    "country": "Britain",
+    "gold": 27,
+    "silver": 23,
+    "bronze": 17
+}, {
+    "country": "China",
+    "gold": 26,
+    "silver": 18,
+    "bronze": 26
+}, {
+    "country": "Russia",
+    "gold": 19,
+    "silver": 17,
+    "bronze": 19
+}, {
+    "country": "Germany",
+    "gold": 17,
+    "silver": 10,
+    "bronze": 15
+}, {
+    "country": "Japan",
+    "gold": 12,
+    "silver": 8,
+    "bronze": 21
+}]

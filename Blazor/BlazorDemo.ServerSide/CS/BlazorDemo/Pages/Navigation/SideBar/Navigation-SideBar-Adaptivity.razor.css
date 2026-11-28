@@ -1,0 +1,7 @@
+/*BeginHide*/
+/*TODO: Unhide when size-32 icons are available*/
+::deep .sidebar-demo-icon {
+    width: 32px;
+    height: 32px;
+}
+/*EndHide*/

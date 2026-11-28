@@ -1,0 +1,14 @@
+#diagram {
+    height: 600px;
+}
+
+.selected-data {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: var(--dx-color-options-panel-bg);
+}
+
+.selected-data .caption {
+    font-weight: bold;
+    font-size: 115%;
+}

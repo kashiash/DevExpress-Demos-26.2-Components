@@ -1,0 +1,8 @@
+﻿<%@ Control Language="vb" AutoEventWireup="true" Inherits="DevExpress.Web.Demos.UserControls_HotelSummaryControl" Codebehind="HotelSummaryControl.ascx.vb" %>
+<div class="hotel-summary">
+    <h2 class="hotel-title"><%=hotel.Hotel_Name%></h2>
+    <dx:ASPxRatingControl ID="HotelRating" runat="server" CssClass="header-rating-control" OnLoad="HotelRating_Load" OnItemClick="HotelRating_ItemClick"></dx:ASPxRatingControl>
+    <div class="hotel-address">
+        <dx:ASPxLabel ID="lblAddress" runat="server" Text="" Font-Size="14px" ForeColor="#7c7c7c" EncodeHtml="false"></dx:ASPxLabel>
+    </div>
+</div>

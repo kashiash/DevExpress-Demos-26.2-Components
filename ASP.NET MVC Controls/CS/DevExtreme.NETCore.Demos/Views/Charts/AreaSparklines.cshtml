@@ -1,0 +1,148 @@
+﻿@model IEnumerable<DevExtreme.NETCore.Demos.Models.MonthlyPrice>
+
+<div class="long-title"><h3>Monthly Prices of Copper, Nickel and Palladium</h3></div>
+<div id="chart-demo">
+    <table class="demo-table" border="1">
+        <tr>
+            <th><div className="dx-screen-reader-only">Year</div></th>
+            <th>Copper (USD/ton)</th>
+            <th>Nickel (USD/ton)</th>
+            <th>Palladium (USD/troy ounce)</th>
+        </tr>
+        <tr>
+            <th>2021</th>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Copper"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2021")
+                    .Type(SparklineType.Area)
+                    .ShowMinMax(true)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Nickel"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2021")
+                    .PointSize(6)
+                    .LineColor("#8076bb")
+                    .MinColor("#6babac")
+                    .MaxColor("#8076bb")
+                    .Type(SparklineType.SplineArea)
+                    .ShowMinMax(true)
+                    .ShowFirstLast(false)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Palladium"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2021")
+                    .LineColor("#7e4452")
+                    .FirstLastColor("#e55253")
+                    .LineWidth(3)
+                    .PointSymbol(VizPointSymbol.Polygon)
+                    .PointColor("#e8c267")
+                    .Type(SparklineType.StepArea)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+        </tr>
+        <tr>
+            <th>2022</th>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Copper"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2022")
+                    .Type(SparklineType.Area)
+                    .ShowMinMax(true)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Nickel"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2022")
+                    .PointSize(6)
+                    .LineColor("#8076bb")
+                    .MinColor("#6babac")
+                    .MaxColor("#8076bb")
+                    .Type(SparklineType.SplineArea)
+                    .ShowMinMax(true)
+                    .ShowFirstLast(false)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Palladium"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2022")
+                    .LineColor("#7e4452")
+                    .FirstLastColor("#e55253")
+                    .LineWidth(3)
+                    .PointSymbol(VizPointSymbol.Polygon)
+                    .PointColor("#e8c267")
+                    .Type(SparklineType.StepArea)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+        </tr>
+        <tr>
+            <th>2023</th>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Copper"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2023")
+                    .Type(SparklineType.Area)
+                    .ShowMinMax(true)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Nickel"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2023")
+                    .PointSize(6)
+                    .LineColor("#8076bb")
+                    .MinColor("#6babac")
+                    .MaxColor("#8076bb")
+                    .Type(SparklineType.SplineArea)
+                    .ShowMinMax(true)
+                    .ShowFirstLast(false)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .DataSource(Model.Where(i => i.Category == "Palladium"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2023")
+                    .LineColor("#7e4452")
+                    .FirstLastColor("#e55253")
+                    .LineWidth(3)
+                    .PointSymbol(VizPointSymbol.Polygon)
+                    .PointColor("#e8c267")
+                    .Type(SparklineType.StepArea)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+        </tr>
+    </table>
+</div>

@@ -1,0 +1,52 @@
+﻿@(Html.DevExtreme().Chart()
+    .ID("chart")
+    .Palette(VizPalette.Violet)
+    .CommonSeriesSettings(s => s
+        .Type(SeriesType.RangeArea)
+        .ArgumentField("Date")
+    )
+    .Series(s => s
+        .Add()
+        .RangeValue1Field("Val2024")
+        .RangeValue2Field("Val2025")
+        .Name("2024 - 2025")
+    )
+    .Title("Annual Inflation Rate in 2024 and 2025")
+    .ArgumentAxis(a => a
+        .ValueMarginsEnabled(false)
+        .Label(l => l.Format(Format.Month))
+    )
+    .ValueAxis(a => a
+        .Add()
+        .VisualRange(range => range.StartValue(0.5).EndValue(4))
+        .TickInterval(0.5)
+        .ValueMarginsEnabled(false)
+        .Label(l => l
+            .Format(f => f
+                .Type(Format.FixedPoint)
+                .Precision(2)
+            )
+            .CustomizeText(@<text>
+                function() {
+                    return this.valueText + " %";
+                }
+            </text>)
+        )
+    )
+    .Export(e => e.Enabled(true))
+    .Legend(l => l.Visible(false))
+    .DataSource(new[] {
+        new { Date = new DateTime(2024, 1, 1), Val2024 = 1.63, Val2025 = 2.63 },
+        new { Date = new DateTime(2024, 2, 1), Val2024 = 2.11, Val2025 = 2.14 },
+        new { Date = new DateTime(2024, 3, 1), Val2024 = 2.68, Val2025 = 2.31 },
+        new { Date = new DateTime(2024, 4, 1), Val2024 = 3.16, Val2025 = 2.24 },
+        new { Date = new DateTime(2024, 5, 1), Val2024 = 3.57, Val2025 = 2.02 },
+        new { Date = new DateTime(2024, 6, 1), Val2024 = 3.56, Val2025 = 1.05 },
+        new { Date = new DateTime(2024, 7, 1), Val2024 = 3.63, Val2025 = 1.24 },
+        new { Date = new DateTime(2024, 8, 1), Val2024 = 3.77, Val2025 = 1.15 },
+        new { Date = new DateTime(2024, 9, 1), Val2024 = 3.87, Val2025 = 1.14 },
+        new { Date = new DateTime(2024, 10, 1), Val2024 = 3.53, Val2025 = 1.17 },
+        new { Date = new DateTime(2024, 11, 1), Val2024 = 3.39, Val2025 = 1.14 },
+        new { Date = new DateTime(2024, 12, 1), Val2024 = 2.96, Val2025 = 1.50 }
+    })
+)

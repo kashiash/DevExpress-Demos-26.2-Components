@@ -1,0 +1,39 @@
+﻿@(Html.DevExtreme().Chart()
+    .ID("chart")
+    .CommonSeriesSettings(s => s
+        .ArgumentField("State")
+        .Type(SeriesType.Bar)
+        .HoverMode(ChartSeriesHoverMode.AllArgumentPoints)
+        .SelectionMode(ChartSeriesSelectionMode.AllArgumentPoints)
+        .Label(l => l
+            .Visible(true)
+            .Format(f => f
+                .Type(Format.FixedPoint)
+                .Precision(0)
+            )
+        )
+    )
+    .Series(s => {
+        s.Add().ValueField("Year2024").Name("2024");
+        s.Add().ValueField("Year2023").Name("2023");
+        s.Add().ValueField("Year2022").Name("2022");
+    })
+    .Title("Gross State Product within the Great Lakes Region (Billions USD)")
+    .Legend(l => l
+        .VerticalAlignment(VerticalEdge.Bottom)
+        .HorizontalAlignment(HorizontalAlignment.Center)
+    )
+    .Export(e => e.Enabled(true))
+    .OnPointClick(@<text>
+        function(e) {
+            e.target.select();
+        }
+    </text>)
+    .DataSource(new[] {
+        new { State = "Illinois", Year2022 = 1040, Year2023 = 1090, Year2024 = 1137 },
+        new { State = "Indiana", Year2022 = 473, Year2023 = 505, Year2024 = 527 },
+        new { State = "Michigan", Year2022 = 627, Year2023 = 675, Year2024 = 705 },
+        new { State = "Ohio", Year2022 = 833, Year2023 = 890, Year2024 = 930 },
+        new { State = "Wisconsin", Year2022 = 401, Year2023 = 415, Year2024 = 430 }
+    })
+)

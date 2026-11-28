@@ -1,0 +1,68 @@
+﻿<%@ Master Language="vb" AutoEventWireup="true" ViewStateMode="Disabled" Inherits="DevExpress.Web.Demos.Bootstrap.DemoLayout" Codebehind="DemoLayout.master.vb" %>
+<%@ Register TagName="SideBar" Src="~/Shared/SideBar.ascx" TagPrefix="demo" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+        <%#BootstrapUtils.GetCurrentDemoTitle()%>
+    </title>
+    <link href="../Content/bootstrap.min.css" rel="stylesheet" id="themeLink" runat="server" />
+    <link href="../Content/bundle.styles.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript">
+        var dxbsDemo = {};
+    </script>
+    <script type="text/javascript" src="../Scripts/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="../Scripts/bundle.scripts.js"></script>
+</head>
+<body runat="server" id="body">
+    <form id="form1" runat="server">
+        <nav class="navbar fixed-top" id="navbar">
+            <div class="navbar-brand">
+                <button type="button" class="navbar-toggler" id="collapse-button" aria-label="Toggle navigation" onclick="dxbsDemo.onCollapseButtonClick()">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="logo">
+                    <h3><a href="<%=ResolveUrl("~/")%>" target="_top">DevExpress</a></h3>
+                    <h4><a href="<%=ResolveUrl("~/")%>" target="_top">Bootstrap Controls</a></h4>
+                </div>
+            </div>
+            <div class="navbar-nav flex-row nav-header">
+                <a class="nav-item nav-link d-none d-md-block" href="<%=DevExpress.Web.Demos.Bootstrap.DemoUtils.TryUrl%>">Free Trial</a>
+                <a class="nav-item nav-link d-none d-md-block" href="<%=DevExpress.Web.Demos.Bootstrap.DemoUtils.BuyUrl%>">Buy</a>
+                <a class="nav-item nav-link" href="javascript:void(0);" id="settingsButton"><span class="icon icon-settings"></span></a>
+            </div>
+        </nav>
+        <div class="main">
+            <demo:SideBar runat="server"></demo:SideBar>
+            <section id="submenubar" class="d-none d-xl-block" runat="server">
+                <dx:BootstrapMenu runat="server" ID="subMenu" Orientation="Vertical" ClientIDMode="Static" SyncSelectionMode="None" EnableClientSideAPI="true">
+                    <ItemTemplate>
+                        <a href="#<%#Container.Item.Name%>" class="nav-link">
+                            <span><%#Container.Item.Text%></span>
+                            <%#GetBadgeMarkup(CType(Container.Item, BootstrapMenuItem))%>
+                        </a>
+                    </ItemTemplate>
+                </dx:BootstrapMenu>
+            </section>
+            <section id="content">
+                <asp:ContentPlaceHolder ID="Content" runat="server" />
+            </section>
+            <section id="settingsbar">
+                <h5 runat="server" id="screenSizeLbl">Screen Size</h5>
+                <dx:BootstrapComboBox runat="server" ID="screenSizeCmb" ValueType="System.String">
+                    <ClientSideEvents ValueChanged="function(s, e) { dxbsDemo.onScreenSizeValueChanged(s, e); }" />
+                </dx:BootstrapComboBox>
+                <h5>Color Themes</h5>
+                <dx:BootstrapMenu runat="server" ID="themesMenu" ClientIDMode="Static" AllowSelectItem="true">
+                    <ClientSideEvents ItemClick="function(s, e) { dxbsDemo.onThemeMenuClick(s, e); }" />
+                </dx:BootstrapMenu>
+                <h5>Demo QR Code</h5>
+                <div id="qrLink"></div>
+            </section>
+        </div>
+    </form>
+</body>
+</html>

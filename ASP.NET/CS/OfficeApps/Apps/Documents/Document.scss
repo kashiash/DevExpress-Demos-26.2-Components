@@ -1,0 +1,74 @@
+﻿@import "Documents.scss";
+
+.app-header-toolbar
+{
+    .title
+    {
+        text-align: center;
+
+        .app-title
+        {
+            overflow: hidden;
+            display: block;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    .left .back-button
+    {
+        background-color: transparent;
+        padding: 8px 10px;
+    }
+
+    .right .edit-button
+    {
+        background-color: transparent;
+        padding: 7px 10px;
+    }
+}
+
+.viewer-wrapper
+{
+    box-sizing: border-box;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* smooth scrolling for iOS */
+    @media (min-width: $minDesktopLayoutWidth)
+    {
+        padding: 15px 0;
+    }
+}
+
+.viewer
+{
+    box-sizing: border-box;
+    min-height: 100%;
+    max-width: 816px;
+    margin: 0px auto;
+    padding: 24px;
+    word-wrap: break-word;
+
+    @media (min-width: 816px)
+    {
+        padding: 48px;
+        border: 1px solid #C0C0C0;
+        -webkit-box-shadow: rgba(0,0,0,0.1) 0 1px 3px;
+        -moz-box-shadow: rgba(0,0,0,0.1) 0 1px 3px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    img
+    {
+        max-width: 100%;
+        height: auto;
+    }
+
+
+    table
+    {
+        max-width: 100%;
+        overflow-x: auto;
+        display: block;
+    }
+}

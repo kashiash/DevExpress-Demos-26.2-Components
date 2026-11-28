@@ -1,0 +1,158 @@
+﻿<div class="form">
+    <h4>Employees</h4>
+    @(Html.DevExtreme().TreeView()
+        .ID("treeview")
+        .DataSource(d => d.Mvc().LoadAction("Employees"))
+        .ItemsExpr("Items")
+        .SelectedExpr("Selected")
+        .ExpandedExpr("Expanded")
+        .DisabledExpr("Disabled")
+        .Width(340)
+        .Height(320)
+        .ShowCheckBoxesMode(TreeViewCheckBoxMode.Normal)
+        .DisabledNodeSelectionMode(DisabledNodeSelectionMode.Never)
+        .OnSelectionChanged("syncSelection")
+        .OnContentReady("syncSelection")
+        .ItemTemplate(@<text>
+            <div>
+                <%- FullName %>
+                (<%- Position %>)
+            </div>
+        </text>)
+    )
+    <div class="selected-container">
+        Selected employees
+        @(Html.DevExtreme().List()
+            .ID("selected-employees")
+            .Width(400)
+            .Height(200)
+            .ShowScrollbar(ShowScrollbarMode.Always)
+            .ItemTemplate(@<text>
+                <div>
+                    <%- Prefix %> <%- FullName %> (<%- Position %>)
+                </div>
+            </text>)
+        )
+    </div>
+</div>
+
+<div class="options">
+    <div class="caption">Options</div>
+    <div class="options-container">
+        <div class="options-section">
+            <div class="option">
+                <span>Checkbox Visibility:</span>
+                <div class="editor-container">
+                    @(Html.DevExtreme().SelectBox()
+                        .ID("checkboxVisibility")
+                        .InputAttr("aria-label", "Checkbox Visibility")
+                        .Items(new List<string> { "normal", "selectAll", "none" })
+                        .Value("normal")
+                        .OnValueChanged("checkboxVisibilityValueChanged"))
+                </div>
+            </div>
+            <div class="option">
+                <span>Selection Mode:</span>
+                <div class="editor-container">
+                    @(Html.DevExtreme().SelectBox()
+                        .ID("selectionMode")
+                        .InputAttr("aria-label", "Selection Mode")
+                        .Items(new List<string> { "multiple", "single" })
+                        .Value("multiple")
+                        .OnValueChanged("selectionModeValueChanged"))
+                </div>
+            </div>
+            <div class="option">
+                <span>Disabled Node Selection Mode:</span>
+                <div class="editor-container">
+                    @(Html.DevExtreme().SelectBox()
+                        .ID("disabledNodeSelectionMode")
+                        .Items(new List<string> { "never", "recursiveAndAll" })
+                        .InputAttr("aria-label", "Disabled Node Selection Mode")
+                        .Value("never")
+                        .OnValueChanged("disabledNodeSelectionModeValueChanged"))
+                </div>
+            </div>
+        </div>
+        <div class="options-section">
+            <div class="option">
+                <div class="caption-placeholder">&nbsp;</div>
+                <div class="editor-container">
+                    @(Html.DevExtreme().CheckBox()
+                        .ID("recursiveSelection")
+                        .Text("Recursive Selection")
+                        .Value(true)
+                        .OnValueChanged("recursiveSelectionValueChanged"))
+                </div>
+            </div>
+            <div class="option">
+                <div class="caption-placeholder">&nbsp;</div>
+                <div class="editor-container">
+                    @(Html.DevExtreme().CheckBox()
+                        .ID("selectOnClick")
+                        .Text("Select on Click")
+                        .Value(false)
+                        .OnValueChanged("selectOnClickValueChanged"))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function syncSelection(treeView) {
+        var selectedEmployees = treeView.component.getSelectedNodes()
+            .map(function (node) { return node.itemData; });
+
+        getSelectedEmployeesList().option("items", selectedEmployees);
+    }
+
+    function checkboxVisibilityValueChanged(e) {
+        getTreeView().option("showCheckBoxesMode", e.value);
+
+        if (e.value === 'selectAll') {
+            getSelectionsModeSelectBox().option('value', 'multiple');
+            getRecursiveSelectionCheckBox().option('disabled', false);
+        }
+        getSelectionsModeSelectBox().option('disabled', e.value === 'selectAll');
+    }
+
+    function selectionModeValueChanged(e) {
+        getTreeView().option("selectionMode", e.value);
+
+        if (e.value === 'single') {
+            getRecursiveSelectionCheckBox().option('value', false);
+            getTreeView().unselectAll();
+        }
+
+        getRecursiveSelectionCheckBox().option('disabled', e.value === 'single');
+    }
+
+    function disabledNodeSelectionModeValueChanged(e) {
+        getTreeView().option("disabledNodeSelectionMode", e.value);
+    }
+
+    function recursiveSelectionValueChanged(e) {
+        getTreeView().option("selectNodesRecursive", e.value);
+    }
+
+    function selectOnClickValueChanged(e) {
+        getTreeView().option("selectByClick", e.value);
+    }
+
+    function getTreeView() {
+        return $("#treeview").dxTreeView("instance");
+    }
+
+    function getSelectedEmployeesList() {
+        return $("#selected-employees").dxList("instance");
+    }
+
+    function getSelectionsModeSelectBox() {
+        return $("#selectionMode").dxSelectBox("instance");
+    }
+
+    function getRecursiveSelectionCheckBox() {
+        return $("#recursiveSelection").dxCheckBox("instance");
+    }
+</script>

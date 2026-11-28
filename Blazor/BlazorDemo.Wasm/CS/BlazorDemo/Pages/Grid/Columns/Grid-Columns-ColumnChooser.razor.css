@@ -1,0 +1,6 @@
+.grid-container {
+    width: 100%;
+}
+/*BeginHide*/ ::deep /*EndHide*/ .dxbl-grid {
+    height: 522px;
+}

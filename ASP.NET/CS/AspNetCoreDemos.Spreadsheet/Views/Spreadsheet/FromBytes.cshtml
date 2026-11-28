@@ -1,0 +1,29 @@
+﻿@model SpreadsheetDocumentContentFromBytes
+
+<div class="button-container">
+    <div id="button-save"></div>
+</div>
+<script type="text/javascript">
+    $("#button-save").dxButton({
+        icon: "save",
+        type: "normal",
+        text: "Save copy to byte array",
+        onClick: function (e) {
+            var spreadsheetState = spreadsheet.getSpreadsheetState();
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("SaveToBytes")',
+                data: { spreadsheetState: spreadsheetState }
+            });
+        }
+    });
+</script>
+
+@(Html.DevExpress()
+    .Spreadsheet("spreadsheet")
+    .Height("500px")
+    .Width("100%")
+    .ConfirmOnLosingChanges(confirm => confirm.Enabled(false))
+    .DocumentRequestHandlerUrl(Url.Action("DxDocumentRequest"))
+    .Open(@Model.DocumentId, DocumentFormat.Xlsx, @Model.ContentAccessorByBytes)
+)

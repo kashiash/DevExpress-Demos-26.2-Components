@@ -1,0 +1,115 @@
+﻿@page "/Grid/ToolbarTemplate"
+@layout DataProviderAccessArea<INwindDataProvider>
+
+<DemoPageSectionComponent Id="Grid-Toolbar" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        @inject NwindDataService NwindDataService
+
+        <div class="grid-container">
+            <DxGrid @ref="Grid"
+                    Data="Data"
+                    FocusedRowEnabled="true"
+                    EditModelSaving="Grid_EditModelSaving"
+                    CustomizeEditModel="Grid_CustomizeEditModel"
+                    DataItemDeleting="Grid_DataItemDeleting"
+                    ColumnResizeMode="GridColumnResizeMode.NextColumn"
+                    TextWrapEnabled="false"
+                    SizeMode="Params.SizeMode"
+                    HighlightRowOnHover="true">
+                <ToolbarTemplate>
+                    <DxToolbar ItemRenderStyleMode="ToolbarRenderStyleMode.Plain" SizeMode="Params.SizeMode">
+                        <DxToolbarItem Text="New" Click="NewItem_Click" IconUrl="@Icons.DocumentBlank.PaletteNeutral" />
+                        <DxGridEditRowToolbarItem />
+                        <DxGridDeleteRowToolbarItem />
+                        <DxGridColumnChooserToolbarItem BeginGroup="true" />
+                        <DxToolbarItem Text="Export" IconUrl="@Icons.ArrowExportUp.PaletteNeutral">
+                            <Items>
+                                <DxGridExportToCsvToolbarItem Text="To CSV" FileName="ExportResult" />
+                                <DxGridExportToXlsxToolbarItem Text="To XLSX" FileName="ExportResult" />
+                                <DxGridExportToXlsToolbarItem Text="To XLS" FileName="ExportResult" />
+                                <DxGridExportToPdfToolbarItem Text="To PDF" FileName="ExportResult" />
+                            </Items>
+                        </DxToolbarItem>
+                        <DxGridSearchBoxToolbarItem BeginGroup="true" Alignment="ToolbarItemAlignment.Right" />
+                    </DxToolbar>
+                </ToolbarTemplate>
+                <Columns>
+                    <DxGridDataColumn FieldName="FirstName" MinWidth="50" />
+                    <DxGridDataColumn FieldName="LastName" MinWidth="50" />
+                    <DxGridDataColumn FieldName="Title" MinWidth="200" />
+                    <DxGridDataColumn FieldName="TitleOfCourtesy" Caption="Courtesy Title" MinWidth="150" />
+                    <DxGridDataColumn FieldName="BirthDate" Width="10%" MinWidth="50" />
+                    <DxGridDataColumn FieldName="HireDate" Width="10%" MinWidth="50" />
+                    <DxGridDataColumn FieldName="Address" MinWidth="300" />
+                    <DxGridDataColumn FieldName="HomePhone" MinWidth="80" Visible="false" />
+                </Columns>
+                <EditFormTemplate Context="EditFormContext">
+                    @*BeginCollapse*@
+                    <DxFormLayout>
+                        <DxFormLayoutItem Caption="First Name:" ColSpanMd="6">
+                            @EditFormContext.GetEditor("FirstName")
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Last Name:" ColSpanMd="6">
+                            @EditFormContext.GetEditor("LastName")
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Title:" ColSpanMd="6">
+                            @EditFormContext.GetEditor("Title")
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Title of Courtesy:" ColSpanMd="6">
+                            @EditFormContext.GetEditor("TitleOfCourtesy")
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Birth Date:" ColSpanMd="6">
+                            @EditFormContext.GetEditor("BirthDate")
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Hire Date:" ColSpanMd="6">
+                            @EditFormContext.GetEditor("HireDate")
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Address:" ColSpanMd="6">
+                            @EditFormContext.GetEditor("Address")
+                        </DxFormLayoutItem>
+                        <DxFormLayoutItem Caption="Home Phone:" ColSpanMd="6">
+                            @EditFormContext.GetEditor("HomePhone")
+                        </DxFormLayoutItem>
+                    </DxFormLayout>
+                    @*EndCollapse*@
+                </EditFormTemplate>
+            </DxGrid>
+        </div>
+
+        @code {
+            EditableEmployee[] Data { get; set; }
+
+            IGrid Grid { get; set; }
+
+            protected override async Task OnInitializedAsync() {
+                await LoadGridDataAsync();
+            }
+            async Task LoadGridDataAsync() {
+                Data = (await NwindDataService.GetEmployeesEditableAsync()).ToArray();
+            }
+            @*BeginCollapse*@
+            void Grid_CustomizeEditModel(GridCustomizeEditModelEventArgs e) {
+                if(e.IsNew) {
+                    var newEmployee = (EditableEmployee)e.EditModel;
+                    newEmployee.FirstName = "John";
+                    newEmployee.LastName = "Doe";
+                }
+            }
+            @*EndCollapse*@
+            async Task Grid_DataItemDeleting(GridDataItemDeletingEventArgs e) {
+                await NwindDataService.RemoveEmployeeAsync((EditableEmployee)e.DataItem);
+                await LoadGridDataAsync();
+            }
+            async Task Grid_EditModelSaving(GridEditModelSavingEventArgs e) {
+                if(e.IsNew)
+                    await NwindDataService.InsertEmployeeAsync((EditableEmployee)e.EditModel);
+                else
+                    await NwindDataService.UpdateEmployeeAsync((EditableEmployee)e.DataItem, (EditableEmployee)e.EditModel);
+                await LoadGridDataAsync();
+            }
+            async Task NewItem_Click() {
+                await Grid.StartEditNewRowAsync();
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

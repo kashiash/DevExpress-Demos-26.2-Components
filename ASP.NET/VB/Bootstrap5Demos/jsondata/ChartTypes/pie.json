@@ -1,0 +1,34 @@
+﻿[
+    {
+        "country": "China",
+        "population": 1382580000
+    },
+	{
+        "country": "India",
+        "population": 1314470000
+    },
+	{
+        "country": "USA",
+        "population": 324809000
+    },
+	{
+        "country": "Indonesia",
+        "population": 263510000
+    },
+	{
+        "country": "Brazil",
+        "population": 207350000
+    },
+	{
+        "country": "Pakistan",
+        "population": 196903000
+    },
+	{
+        "country": "Nigeria",
+        "population": 191836000
+    },
+    {
+        "country": "Others",
+        "population": 3615749000
+    }
+]

@@ -1,0 +1,40 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.AdaptabilityAppointmentViewModel
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model.Appointments)
+    .TimeZone("America/Los_Angeles")
+    .Views(new[] { SchedulerViewType.Week, SchedulerViewType.Month })
+    .CurrentView(SchedulerViewType.Month)
+    .CurrentDate(new DateTime(2021, 3, 25))
+    .AdaptivityEnabled(true)
+    .StartDayHour(9)
+    .Resources(res => { res.Add()
+        .FieldExpr("PriorityId")
+        .ValueExpr("Id")
+        .ColorExpr("Color")
+        .Label("Priority")
+        .Icon("tags")
+        .DisplayExpr("Text")
+        .AllowMultiple(true)
+        .DataSource(Model.Priorities);
+    })
+    .Height(590)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .RecurrenceRuleExpr("RecurrenceRule")
+    .AllDayExpr("AllDay")
+)
+
+@(Html.DevExtreme().SpeedDialAction()
+    .ID("speedDialAction")
+    .Icon("plus")
+    .OnClick("onPlusClick")
+)
+
+<script>
+    function onPlusClick(e) {
+        $("#scheduler").dxScheduler("instance").showAppointmentPopup();
+    }
+</script>

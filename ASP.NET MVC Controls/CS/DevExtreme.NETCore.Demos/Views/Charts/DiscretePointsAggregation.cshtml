@@ -1,0 +1,87 @@
+﻿@using DevExtreme.NETCore.Demos.Models.SampleData
+
+<div id="chart-demo">
+    @(Html.DevExtreme().Chart()
+        .ID("chart")
+        .Title(t => t.Text("Production of Crude Oil").Subtitle("(in Barrels)"))
+        .CommonSeriesSettings(s => {
+            s.Aggregation(a => a.Enabled(true).Method(ChartSeriesAggregationMethod.Avg))
+            .ArgumentField("State")
+            .ValueField("Value")
+            .Type(SeriesType.Bar);
+        })
+        .SeriesTemplate(t => t
+            .NameField("Series")
+            .CustomizeSeries("customizeSeries")
+        )
+        .Tooltip(t => t
+            .Enabled(true)
+            .Format(f => f.Type(Format.Millions).Precision(1))
+            .CustomizeTooltip("customizeTooltip")
+        )
+        .DataSource(Model)
+    )
+
+    <div class="options">
+        <div class="caption">Options</div>
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .ID("useAggregationToggle")
+                .Text("Aggregation enabled")
+                .Value(true)
+                .OnValueChanged(@<text>
+                    function(e) {
+                        $("#chart").dxChart("instance").option("commonSeriesSettings.aggregation.enabled", e.value);
+                        $("#aggregateFunctionSelector").dxSelectBox("instance").option("disabled", !e.value);
+                    }
+                </text>)
+            )
+        </div>
+        <div class="option">
+            <span>Method:</span>
+            @(Html.DevExtreme().SelectBox()
+                .ID("aggregateFunctionSelector")
+                .DataSource(new[] {
+                    new { DisplayName = "Average", Func = "avg" },
+                    new { DisplayName = "Sum", Func = "sum" },
+                    new { DisplayName = "Minimum", Func = "min" }
+                })
+                .Value("avg")
+                .ValueExpr("Func")
+                .DisplayExpr("DisplayName")
+                .InputAttr("aria-label", "Method")
+                .OnValueChanged(@<text>
+                    function(e) {
+                        $("#chart").dxChart("instance").option("commonSeriesSettings.aggregation.method", e.value);
+                    }
+                </text>)
+            )
+        </div>
+    </div>
+</div>
+
+<script>
+    var MAX_SUFFIX = "@SampleData.OilProductionMaxSeriesSuffix";
+
+    function customizeSeries(seriesName) {
+        var isMaxSeries = seriesName.endsWith(MAX_SUFFIX);
+        var year = isMaxSeries ? seriesName.slice(0, -MAX_SUFFIX.length) : seriesName;
+        var options = { barOverlapGroup: year };
+
+        if(isMaxSeries) {
+            options.aggregation = { enabled: true, method: "max" };
+            options.color = "#d3d3d3";
+            options.showInLegend = false;
+        }
+
+        return options;
+    }
+
+    function customizeTooltip(e) {
+        var month = e.point.data.Month;
+
+        return {
+            text: "<b>" + e.argumentText + "</b><br/>" + e.seriesName + (month ? " (" + month + ")" : "") + ": " + e.valueText
+        };
+    }
+</script>

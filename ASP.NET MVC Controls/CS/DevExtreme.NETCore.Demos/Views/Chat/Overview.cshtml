@@ -1,0 +1,64 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+
+@(Html.DevExtreme().Chat()
+    .ID("user-chat")
+    .User(user => user
+        .Id(Model.CurrentUser.Id)
+        .Name(Model.CurrentUser.Name)
+    )
+    .DataSource(Model.Messages)
+    .ReloadOnChange(false)
+    .SpeechToTextEnabled(true)
+    .OnMessageEntered("onMessageEntered")
+    .OnTypingStart("userChatTypingStart")
+    .OnTypingEnd("userChatTypingEnd")
+    .OnInitialized("userChatInitialized")
+)
+@(Html.DevExtreme().Chat()
+    .ID("support-chat")
+    .User(user => user
+        .Id(Model.SupportAgent.Id)
+        .Name(Model.SupportAgent.Name)
+        .AvatarUrl(Model.SupportAgent.AvatarUrl)
+    )
+    .DataSource(Model.Messages)
+    .ReloadOnChange(false)
+    .SpeechToTextEnabled(true)
+    .OnMessageEntered("onMessageEntered")
+    .OnTypingStart("supportChatTypingStart")
+    .OnTypingEnd("supportChatTypingEnd")
+    .OnInitialized("supportChatInitialized")
+)
+
+<script>
+    var userChat, supportChat;
+
+    function userChatInitialized({ component }) {
+        userChat = component;
+    }
+
+    function supportChatInitialized({ component }) {
+        supportChat = component;
+    }
+
+    function onMessageEntered({ message }) {
+        userChat.renderMessage(message);
+        supportChat.renderMessage(message);
+    }
+
+    function userChatTypingStart({ user }) {
+        supportChat.option('typingUsers', [user]);
+    }
+
+    function userChatTypingEnd() {
+        supportChat.option('typingUsers', []);
+    }
+
+    function supportChatTypingStart({ user }) {
+        userChat.option('typingUsers', [user]);
+    }
+
+    function supportChatTypingEnd() {
+        userChat.option('typingUsers', []);
+    }
+</script>

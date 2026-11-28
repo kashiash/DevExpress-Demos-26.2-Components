@@ -1,0 +1,168 @@
+﻿<div class="form">
+    <div class="dx-fieldset">
+        <div class="dx-fieldset-header">Default Mode</div>
+        <div class="dx-field">
+            <div class="dx-field-label">First Name</div>
+            <div class="dx-field-value">
+                @(Html.DevExtreme().Autocomplete()
+                    .DataSource(d => d.Mvc().LoadAction("GetNames"))
+                    .Placeholder("Type first name...")
+                    .OnValueChanged("name_changed")
+                )
+            </div>
+        </div>
+    </div>
+    <div class="dx-fieldset">
+        <div class="dx-fieldset-header">With Clear Button</div>
+        <div class="dx-field">
+            <div class="dx-field-label">Last Name</div>
+            <div class="dx-field-value">
+                @(Html.DevExtreme().Autocomplete()
+                    .DataSource(d => d.Mvc().LoadAction("GetSurnames"))
+                    .ShowClearButton(true)
+                    .Placeholder("Type last name...")
+                    .OnValueChanged("surname_changed")
+                )
+            </div>
+        </div>
+    </div>
+    <div class="dx-fieldset">
+        <div class="dx-fieldset-header">Disabled</div>
+        <div class="dx-field">
+            <div class="dx-field-label">Position</div>
+            <div class="dx-field-value">
+                @(Html.DevExtreme().Autocomplete()
+                    .DataSource(d => d.Mvc().LoadAction("GetPositions"))
+                    .Value("CEO")
+                    .Disabled(true)
+                    .InputAttr("aria-label", "Position")
+                    .OnValueChanged("position_changed")
+                )
+            </div>
+        </div>
+    </div>
+    <div class="dx-fieldset">
+        <div class="dx-fieldset-header">Custom Item Template and Data Source Usage</div>
+        <div class="dx-field">
+            <div class="dx-field-label">State</div>
+            <div class="dx-field-value">
+                @(Html.DevExtreme().Autocomplete()
+                    .DataSource(ds => ds.Mvc()
+                        .Controller("DataGridStatesLookup")
+                        .LoadAction("Get")
+                        .Key("ID")
+                    )
+                    .ValueExpr("Name")
+                    .Placeholder("Type state name...")
+                    .OnValueChanged("state_changed")
+                    .ItemTemplate(@<text>
+                        <div><%- Name %> (<%- Short %>)</div>
+                    </text>)
+                )
+            </div>
+        </div>
+    </div>
+    <div class="dx-fieldset">
+        <div class="dx-fieldset-header">With Custom Store and Search Options</div>
+        <div class="dx-field">
+            <div class="dx-field-label">Current Client</div>
+            <div class="dx-field-value">
+                @(Html.DevExtreme().Autocomplete()
+                    .DataSource(new JS("clientsStore"))
+                    .MinSearchLength(2)
+                    .SearchTimeout(500)
+                    .Placeholder("Type client name...")
+                    .ValueExpr("Text")
+                    .OnValueChanged("client_changed")
+                )
+            </div>
+        </div>
+    </div>
+    <div class="dx-fieldset">
+        <div class="dx-fieldset-header">Event Handling</div>
+        <div class="employees-data">
+            Employee data: <span id="employee-data"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    var firstName = "",
+        lastName = "",
+        position = "CEO",
+        state = "",
+        currentClient = "";
+
+    var clientsStore = new DevExpress.data.CustomStore({
+        key: "Value",
+        useDefaultSearch: true,
+        load(loadOptions) {
+            const deferred = $.Deferred();
+            const args = {};
+
+            [
+                'skip',
+                'take',
+                'filter'
+            ].forEach((option) => {
+                if (option in loadOptions && isNotEmpty(loadOptions[option])) {
+                    args[option] = JSON.stringify(loadOptions[option]);
+                }
+            });
+
+            $.ajax({
+                url: 'https://js.devexpress.com/Demos/Mvc/api/DataGridWebApi/CustomersLookup',
+                dataType: 'json',
+                data: args,
+                success(result) {
+                    deferred.resolve(result.data);
+                },
+                error() {
+                    deferred.reject('Data Loading Error');
+                },
+                timeout: 5000,
+            });
+    
+            return deferred.promise();
+        }
+    });
+
+    function isNotEmpty(value) {
+        return value !== undefined && value !== null && value !== '';
+    }
+    
+    function updateEmployeeInfo() {
+        var result = $.trim((firstName || "") + " " + (lastName || ""));
+
+        result += (result && position) ? (", " + position) : position || "";
+        result += (result && state) ? (", " + state) : state || "";
+        result += (result && currentClient) ? (", " + currentClient) : currentClient || "";
+
+        $("#employee-data").text(result);
+    }
+
+    function name_changed(data) {
+        firstName = data.value;
+        updateEmployeeInfo();
+    }
+
+    function surname_changed(data) {
+        lastName = data.value;
+        updateEmployeeInfo();
+    }
+
+    function position_changed(dat) {
+        position = data.value;
+        updateEmployeeInfo();
+    }
+
+    function state_changed(data) {
+        state = data.value;
+        updateEmployeeInfo();
+    }
+
+    function client_changed(data) {
+        currentClient = data.value;
+        updateEmployeeInfo();
+    }
+</script>

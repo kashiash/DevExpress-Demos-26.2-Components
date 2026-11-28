@@ -1,0 +1,90 @@
+﻿<UserControl x:Class="PivotGridDemo.PivotGridDemoRibbon"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:PivotGridDemo"
+             xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+             xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
+             xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
+             xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
+             xmlns:dxdb="http://schemas.devexpress.com/winfx/2008/xaml/demobase"
+             xmlns:printing="clr-namespace:DevExpress.XtraPrinting;assembly=DevExpress.Printing.v26.2.Core"
+             mc:Ignorable="d"
+             d:DesignHeight="300"
+             d:DesignWidth="300">
+    <dxr:RibbonControl>
+        <dxr:RibbonPage Caption="Demo">
+            <dxr:RibbonPageGroup Caption="Print and Export" IsVisible="{DXBinding '@a($local:PivotGridDemoRibbon).ExportPivotGrid != null'}">
+                <dxb:BarButtonItem Content="Print Preview"
+                                   Glyph="{dx:DXImage document_search}"
+                                   Command="{DXCommand Execute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.ShowRibbonPrintPreviewDialog()', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                <dxb:BarSplitButtonItem Content="Data Aware Export"
+                                        Hint="An advanced data export engine that supports a lot of MS Excel data analysis capabilites.">
+                    <dxmvvm:Interaction.Behaviors>
+                        <dxdb:BarSplitButtonItemBehavior />
+                    </dxmvvm:Interaction.Behaviors>
+                    <dxb:PopupMenu>
+                        <dxb:BarButtonItem Content="Export to XLSX"
+                                           Glyph="{dx:DXImage document_xlsx}"
+                                           Command="{DXCommand Execute='$local:DemoModuleExportHelper.ExportToXlsx(@a($local:PivotGridDemoRibbon).ExportPivotGrid)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to XLS"
+                                           Glyph="{dx:DXImage document_xls}"
+                                           Command="{DXCommand Execute='$local:DemoModuleExportHelper.ExportToXls(@a($local:PivotGridDemoRibbon).ExportPivotGrid)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to CSV"
+                                           Glyph="{dx:DXImage document_csv}"
+                                           Command="{DXCommand Execute='$local:DemoModuleExportHelper.ExportToCsv(@a($local:PivotGridDemoRibbon).ExportPivotGrid)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                    </dxb:PopupMenu>
+                </dxb:BarSplitButtonItem>
+                <dxb:BarSplitButtonItem Content="WYSIWYG Export"
+                                        Hint="Allows you to export data in various formats and provides numerous customization options.">
+                    <dxmvvm:Interaction.Behaviors>
+                        <dxdb:BarSplitButtonItemBehavior />
+                    </dxmvvm:Interaction.Behaviors>
+                    <dxb:PopupMenu>
+                        <dxb:BarButtonItem Content="Export to PDF"
+                                           Glyph="{dx:DXImage document_pdf}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Pdf)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to HTML"
+                                           Glyph="{dx:DXImage document_html}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Htm)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to MHT"
+                                           Glyph="{dx:DXImage document_mht}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Mht)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to RTF"
+                                           Glyph="{dx:DXImage document_rtf}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Rtf)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to XLSX"
+                                           Glyph="{dx:DXImage document_xlsx}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Xlsx)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to XLS"
+                                           Glyph="{dx:DXImage document_xls}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Xls)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to Text"
+                                           Glyph="{dx:DXImage document_txt, Palette=Neutral}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Txt)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to Image"
+                                           Glyph="{dx:DXImage document_img}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Image)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                        <dxb:BarButtonItem Content="Export to DOCX"
+                                           Glyph="{dx:DXImage document_docx}"
+                                           Command="{DXCommand Execute='$local:DemoModuleWYSIWYGExportHelper.DoExport(@a($local:PivotGridDemoRibbon).ExportPivotGrid, $printing:ExportFormat.Docx)', 
+                                                       CanExecute='@a($local:PivotGridDemoRibbon).ExportPivotGrid.IsEnabled'}" />
+                    </dxb:PopupMenu>
+                </dxb:BarSplitButtonItem>
+            </dxr:RibbonPageGroup>
+        </dxr:RibbonPage>
+    </dxr:RibbonControl>
+</UserControl>

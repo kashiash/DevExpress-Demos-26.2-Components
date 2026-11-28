@@ -1,0 +1,33 @@
+﻿<%@ Master Language="vb" AutoEventWireup="true" MasterPageFile="~/Layouts/Root.master" Inherits="DevExpress.Web.Demos.Layout_Document" Codebehind="Document.master.vb" %>
+<%@ Register Src="~/UserControls/LoadingContainer.ascx" TagPrefix="uc1" TagName="LoadingContainer" %>
+<%@ MasterType TypeName="DevExpress.Web.Demos.Layout_Root" %>
+<asp:Content runat="server" ContentPlaceHolderID="RootStylesPlaceholder">
+    <link rel="stylesheet" type="text/css" href='<%=DevExpress.Web.Demos.Utils.GetResourceWithVersionSuffix(ResolveUrl("~/Apps/Documents/Document.css"))%>' />
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootScriptsPlaceHolder">
+    <uc1:LoadingContainer runat="server" ID="LoadingContainer" />
+    <script>
+        function onControlsInitialized() { }
+        window.addEventListener('load', function (evt) {
+            var loadingContainer = document.getElementsByClassName('loading-container')[0];
+            if(loadingContainer && loadingContainer.parentNode)
+                loadingContainer.parentNode.removeChild(loadingContainer);
+        });
+    </script>
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootHeaderLeftContentPlaceHolder">
+    <dx:ASPxHyperLink ID="DocumentBackLink" runat="server" NavigateUrl="~/Apps/Documents/Default.aspx" ImageUrl="~/Content/Icons/back-button.svg" CssClass="back-button" Width="26px" Height="26px">
+    </dx:ASPxHyperLink>
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootHeaderTitlePlaceHolder">
+    <dx:ASPxLabel runat="server" ID="DocumentTitleLabel" CssClass="app-title" />
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootHeaderRightContentPlaceHolder">
+    <dx:ASPxHyperLink ID="DocumentEditLink" runat="server" ImageUrl="~/Content/Icons/edit.svg" ToolTip="Edit" Visible="false"
+        NavigateUrl="~/Apps/Documents/Default.aspx" CssClass="edit-button" Width="26px" Height="26px">
+    </dx:ASPxHyperLink>
+</asp:Content>
+<asp:Content ContentPlaceHolderID="RootContentPlaceholder" runat="Server">
+    <asp:ContentPlaceHolder ID="DocumentContentPlaceholder" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>

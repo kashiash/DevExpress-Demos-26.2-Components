@@ -1,0 +1,97 @@
+﻿@using DevExtreme.NETCore.Demos.Models
+@model IEnumerable<DataGridSale>
+
+@(Html.DevExtreme().DataGrid<DataGridSale>()
+    .ID("gridContainer")
+    .DataSource(Model)
+    .KeyExpr("Id")
+    .AllowColumnReordering(true)
+    .RowAlternationEnabled(true)
+    .Width("100%")
+    .ShowBorders(true)
+    .OnContentReady("contentReady")
+    .Paging(p => p.PageSize(10))
+    .Pager(p => p
+        .Visible(true)
+        .ShowPageSizeSelector(true)
+        .AllowedPageSizes(new[] { 10, 25, 50, 100 })
+    )
+    .SearchPanel(s => s
+        .Visible(true)
+        .HighlightCaseSensitive(true)
+    )
+    .GroupPanel(g => g.Visible(true))
+    .Grouping(g => g.AutoExpandAll(false))
+    .Columns(columns => {
+        columns.AddFor(m => m.Product)
+            .GroupIndex(0);
+
+        columns.AddFor(m => m.Amount)
+            .Caption("Sale Amount")
+            .DataType(GridColumnDataType.Number)
+            .Format(Format.Currency)
+            .Alignment(HorizontalAlignment.Right);
+
+        columns.AddFor(m => m.Discount)
+            .Caption("Discount %")
+            .DataType(GridColumnDataType.Number)
+            .Format(Format.Percent)
+            .Alignment(HorizontalAlignment.Right)
+            .AllowGrouping(false)
+            .CssClass("bullet")
+            .CellTemplate(@<text>
+                @(Html.DevExtreme().Bullet()
+                    .Value(new JS("value * 100"))
+                    .Size(s => s
+                        .Height(35)
+                        .Width(150)
+                    )
+                    .Margin(m => m
+                        .Top(5)
+                        .Bottom(0)
+                        .Left(5)
+                    )
+                    .ShowTarget(false)
+                    .ShowZeroLevel(true)
+                    .StartScaleValue(0)
+                    .EndScaleValue(100)
+                    .Tooltip(t => t
+                        .Enabled(true)
+                        .Font(f => f.Size(18))
+                        .PaddingTopBottom(2)
+                        .CustomizeTooltip("customizeTooltip")
+                    )
+                )
+            </text>);
+
+        columns.AddFor(m => m.SaleDate)
+            .DataType(GridColumnDataType.Date);
+
+        columns.AddFor(m => m.Region)
+            .DataType(GridColumnDataType.String);
+
+        columns.AddFor(m => m.Sector)
+            .DataType(GridColumnDataType.String);
+
+        columns.AddFor(m => m.Channel)
+            .DataType(GridColumnDataType.String);
+
+        columns.AddFor(m => m.Customer)
+            .DataType(GridColumnDataType.String)
+            .Width(150);
+    })
+)
+
+<script>
+    var collapsed = false;
+    function contentReady(e) {
+        if(!collapsed) {
+            collapsed = true;
+            e.component.expandRow(["EnviroCare"]);
+        }
+    }
+
+    function customizeTooltip(pointsInfo) {
+        return { text: parseInt(pointsInfo.originalValue) + "%" };
+    }
+</script>

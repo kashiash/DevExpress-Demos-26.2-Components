@@ -1,0 +1,23 @@
+﻿.options {
+    padding: 20px;
+    background-color: var(--dx-color-options-panel-bg);
+    margin-top: 20px;
+}
+
+.option {
+    margin-top: 10px;
+}
+
+.caption {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.option > label {
+    margin-right: 10px;
+}
+
+.option > .dx-selectbox {
+    display: inline-block;
+    vertical-align: middle;
+}

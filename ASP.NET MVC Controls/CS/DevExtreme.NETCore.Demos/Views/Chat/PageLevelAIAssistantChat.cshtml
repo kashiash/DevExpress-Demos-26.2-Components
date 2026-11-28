@@ -1,0 +1,185 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+
+@(Html.DevExtreme().Popup()
+    .ID("aiAssistantContainer")
+    .Title("AI Assistant")
+    .WrapperAttr("class", "chat-popup")
+    .Width(400)
+    .Height("90%")
+    .DragEnabled(true)
+    .ResizeEnabled(true)
+    .ShowCloseButton(true)
+    .Shading(false)
+    .Visible(false)
+    .OnHiding("onPopupHiding")
+    .OnShowing("onPopupShowing")
+    .Position(p => p
+        .My(HorizontalAlignment.Right, VerticalAlignment.Top)
+        .At(HorizontalAlignment.Right, VerticalAlignment.Top)
+        .Of(".demo-container")
+        .Offset(-20, 20)
+    )
+    .ContentTemplate(new TemplateName("ai-chat-template"))
+    .ToolbarItems(barItems => {
+        barItems.Add()
+            .Toolbar(Toolbar.Top)
+            .Location(ToolbarItemLocation.After)
+            .CssClass("ai-chat-clear-button")
+            .Widget(widget => widget.Button()
+                .Icon("clearhistory")
+                .Disabled(true)
+                .Hint("Clear chat")
+                .OnClick("clearChat")
+                .OnInitialized("onClearButtonInitialized")
+            );
+    })
+)
+
+@using (Html.DevExtreme().NamedTemplate("ai-chat-template")) {
+    @(Html.DevExtreme().Chat()
+        .ElementAttr("class", "ai-chat-content")
+        .Height("100%")
+        .ShowAvatar(false)
+        .Width("auto")
+        .DataSource(new JS("chatDataSource"))
+        .ReloadOnChange(true)
+        .User(u => u.Id(Model.CurrentUser.Id))
+        .ShowUserName(false)
+        .SpeechToTextEnabled(true)
+        .Suggestions(s => s
+            .Items(items => {
+                items.Add()
+                    .Text("Change State to Texas")
+                    .Option("prompt", "Change State to Texas");
+                items.Add()
+                    .Text("Filter Completed Tasks")
+                    .Option("prompt", "Filter Completed Tasks");
+            })
+            .OnItemClick("onSuggestionClick")
+        )
+        .EmptyViewTemplate(@<text>
+            <div class="dx-chat-messagelist-empty-image dx-ai-chat__empty-image"></div>
+            <div class="dx-chat-messagelist-empty-message ai-chat-empty-message"><%- emptyViewMessage %></div>
+            <div class="dx-chat-messagelist-empty-prompt ai-chat-empty-prompt"><%= emptyViewPrompt %></div>
+        </text>)
+        .OnMessageEntered("onMessageEntered")
+        .OnInitialized("onChatInitialized")
+    )
+}
+
+@(Html.DevExtreme().SpeedDialAction()
+    .ID("ai-fab")
+    .Icon("sparkle")
+    .Label("AI Assistant")
+    .OnClick("onFabClick")
+)
+
+<script>
+    let chatInstance;
+    let clearButtonInstance;
+
+    function getPopupInstance() {
+        return $("#aiAssistantContainer").dxPopup("instance");
+    }
+
+    function getFabInstance() {
+        return $("#ai-fab").dxSpeedDialAction("instance");
+    }
+
+    const emptyViewMessage = "How can I help with this page?";
+    const emptyViewPrompt =
+        "Update employee information in the <b>Form</b>.\nChange task presentation in the <b>DataGrid</b>: filter and sort data, change column visibility.";
+
+    const chatDataSource = {
+        store: new DevExpress.data.ArrayStore({ key: "id" }),
+    };
+
+    function pushMessage(message) {
+        chatInstance
+            .getDataSource()
+            .store()
+            .push([
+                {
+                    type: "insert",
+                    data: {
+                        id: Date.now() + Math.random(),
+                        timestamp: new Date(),
+                        ...message,
+                    },
+                },
+            ]);
+    }
+
+    function onSuggestionClick(e) {
+        const { prompt } = e.itemData;
+        const message = {
+            id: Date.now() + Math.random(),
+            timestamp: new Date(),
+            author: { id: currentUserId },
+            text: prompt,
+        };
+
+        pushMessage(message);
+        handleUserMessage(message);
+    }
+
+    function setDisabled(disabled) {
+        chatInstance.option("disabled", disabled);
+    }
+
+    function updateClearButtonState() {
+        const items = chatInstance.getDataSource().items();
+        clearButtonInstance?.option("disabled", items.length === 0);
+    }
+
+    function clearChat() {
+        const store = chatInstance.getDataSource().store();
+
+        store.clear();
+        chatInstance.getDataSource().reload();
+        updateClearButtonState();
+    }
+
+    function handleUserMessage(message) {
+        setDisabled(true);
+        clearButtonInstance.option("disabled", true);
+
+        const finish = () => {
+            setDisabled(false);
+            updateClearButtonState();
+        };
+
+        const routed = routeMessage(message.text, {
+            form: getFormInstance(),
+            gridInstance: getGridInstance(),
+            aiIntegration,
+            pushMessage,
+        });
+
+        routed.finally(finish);
+    }
+
+    function onChatInitialized(e) {
+        chatInstance = e.component;
+    }
+
+    function onClearButtonInitialized(e) {
+        clearButtonInstance = e.component;
+    }
+
+    function onMessageEntered(e) {
+        handleUserMessage(e.message);
+    }
+
+    function onPopupHiding() {
+        getFabInstance().option("visible", true);
+    }
+
+    function onPopupShowing() {
+        getFabInstance().option("visible", false);
+    }
+
+    function onFabClick() {
+        getPopupInstance().toggle();
+    }
+</script>

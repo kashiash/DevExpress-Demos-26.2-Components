@@ -1,0 +1,55 @@
+@{
+    var steps = new object[] {
+        new { text = "A", label = "Cart", icon = "cart" },
+        new { text = "B", label = "Shipping Info", icon = "clipboardtasklist" },
+        new { text = "C", label = "Promo Code", icon = "gift", optional = true },
+        new { text = "D", label = "Checkout", icon = "packagebox" },
+        new { text = "E", label = "Ordered", icon = "checkmarkcircle" }
+    };
+}
+
+<div id="label-customStepShape" class="stepper-label">Custom Step Shape</div>
+@(Html.DevExtreme().Stepper()
+    .ID("customStepShape")
+    .SelectedIndex(2)
+    .DataSource(steps)
+    .Linear(false)
+    .ElementAttr("aria-labelledby", "label-customStepShape")
+    .ItemTemplate(@<text>
+        <div class="dx-step-indicator">
+            <i class="dx-icon dx-icon-<%- icon %>"></i>
+        </div>
+        <div class="dx-step-caption">
+            <div class="dx-step-label"><%- label %></div>
+            <% if (typeof optional !== "undefined" && optional) { %>
+                <div class="dx-step-optional-mark">(Optional)</div>
+            <% } %>
+        </div>
+    </text>)
+)
+
+<div id="label-labelOnly" class="stepper-label">Label Only</div>
+@(Html.DevExtreme().Stepper()
+    .ID("labelOnly")
+    .SelectedIndex(2)
+    .DataSource(steps)
+    .Linear(false)
+    .ElementAttr("aria-labelledby", "label-labelOnly")
+    .ItemTemplate(@<text>
+        <div class="dx-step-caption">
+            <div class="dx-step-label"><%- label %></div>
+        </div>
+    </text>)
+)
+
+<div id="label-iconOnly" class="stepper-label">Icon Only</div>
+@(Html.DevExtreme().Stepper()
+    .ID("iconOnly")
+    .SelectedIndex(2)
+    .DataSource(steps)
+    .Linear(false)
+    .ElementAttr("aria-labelledby", "label-iconOnly")
+    .ItemTemplate(@<text>
+        <i class="dx-icon dx-icon-<%- icon %>" role="img" aria-label="<%- label %>"></i>
+    </text>)
+)

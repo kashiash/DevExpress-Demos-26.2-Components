@@ -1,0 +1,21 @@
+﻿<Router AppAssembly="@typeof(Program).Assembly"
+        AdditionalAssemblies="[typeof(DevExpress.ExpressApp.Blazor.BlazorApplication).Assembly]"
+        NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" />
+    </Found>
+</Router>
+@code {
+    [Inject]
+    MainDemo.Blazor.Server.Services.InitialApplicationStateInitializer InitialApplicationStateInitializer { get; set; } = default!;
+    [Parameter]
+    [EditorRequired]
+    public MainDemo.Blazor.Server.Services.InitialApplicationState InitialApplicationState { get; set; }
+    protected override void OnInitialized() {
+        if (InitialApplicationState is null) {
+            throw new ArgumentNullException(nameof(InitialApplicationState));
+        }
+        InitialApplicationStateInitializer.Initialize(InitialApplicationState);
+        base.OnInitialized();
+    }
+}

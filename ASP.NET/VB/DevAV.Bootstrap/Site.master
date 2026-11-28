@@ -1,0 +1,99 @@
+﻿<%@ Master Language="vb" AutoEventWireup="true" Inherits="DevExpress.Web.Demos.Bootstrap.SiteMaster" MasterPageFile="~/Root.Master" Codebehind="Site.Master.vb" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="HeaderHolder" Runat="Server" />
+<asp:Content ID="Content2" ContentPlaceHolderID="RootPlaceHolder" Runat="Server">
+    <dx:PageViewerPopup ID="PageViewerPopup" runat="server" />
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary text-white" role="navigation">
+        <a runat="server" class="navbar-brand" href="Dashboard.aspx" ></a>
+        <button type="button" class="navbar-toggler navbar-toggler-right" data-bs-toggle="collapse" data-bs-target=".main-menu-container">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse main-menu-container" >
+            <dx:BootstrapMenu ID="MainMenu" runat="server" Orientation="Horizontal" SyncSelectionMode="CurrentPath" ShowPopOutImages="True" EnableViewState="false" >
+                <CssClasses Control="main-menu ml-auto" Separator="d-block d-md-none"></CssClasses>
+                <SettingsBootstrap NavbarMode="true" ></SettingsBootstrap>
+                <Items>
+                    <dx:BootstrapMenuItem Text="Dashboard" NavigateUrl="Dashboard.aspx"></dx:BootstrapMenuItem>
+                    <dx:BootstrapMenuItem Text="Customers" NavigateUrl="Customers.aspx"></dx:BootstrapMenuItem>
+                    <dx:BootstrapMenuItem Text="Employees" NavigateUrl="Employees.aspx"></dx:BootstrapMenuItem>
+                    <dx:BootstrapMenuItem Text="Tasks" NavigateUrl="Tasks.aspx"></dx:BootstrapMenuItem>
+                    <dx:BootstrapMenuItem Text="Products" NavigateUrl="Products.aspx"></dx:BootstrapMenuItem>
+                    <dx:BootstrapMenuItem Text="Themes" Name="Themes" CssClass="themes-item" BeginGroup="true" 
+                        IconCssClass="fa fa-cogs d-none d-lg-inline mr-0" TextCssClass="d-lg-none">
+                        <Items>
+                            <dx:BootstrapMenuItem CssClass="themes-item-caption d-none d-lg-inline-block">
+                                <Template>Color Themes:</Template>
+                            </dx:BootstrapMenuItem>
+                        </Items>
+                    </dx:BootstrapMenuItem>
+                </Items>
+                <ClientSideEvents ItemClick="DevAV.MainMenu_ItemClick" />
+            </dx:BootstrapMenu>
+        </div>
+    </nav>
+    <div class="main-content-container">
+        <div class="filter-panel d-none d-lg-block">
+            <dx:BootstrapAccordion ID="FilterNavBar" ClientInstanceName="filterNavBar" runat="server" SyncSelectionMode="None" 
+                AllowSelectItem="True" AllowExpanding="False" EnableViewState="false" >
+                <CssClasses Control="filter-navbar" />
+                <Groups>
+                    <dx:BootstrapAccordionGroup Text="FILTER" Name="Favorites" />
+                </Groups>
+                <ClientSideEvents Init="DevAV.FilterNavBar_Init" ItemClick="DevAV.FilterNavBar_ItemClick" />
+            </dx:BootstrapAccordion>
+        </div>
+        <div class="main-content">
+            <div class="main-toolbar-container flex-column flex-md-row">
+                <dx:BootstrapToolbar ID="MainToolbar" runat="server" ClientInstanceName="mainToolbar" DataSourceID="ToolbarMenuDataSource" 
+                    OnItemDataBound="ToolbarMenu_ItemDataBound" OnCustomJSProperties="ToolbarMenu_CustomJSProperties">
+                    <ClientSideEvents ItemClick="DevAV.ToolbarMenu_ItemClick" />
+                    <CssClasses Control="main-toolbar" />
+                </dx:BootstrapToolbar>
+                <dx:BootstrapButtonEdit ID="SearchBox" runat="server" NullText="Type to Search..." NullTextDisplayMode="UnfocusedAndFocused" ClientInstanceName="searchBox">
+                    <CssClasses Control="search-box mt-2 mt-md-0 flex-grow-1 flex-md-grow-0" />
+                    <Buttons>
+                        <dx:BootstrapEditButton IconCssClass="fa fa-search"></dx:BootstrapEditButton>
+                    </Buttons>
+                </dx:BootstrapButtonEdit>
+            </div>
+            <dx:BootstrapCallbackPanel ID="MainCallbackPanel" runat="server" ClientInstanceName="mainCallbackPanel" OnCallback="MainCallbackPanel_Callback">
+                <ContentCollection>
+                    <dx:ContentControl>
+                        <dx:ASPxHiddenField ID="HiddenField" runat="server" ClientInstanceName="hiddenField" OnInit="HiddenField_Init" />
+                        <asp:ContentPlaceHolder ID="MainContentPlaceHolder" runat="server" />
+                    </dx:ContentControl>
+                </ContentCollection>
+                <ClientSideEvents EndCallback="DevAV.MainCallbackPanel_EndCallback" />
+            </dx:BootstrapCallbackPanel>
+        </div>
+    </div>
+    <div class="footer">
+        <div>
+            <a href="https://www.devexpress.com/"><img src="Content/Images/FooterLogo.png" alt="DevExpress" /></a>
+        </div>
+        <div>
+            <span>Powered by DevExpress ASP.NET Controls</span>
+            <a href="https://go.devexpress.com/Demo_2013_DownloadTrial.aspx">Download your free 30-day trial</a>
+        </div>
+    </div>
+    <dx:BootstrapPopupControl ID="ReadOnlyPopup" runat="server" ClientInstanceName="readOnlyPopup" 
+        HeaderText="Information"  
+        PopupAnimationType="Fade" CloseOnEscape="true" Modal="True" CloseAction="OuterMouseClick">
+        <SettingsAdaptivity Mode="Always" VerticalAlign="WindowCenter" />
+        <ContentCollection>
+            <dx:ContentControl runat="server">
+                <p>
+                    Data modifications are not allowed in the online demo.
+                </p>
+                <p>
+                    If you need to test data editing functionality, 
+                    please install DevExpress components on your machine and run the demo locally.
+                </p>
+            </dx:ContentControl>
+        </ContentCollection>
+    </dx:BootstrapPopupControl>
+    <dx:BootstrapPopupControl ID="EditMessagePopup" runat="server" ClientInstanceName="editMessagePopup"
+        HeaderText="Information" CloseOnEscape="true" OnCustomJSProperties="EditMessagePopup_CustomJSProperties">
+        <SettingsAdaptivity Mode="Always" VerticalAlign="WindowCenter" />
+    </dx:BootstrapPopupControl>
+    <asp:XmlDataSource ID="ToolbarMenuDataSource" runat="server" DataFile="~/App_Data/Menu.xml" OnInit="ToolbarMenuDataSource_Init" />
+</asp:Content>

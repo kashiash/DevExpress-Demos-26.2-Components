@@ -1,0 +1,56 @@
+<div class="dx-fieldset">
+    <div class="dx-field">
+        <div class="dx-field-label">Locale-dependent format</div>
+        <div class="dx-field-value">
+            @(Html.DevExtreme().DateBox()
+                .InputAttr("aria-label", "Date Time")
+                .Placeholder("12/31/2025, 2:52 PM")
+                .Type(DateBoxType.DateTime)
+                .ShowClearButton(true)
+                .UseMaskBehavior(true)
+            )
+        </div>
+    </div>
+    <div class="dx-field">
+        <div class="dx-field-label">Built-in predefined format</div>
+        <div class="dx-field-value">
+            @(Html.DevExtreme().DateBox()
+                .InputAttr("aria-label", "Date")
+                .Placeholder("10/16/2025")
+                .ShowClearButton(true)
+                .UseMaskBehavior(true)
+                .DisplayFormat("shortdate")
+                .Type(DateBoxType.Date)
+                .Value(new DateTime(2025, 10, 16, 15, 8, 12))
+            )
+        </div>
+    </div>
+    <div class="dx-field">
+        <div class="dx-field-label">Locale Data Markup Language (LDML) pattern</div>
+        <div class="dx-field-value">
+            @(Html.DevExtreme().DateBox()
+                .InputAttr("aria-label", "Date")
+                .Placeholder("Thursday, 16 of Oct, 2025 14:52")
+                .ShowClearButton(true)
+                .UseMaskBehavior(true)
+                .DisplayFormat("EEEE, d of MMM, yyyy HH:mm")
+                .Value(new DateTime(2025, 10, 16, 15, 8, 12))
+                .Type(DateBoxType.DateTime)
+            )
+        </div>
+    </div>
+    <div class="dx-field">
+        <div class="dx-field-label">Format with literal characters</div>
+        <div class="dx-field-value">
+            @(Html.DevExtreme().DateBox()
+                .InputAttr("aria-label", "Date")
+                .Placeholder("Year: 2025")
+                .ShowClearButton(true)
+                .UseMaskBehavior(true)
+                .DisplayFormat("'Year': yyyy")
+                .Type(DateBoxType.Date)
+                .Value(new DateTime(2025, 10, 16, 15, 8, 12))
+            )
+        </div>
+    </div>
+</div>

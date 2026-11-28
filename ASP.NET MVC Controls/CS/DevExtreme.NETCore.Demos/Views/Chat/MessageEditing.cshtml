@@ -1,0 +1,129 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+
+@{
+    var editingOptions = new[]
+    {
+        new { Text = "Enabled", Value = "enabled" },
+        new { Text = "Disabled", Value = "disabled" },
+        new { Text = "Only the last message (custom)", Value = "custom" }
+    };
+}
+
+<div class="chat-container">
+    @(Html.DevExtreme().Chat()
+        .ID("chat")
+        .Height(600)
+        .User(user => user
+            .Id(Model.CurrentUser.Id)
+            .Name(Model.CurrentUser.Name)
+        )
+        .DataSource(new JS("dataSource"))
+        .ReloadOnChange(false)
+        .Editing(e => e.AllowUpdating(true).AllowDeleting(true))
+        .OnInitialized("chat_onInitialized")
+        .OnMessageEntered("chat_onMessageEntered")
+        .OnMessageDeleted("chat_onMessageDeleted")
+        .OnMessageUpdated("chat_onMessageUpdated")
+    )
+</div>
+<div class="options">
+    <div class="caption">Options</div>
+
+    <div class="option">
+        <span>Allow Editing:</span>
+        @(Html.DevExtreme().SelectBox()
+            .DataSource(editingOptions)
+            .DisplayExpr("Text")
+            .ValueExpr("Value")
+            .InputAttr("aria-label", "Allow Editing")
+            .Value(editingOptions[0].Value)
+            .OnValueChanged("selectBox_allowUpdating_onValueChanged")
+        )
+    </div>
+
+    <div class="option">
+        <span>Allow Deleting:</span>
+        @(Html.DevExtreme().SelectBox()
+            .DataSource(editingOptions)
+            .DisplayExpr("Text")
+            .ValueExpr("Value")
+            .InputAttr("aria-label", "Allow Deleting")
+            .Value(editingOptions[0].Value)
+            .OnValueChanged("selectBox_allowDeleting_onValueChanged")
+        )
+    </div>
+</div>
+
+<script>
+    let chat = null;
+    let lastUserMessageId = null;
+    const user = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CurrentUser));
+    const store = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Messages));
+
+    const customStore = new DevExpress.data.CustomStore({
+        key: "id",
+        load: async () => [...store],
+        insert: async (message) => {
+            store.push(message);
+            return message;
+        },
+    });
+
+    const dataSource = new DevExpress.data.DataSource({
+        store: customStore,
+        paginate: false,
+    });
+
+    const editingStrategy = {
+        enabled: true,
+        disabled: false,
+        custom: ({ component, message }) => {
+            const { items, user } = component.option();
+            const userId = user.id;
+
+            const lastNotDeletedMessage = items.findLast((item) => {
+                return item.author?.id === userId && !item.isDeleted;
+            });
+
+            return message.id === lastNotDeletedMessage?.id;
+        },
+    };
+
+    function chat_onInitialized({ component }) {
+        chat = component;
+    }
+
+    function chat_onMessageEntered({ message }) {
+        dataSource.store().push([{
+            type: "insert",
+            data: {
+                ...message,
+                id: new DevExpress.data.Guid(),
+            },
+        }]);
+    }
+
+    function chat_onMessageDeleted({ message }) {
+        dataSource.store().push([{
+            type: "update",
+            key: message.id,
+            data: { isDeleted: true },
+        }]);
+    }
+
+    function chat_onMessageUpdated({ message, text }) {
+        dataSource.store().push([{
+            type: "update",
+            key: message.id,
+            data: { text, isEdited: true },
+        }]);
+    }
+
+    function selectBox_allowUpdating_onValueChanged({ value }) {
+        chat.option("editing.allowUpdating", editingStrategy[value]);
+    }
+
+    function selectBox_allowDeleting_onValueChanged({ value }) {
+        chat.option("editing.allowDeleting", editingStrategy[value]);
+    }
+</script>

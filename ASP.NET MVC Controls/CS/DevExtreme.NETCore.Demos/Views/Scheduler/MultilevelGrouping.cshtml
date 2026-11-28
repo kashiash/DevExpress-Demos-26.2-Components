@@ -1,0 +1,205 @@
+@model DevExtreme.NETCore.Demos.ViewModels.MultilevelGroupingViewModel
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model.Appointments)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .Views(views => {
+        views.Add()
+            .Name("Vertical Grouping")
+            .Type(SchedulerViewType.WorkWeek)
+            .GroupOrientation(Orientation.Vertical)
+            .CellDuration(60);
+
+        views.Add()
+            .Name("Horizontal Grouping")
+            .Type(SchedulerViewType.WorkWeek)
+            .GroupOrientation(Orientation.Horizontal);
+    })
+    .CurrentView("Vertical Grouping")
+    .CurrentDate(new DateTime(2026, 7, 13))
+    .StartDayHour(9)
+    .EndDayHour(16)
+    .Groups(new[] { "AssigneeId" })
+    .Resources(res => {
+        res.Add()
+            .FieldExpr("AssigneeId")
+            .DataSource(Model.Assignees)
+            .ValueExpr("Id")
+            .DisplayExpr("Text")
+            .ColorExpr("Color")
+            .ParentIdExpr("ParentId")
+            .Label("Employee")
+            .AllowMultiple(true)
+            .Icon("user");
+    })
+    .CrossScrollingEnabled(false)
+    .ShowAllDayPanel(false)
+    .ShowCurrentTimeIndicator(false)
+    .Height(700)
+    .OnOptionChanged("onOptionChanged")
+    .OnAppointmentFormOpening("onAppointmentFormOpening")
+)
+
+<script>
+    const assignees = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Assignees));
+    const rooms = assignees.filter(function(item) { return item.ParentId === null; });
+
+    function employeesOf(roomId) {
+        return assignees.filter(function(item) { return item.ParentId === roomId; });
+    }
+
+    function roomOf(assigneeId) {
+        const employee = assignees.find(function(item) { return item.Id === assigneeId; });
+        return employee ? employee.ParentId : null;
+    }
+
+    function findItem(items, predicate) {
+        for (let i = 0; i < items.length; i += 1) {
+            if (predicate(items[i])) {
+                return { list: items, index: i };
+            }
+
+            if (items[i].items) {
+                const found = findItem(items[i].items, predicate);
+                if (found) {
+                    return found;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    function createRoomGroup(form, roomId) {
+        return {
+            itemType: 'group',
+            name: 'roomGroup',
+            cssClass: 'dx-scheduler-form-group-with-icon',
+            colCount: 2,
+            colCountByScreen: { xs: 2 },
+            items: [
+                {
+                    colSpan: 1,
+                    name: 'roomIcon',
+                    cssClass: 'dx-scheduler-form-icon',
+                    template: function() {
+                        return $('<div>').addClass('dx-icon dx-icon-conferenceroomoutline');
+                    }
+                },
+                {
+                    itemType: 'simple',
+                    name: 'roomEditor',
+                    colSpan: 1,
+                    label: { visible: false },
+                    editorType: 'dxSelectBox',
+                    editorOptions: {
+                        dataSource: rooms,
+                        displayExpr: 'ShortText',
+                        valueExpr: 'Id',
+                        value: roomId,
+                        placeholder: 'Room',
+                        stylingMode: form.getEditor('AssigneeId')?.option('stylingMode'),
+                        onValueChanged: function(e) {
+                            const editor = form.getEditor('AssigneeId');
+                            if (editor) {
+                                editor.option('dataSource', e.value ? employeesOf(e.value) : []);
+                                editor.option('value', []);
+                            }
+                        }
+                    }
+                }
+            ]
+        };
+    }
+
+    function renderEmployeeTag(data) {
+        const tag = document.createElement('div');
+
+        tag.className = 'dx-tag-content';
+        tag.style.backgroundColor = data.Color || '';
+        tag.style.borderColor = data.Color || 'transparent';
+        tag.textContent = data.Text;
+
+        const removeButton = document.createElement('div');
+        removeButton.className = 'dx-tag-remove-button';
+        tag.appendChild(removeButton);
+
+        return tag;
+    }
+
+    function hideLabels(items) {
+        items.forEach(function(item) {
+            if (item.items) {
+                hideLabels(item.items);
+            } else if (item.dataField !== 'allDay') {
+                item.label = Object.assign({}, item.label, { visible: false });
+            }
+        });
+    }
+
+    function roomIdOf(appointmentData) {
+        const assigneeIds = appointmentData && appointmentData.AssigneeId;
+        const assigneeId = Array.isArray(assigneeIds) ? assigneeIds[0] : assigneeIds;
+        return roomOf(assigneeId);
+    }
+
+    function requireEmployee(items) {
+        const found = findItem(items, function(item) { return item.dataField === 'AssigneeId'; });
+        if (!found) {
+            return;
+        }
+
+        const item = found.list[found.index];
+        item.validationRules = [{ type: 'required', message: 'Employee is required' }];
+        item.editorOptions = Object.assign({}, item.editorOptions, { tagTemplate: renderEmployeeTag });
+    }
+
+    function hideGroup(items, name) {
+        const found = findItem(items, function(item) { return item.name === name; });
+        if (found) {
+            found.list[found.index].visible = false;
+        }
+    }
+
+    function onOptionChanged(e) {
+        if (e.name === 'currentView') {
+            e.component.option('crossScrollingEnabled', e.value === 'Horizontal Grouping');
+        }
+    }
+
+    function onAppointmentFormOpening(e) {
+        const form = e.form;
+        const items = form.option('items');
+
+        if (findItem(items, function(item) { return item.name === 'roomGroup'; })) {
+            return;
+        }
+
+        const roomId = roomIdOf(e.appointmentData);
+        const mainGroup = items.find(function(item) { return item.name === 'mainGroup'; });
+        const employee = findItem(items, function(item) { return item.name === 'AssigneeIdGroup'; });
+        const repeatEditor = form.getEditor('repeatEditor');
+        const repeatValue = repeatEditor && repeatEditor.option('value');
+
+        if (employee) {
+            employee.list.splice(employee.index, 0, createRoomGroup(form, roomId));
+        }
+        hideLabels(mainGroup && mainGroup.items ? mainGroup.items : []);
+        requireEmployee(items);
+        hideGroup(items, 'descriptionGroup');
+
+        form.option('items', items.slice());
+
+        if (repeatEditor) {
+            repeatEditor.option('value', repeatValue);
+        }
+
+        const assigneeEditor = form.getEditor('AssigneeId');
+        if (assigneeEditor) {
+            assigneeEditor.option('dataSource', roomId ? employeesOf(roomId) : []);
+        }
+    }
+</script>

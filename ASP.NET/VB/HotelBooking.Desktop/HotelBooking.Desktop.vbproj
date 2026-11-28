@@ -1,0 +1,522 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0D6FE358-6386-4140-846F-7B4BD50D530C}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace></RootNamespace>
+    <AssemblyName>HotelBooking.Desktop</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp"><Private>False</Private></Reference>
+    <Reference Include="System.Web.DynamicData"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Entity"><Private>False</Private></Reference>
+    <Reference Include="System.Web.ApplicationServices"><Private>False</Private></Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations"><Private>False</Private></Reference>
+    <Reference Include="System"><Private>False</Private></Reference>
+    <Reference Include="System.Data"><Private>False</Private></Reference>
+    <Reference Include="System.Core"><Private>False</Private></Reference>
+    <Reference Include="System.Data.DataSetExtensions"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Extensions"><Private>False</Private></Reference>
+    <Reference Include="System.Xml.Linq"><Private>False</Private></Reference>
+    <Reference Include="System.Drawing"><Private>False</Private></Reference>
+    <Reference Include="System.Web"><Private>False</Private></Reference>
+    <Reference Include="System.Xml"><Private>False</Private></Reference>
+    <Reference Include="System.Configuration"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Services"><Private>False</Private></Reference>
+    <Reference Include="System.EnterpriseServices"><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxThemes.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2.Web">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2.Web.WebForms">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.PivotGrid.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Web" />
+    <Import Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\HotelBooking.mdf" />
+    <Content Include="Booking.aspx" />
+    <Content Include="Content\Images\172x35.svg" />
+    <Content Include="Content\Images\Banner.jpg" />
+    <Content Include="Content\Images\calendar.png" />
+    <Content Include="Content\Images\captcha-refresh.png" />
+    <Content Include="Content\Images\card_ax.png" />
+    <Content Include="Content\Images\card_maestro.png" />
+    <Content Include="Content\Images\card_master.png" />
+    <Content Include="Content\Images\card_visa.png" />
+    <Content Include="Content\Images\cc.png" />
+    <Content Include="Content\Images\Cities\Athens.jpg" />
+    <Content Include="Content\Images\Cities\Barcelona.jpg" />
+    <Content Include="Content\Images\Cities\Berlin.jpg" />
+    <Content Include="Content\Images\Cities\Cairo.jpg" />
+    <Content Include="Content\Images\Cities\LA.jpg" />
+    <Content Include="Content\Images\Cities\London.jpg" />
+    <Content Include="Content\Images\Cities\NY.jpg" />
+    <Content Include="Content\Images\Cities\Paris.jpg" />
+    <Content Include="Content\Images\Cities\Prague.jpg" />
+    <Content Include="Content\Images\Cities\Rio.jpg" />
+    <Content Include="Content\Images\Cities\Sydney.jpg" />
+    <Content Include="Content\Images\Cities\Tokoyo.jpg" />
+    <Content Include="Content\Images\Cities\Vienna.jpg" />
+    <Content Include="Content\Images\Header.png" />
+    <Content Include="Content\Images\help.png" />
+    <Content Include="Content\Images\list-image.png" />
+    <Content Include="Content\Images\offer-close-ico.png" />
+    <Content Include="Content\Images\r-close.png" />
+    <Content Include="Content\Images\rating-map.png" />
+    <Content Include="Content\Images\RoomColButton.png" />
+    <Content Include="Content\Images\RoomExpButton.png" />
+    <Content Include="Content\Images\search.png" />
+    <Content Include="Content\Images\star.png" />
+    <Content Include="Content\Images\star1.png" />
+    <Content Include="Content\Images\star2.png" />
+    <Content Include="Content\Images\star3.png" />
+    <Content Include="Content\Images\star4.png" />
+    <Content Include="Content\Images\star5.png" />
+    <Content Include="Content\Images\tick.png" />
+    <Content Include="Content\Images\wid1.png" />
+    <Content Include="Content\Images\wid2.png" />
+    <Content Include="Content\Images\wid3.png" />
+    <Content Include="Content\jquery.min.js" />
+    <Content Include="Content\Maps\Hamburg.png" />
+    <Content Include="Content\Maps\Honolulu.png" />
+    <Content Include="Content\Maps\Las-Vegas.png" />
+    <Content Include="Content\Maps\London.png" />
+    <Content Include="Content\Maps\Los-Angeles.png" />
+    <Content Include="Content\Maps\Nassau.png" />
+    <Content Include="Content\Maps\New-York.png" />
+    <Content Include="Content\Maps\Paris.png" />
+    <Content Include="Content\Maps\Rome.png" />
+    <Content Include="Content\Maps\San-Francisco.png" />
+    <Content Include="Content\Pictures\Bathroom-0.jpg" />
+    <Content Include="Content\Pictures\Bathroom-2.jpg" />
+    <Content Include="Content\Pictures\Bathroom-3.jpg" />
+    <Content Include="Content\Pictures\Bathroom-4.jpg" />
+    <Content Include="Content\Pictures\Bathroom-6.jpg" />
+    <Content Include="Content\Pictures\Bathroom-7.jpg" />
+    <Content Include="Content\Pictures\Bedroom-1-0.jpg" />
+    <Content Include="Content\Pictures\Bedroom-1-2.jpg" />
+    <Content Include="Content\Pictures\Bedroom-1-3.jpg" />
+    <Content Include="Content\Pictures\Bedroom-1-5.jpg" />
+    <Content Include="Content\Pictures\Bedroom-1-7.jpg" />
+    <Content Include="Content\Pictures\Bedroom-1-8.jpg" />
+    <Content Include="Content\Pictures\Bedroom-1-9.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-0.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-1.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-10.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-11.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-2.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-3.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-4.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-5.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-8.jpg" />
+    <Content Include="Content\Pictures\Bedroom-2-9.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-0.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-10.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-11.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-3.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-4.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-5.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-7.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-8.jpg" />
+    <Content Include="Content\Pictures\Bedroom-3-9.jpg" />
+    <Content Include="Content\Pictures\Bedroom-4-10.jpg" />
+    <Content Include="Content\Pictures\Bedroom-4-3.jpg" />
+    <Content Include="Content\Pictures\Bedroom-4-4.jpg" />
+    <Content Include="Content\Pictures\Bedroom-4-5.jpg" />
+    <Content Include="Content\Pictures\Bedroom-4-6.jpg" />
+    <Content Include="Content\Pictures\Bedroom-4-7.jpg" />
+    <Content Include="Content\Pictures\Bedroom-4-8.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-1.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-10.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-11.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-12.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-14.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-2.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-3.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-4.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-5.jpg" />
+    <Content Include="Content\Pictures\Bedroom-5-7.jpg" />
+    <Content Include="Content\Pictures\Hamburg-0.jpg" />
+    <Content Include="Content\Pictures\Hamburg-1.jpg" />
+    <Content Include="Content\Pictures\Hamburg-2.jpg" />
+    <Content Include="Content\Pictures\Hamburg-3.jpg" />
+    <Content Include="Content\Pictures\Hamburg-4.jpg" />
+    <Content Include="Content\Pictures\Hamburg-5.jpg" />
+    <Content Include="Content\Pictures\Hamburg-6.jpg" />
+    <Content Include="Content\Pictures\Hamburg-7.jpg" />
+    <Content Include="Content\Pictures\Hamburg-8.jpg" />
+    <Content Include="Content\Pictures\Honolulu-1.jpg" />
+    <Content Include="Content\Pictures\Honolulu-10.jpg" />
+    <Content Include="Content\Pictures\Honolulu-2.jpg" />
+    <Content Include="Content\Pictures\Honolulu-3.jpg" />
+    <Content Include="Content\Pictures\Honolulu-4.jpg" />
+    <Content Include="Content\Pictures\Honolulu-6.jpg" />
+    <Content Include="Content\Pictures\Honolulu-7.jpg" />
+    <Content Include="Content\Pictures\Honolulu-9.jpg" />
+    <Content Include="Content\Pictures\LA-0.jpg" />
+    <Content Include="Content\Pictures\LA-1.jpg" />
+    <Content Include="Content\Pictures\LA-2.jpg" />
+    <Content Include="Content\Pictures\LA-3.jpg" />
+    <Content Include="Content\Pictures\LA-4.jpg" />
+    <Content Include="Content\Pictures\LA-5.jpg" />
+    <Content Include="Content\Pictures\LA-7.jpg" />
+    <Content Include="Content\Pictures\LA-8.jpg" />
+    <Content Include="Content\Pictures\LA-9.jpg" />
+    <Content Include="Content\Pictures\Lobby-0.jpg" />
+    <Content Include="Content\Pictures\Lobby-10.jpg" />
+    <Content Include="Content\Pictures\Lobby-11.jpg" />
+    <Content Include="Content\Pictures\Lobby-12.jpg" />
+    <Content Include="Content\Pictures\Lobby-13.jpg" />
+    <Content Include="Content\Pictures\Lobby-15.jpg" />
+    <Content Include="Content\Pictures\Lobby-16.jpg" />
+    <Content Include="Content\Pictures\Lobby-17.jpg" />
+    <Content Include="Content\Pictures\Lobby-18.jpg" />
+    <Content Include="Content\Pictures\Lobby-19.jpg" />
+    <Content Include="Content\Pictures\Lobby-20.jpg" />
+    <Content Include="Content\Pictures\Lobby-21.jpg" />
+    <Content Include="Content\Pictures\Lobby-23.jpg" />
+    <Content Include="Content\Pictures\Lobby-25.jpg" />
+    <Content Include="Content\Pictures\Lobby-27.jpg" />
+    <Content Include="Content\Pictures\Lobby-28.jpg" />
+    <Content Include="Content\Pictures\Lobby-29.jpg" />
+    <Content Include="Content\Pictures\Lobby-3.jpg" />
+    <Content Include="Content\Pictures\Lobby-30.jpg" />
+    <Content Include="Content\Pictures\Lobby-32.jpg" />
+    <Content Include="Content\Pictures\Lobby-33.jpg" />
+    <Content Include="Content\Pictures\Lobby-4.jpg" />
+    <Content Include="Content\Pictures\Lobby-6.jpg" />
+    <Content Include="Content\Pictures\Lobby-7.jpg" />
+    <Content Include="Content\Pictures\Lobby-9.jpg" />
+    <Content Include="Content\Pictures\London-0.jpg" />
+    <Content Include="Content\Pictures\London-1.jpg" />
+    <Content Include="Content\Pictures\London-10.jpg" />
+    <Content Include="Content\Pictures\London-2.jpg" />
+    <Content Include="Content\Pictures\London-3.jpg" />
+    <Content Include="Content\Pictures\London-4.jpg" />
+    <Content Include="Content\Pictures\London-5.jpg" />
+    <Content Include="Content\Pictures\London-7.jpg" />
+    <Content Include="Content\Pictures\London-8.jpg" />
+    <Content Include="Content\Pictures\LV-0.jpg" />
+    <Content Include="Content\Pictures\LV-1.jpg" />
+    <Content Include="Content\Pictures\LV-2.jpg" />
+    <Content Include="Content\Pictures\LV-3.jpg" />
+    <Content Include="Content\Pictures\LV-4.jpg" />
+    <Content Include="Content\Pictures\LV-5.jpg" />
+    <Content Include="Content\Pictures\LV-7.jpg" />
+    <Content Include="Content\Pictures\LV-8.jpg" />
+    <Content Include="Content\Pictures\MeetingRoom-0.jpg" />
+    <Content Include="Content\Pictures\MeetingRoom-1.jpg" />
+    <Content Include="Content\Pictures\MeetingRoom-2.jpg" />
+    <Content Include="Content\Pictures\MeetingRoom-4.jpg" />
+    <Content Include="Content\Pictures\MeetingRoom-5.jpg" />
+    <Content Include="Content\Pictures\Nassau-0.jpg" />
+    <Content Include="Content\Pictures\Nassau-11.jpg" />
+    <Content Include="Content\Pictures\Nassau-12.jpg" />
+    <Content Include="Content\Pictures\Nassau-14.jpg" />
+    <Content Include="Content\Pictures\Nassau-4.jpg" />
+    <Content Include="Content\Pictures\Nassau-5.jpg" />
+    <Content Include="Content\Pictures\Nassau-6.jpg" />
+    <Content Include="Content\Pictures\Nassau-8.jpg" />
+    <Content Include="Content\Pictures\NYC-0.jpg" />
+    <Content Include="Content\Pictures\NYC-1.jpg" />
+    <Content Include="Content\Pictures\NYC-10.jpg" />
+    <Content Include="Content\Pictures\NYC-2.jpg" />
+    <Content Include="Content\Pictures\NYC-4.jpg" />
+    <Content Include="Content\Pictures\NYC-6.jpg" />
+    <Content Include="Content\Pictures\NYC-8.jpg" />
+    <Content Include="Content\Pictures\NYC-9.jpg" />
+    <Content Include="Content\Pictures\Paris-1.jpg" />
+    <Content Include="Content\Pictures\Paris-10.jpg" />
+    <Content Include="Content\Pictures\Paris-2.jpg" />
+    <Content Include="Content\Pictures\Paris-3.jpg" />
+    <Content Include="Content\Pictures\Paris-4.jpg" />
+    <Content Include="Content\Pictures\Paris-5.jpg" />
+    <Content Include="Content\Pictures\Paris-8.jpg" />
+    <Content Include="Content\Pictures\Paris-9.jpg" />
+    <Content Include="Content\Pictures\Pool-0.jpg" />
+    <Content Include="Content\Pictures\Pool-1.jpg" />
+    <Content Include="Content\Pictures\Pool-11.jpg" />
+    <Content Include="Content\Pictures\Pool-13.jpg" />
+    <Content Include="Content\Pictures\Pool-14.jpg" />
+    <Content Include="Content\Pictures\Pool-4.jpg" />
+    <Content Include="Content\Pictures\Pool-5.jpg" />
+    <Content Include="Content\Pictures\Pool-6.jpg" />
+    <Content Include="Content\Pictures\Pool-7.jpg" />
+    <Content Include="Content\Pictures\Restaurant-0.jpg" />
+    <Content Include="Content\Pictures\Restaurant-1.jpg" />
+    <Content Include="Content\Pictures\Restaurant-10.jpg" />
+    <Content Include="Content\Pictures\Restaurant-11.jpg" />
+    <Content Include="Content\Pictures\Restaurant-12.jpg" />
+    <Content Include="Content\Pictures\Restaurant-13.jpg" />
+    <Content Include="Content\Pictures\Restaurant-17.jpg" />
+    <Content Include="Content\Pictures\Restaurant-18.jpg" />
+    <Content Include="Content\Pictures\Restaurant-19.jpg" />
+    <Content Include="Content\Pictures\Restaurant-2.jpg" />
+    <Content Include="Content\Pictures\Restaurant-20.jpg" />
+    <Content Include="Content\Pictures\Restaurant-21.jpg" />
+    <Content Include="Content\Pictures\Restaurant-3.jpg" />
+    <Content Include="Content\Pictures\Restaurant-4.jpg" />
+    <Content Include="Content\Pictures\Restaurant-5.jpg" />
+    <Content Include="Content\Pictures\Restaurant-6.jpg" />
+    <Content Include="Content\Pictures\Restaurant-7.jpg" />
+    <Content Include="Content\Pictures\Restaurant-9.jpg" />
+    <Content Include="Content\Pictures\Rome-0.jpg" />
+    <Content Include="Content\Pictures\Rome-1.jpg" />
+    <Content Include="Content\Pictures\Rome-2.jpg" />
+    <Content Include="Content\Pictures\Rome-3.jpg" />
+    <Content Include="Content\Pictures\Rome-4.jpg" />
+    <Content Include="Content\Pictures\Rome-5.jpg" />
+    <Content Include="Content\Pictures\Rome-6.jpg" />
+    <Content Include="Content\Pictures\Rome-7.jpg" />
+    <Content Include="Content\Pictures\Rome-8.jpg" />
+    <Content Include="Content\Pictures\Room-0.jpg" />
+    <Content Include="Content\Pictures\Room-1.jpg" />
+    <Content Include="Content\Pictures\Room-2.jpg" />
+    <Content Include="Content\Pictures\Room-3.jpg" />
+    <Content Include="Content\Pictures\SF-0.jpg" />
+    <Content Include="Content\Pictures\SF-2.jpg" />
+    <Content Include="Content\Pictures\SF-3.jpg" />
+    <Content Include="Content\Pictures\SF-4.jpg" />
+    <Content Include="Content\Pictures\SF-5.jpg" />
+    <Content Include="Content\Pictures\SF-6.jpg" />
+    <Content Include="Content\Pictures\SF-7.jpg" />
+    <Content Include="Content\Pictures\SF-8.jpg" />
+    <Content Include="Content\Report\Rating0.png" />
+    <Content Include="Content\Report\Rating1.png" />
+    <Content Include="Content\Report\Rating2.png" />
+    <Content Include="Content\Report\Rating3.png" />
+    <Content Include="Content\Report\Rating4.png" />
+    <Content Include="Content\Report\Rating5.png" />
+    <Content Include="Content\RoomFeatures\Bathrobes.png" />
+    <Content Include="Content\RoomFeatures\BottledWater.png" />
+    <Content Include="Content\RoomFeatures\BuffetBreakfast.png" />
+    <Content Include="Content\RoomFeatures\CableTV.png" />
+    <Content Include="Content\RoomFeatures\CoffeeMaker.png" />
+    <Content Include="Content\RoomFeatures\ContinentalBreakfast.png" />
+    <Content Include="Content\RoomFeatures\FitnessCenter.png" />
+    <Content Include="Content\RoomFeatures\FlatscreenTV.png" />
+    <Content Include="Content\RoomFeatures\HotWater.png" />
+    <Content Include="Content\RoomFeatures\Mini-Refrigerator.png" />
+    <Content Include="Content\RoomFeatures\MiniBar.png" />
+    <Content Include="Content\RoomFeatures\PremiumBedding.png" />
+    <Content Include="Content\RoomFeatures\SteamShower.png" />
+    <Content Include="Content\RoomFeatures\TurndownSvc.png" />
+    <Content Include="Content\RoomFeatures\VideoGames.png" />
+    <Content Include="Content\RoomFeatures\WirelessInternet.png" />
+    <Content Include="Content\RoomFeatures\XboxOne.png" />
+    <Content Include="Content\Scripts.js" />
+    <Content Include="Content\Styles.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="Details.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Results.aspx" />
+    <Content Include="UserControls\FooterControl.ascx" />
+    <Content Include="UserControls\HeaderControl.ascx" />
+    <Content Include="UserControls\HotelSummaryControl.ascx" />
+    <Content Include="UserControls\SearchPanelControl.ascx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Booking.aspx.designer.vb">
+      <DependentUpon>Booking.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Details.aspx.designer.vb">
+      <DependentUpon>Details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Code\BasePage.vb" />
+    <Compile Include="Code\ContextBase.vb" />
+    <Compile Include="Code\DataProvider.vb" />
+    <Compile Include="Code\HotelBookingEntityContext.vb" />
+    <Compile Include="Code\HotelBookingExtend.vb" />
+    <Compile Include="Code\InvoiceReport.vb" />
+    <Compile Include="Code\SearchState.vb" />
+    <Compile Include="Code\UnsupportedBrowserHttpModule.vb" />
+    <Compile Include="Code\USAStates.vb" />
+    <Compile Include="App_GlobalResources\InvoiceReport.designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>InvoiceReport.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Booking.aspx.vb">
+      <DependentUpon>Booking.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Details.aspx.vb">
+      <DependentUpon>Details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="Results.aspx.vb">
+      <DependentUpon>Results.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Results.aspx.designer.vb">
+      <DependentUpon>Results.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Master.vb">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Master.designer.vb">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\FooterControl.ascx.vb">
+      <DependentUpon>FooterControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\FooterControl.ascx.designer.vb">
+      <DependentUpon>FooterControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\HeaderControl.ascx.vb">
+      <DependentUpon>HeaderControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\HeaderControl.ascx.designer.vb">
+      <DependentUpon>HeaderControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\HotelSummaryControl.ascx.vb">
+      <DependentUpon>HotelSummaryControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\HotelSummaryControl.ascx.designer.vb">
+      <DependentUpon>HotelSummaryControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\SearchPanelControl.ascx.vb">
+      <DependentUpon>SearchPanelControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\SearchPanelControl.ascx.designer.vb">
+      <DependentUpon>SearchPanelControl.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Site.Master" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
+    <PackageReference Include="Microsoft.AspNet.EntityDataSource" />
+    <PackageReference Include="EntityFramework" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="System.Security.AccessControl" />
+    <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\InvoiceReport.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>InvoiceReport.designer.vb</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61002/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

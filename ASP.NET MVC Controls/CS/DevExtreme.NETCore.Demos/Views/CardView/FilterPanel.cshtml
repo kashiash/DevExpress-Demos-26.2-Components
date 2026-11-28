@@ -1,0 +1,75 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.CardView.FilterPanel.Order>
+@(Html.DevExtreme().CardView()
+        .ID("cardView")
+        .DataSource(Model, "ID")
+        .CardsPerRow(Mode.Auto)
+        .CardMinWidth(310)
+        .HeaderFilter(hf => hf.Visible(true))
+        .FilterPanel(fp => fp.Visible(true))
+        .FilterValue(
+            new object[] {
+                new object[] {"Employee", "=", "Clark Morgan"},
+                "and",
+                new object[] {"DeliveryDate", "weekends"}
+            }
+        )
+        .FilterBuilder(fb => {
+            fb.CustomOperations(co => {
+                co.Add()
+                    .Name("weekends")
+                    .Caption("Weekends")
+                    .DataTypes(new[] { FilterBuilderFieldDataType.Date })
+                    .Icon("check")
+                    .HasValue(false)
+                    .CalculateFilterExpression("calculateWeekendFilterExpression");
+            });
+        })
+        .Columns(c =>
+        {
+            c.Add()
+                .DataField("OrderNumber")
+                .HeaderFilter(hf => hf.GroupInterval(10000));
+            c.Add()
+                .DataField("OrderDate")
+                .DataType(GridColumnDataType.Date);
+            c.Add()
+                .DataField("DeliveryDate")
+                .DataType(GridColumnDataType.Date);
+            c.Add()
+                .DataField("SaleAmount")
+                .DataType(GridColumnDataType.Number)
+                .HeaderFilter(hf => hf.DataSource(@<text>
+                    [{
+                        text: 'Less than $3000',
+                        value: ['SaleAmount', '<', 3000],
+                    }, {
+                        text: '$3000 - $5000',
+                        value: [['SaleAmount', '>=', 3000], ['SaleAmount', '<', 5000]],
+                    }, {
+                        text: '$5000 - $10000',
+                        value: [['SaleAmount', '>=', 5000], ['SaleAmount', '<', 10000]],
+                    }, {
+                        text: '$10000 - $20000',
+                        value: [['SaleAmount', '>=', 10000], ['SaleAmount', '<', 20000]],
+                    }, {
+                        text: 'Greater than $20000',
+                        value: ['SaleAmount', '>=', 20000], 
+                    }]
+                </text>));
+            c.Add()
+                .DataField("CustomerStoreCity")
+                .Caption("City");
+            c.Add().DataField("Employee");
+        })
+)
+
+
+<script>
+    function getOrderDay(rowData) {
+        return (new Date(rowData.OrderDate)).getDay();
+    }
+
+    function calculateWeekendFilterExpression() {
+        return [[getOrderDay, '=', 0], 'or', [getOrderDay, '=', 6]];
+    }
+</script>

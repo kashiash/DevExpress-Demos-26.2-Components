@@ -1,0 +1,13 @@
+/*BeginHide*/::deep .grid-delete-btn:hover {
+    color: var(--dxds-color-bg-warning);
+}
+/*EndHide*/
+
+/*BeginHide*/::deep /*EndHide*/.grid-modified-cell {
+    background-color: color-mix(in srgb, var(--dxds-primary-90, var(--bs-primary)) 15%, white) !important;
+}
+
+/*BeginHide*/ .grid-container {
+    display: contents;
+}
+/*EndHide*/

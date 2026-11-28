@@ -1,0 +1,29 @@
+@font-face {
+	font-family: "<%= fontName %>";
+	src: url('<%= fontPath %><%= fontName %>.eot<%= cacheBusterQueryString %>');
+	src: url('<%= fontPath %><%= fontName %>.eot<%= cacheBuster %>?#iefix') format('eot'),
+	url('<%= fontPath %><%= fontName %>.woff2<%= cacheBusterQueryString %>') format('woff2'),
+	url('<%= fontPath %><%= fontName %>.woff<%= cacheBusterQueryString %>') format('woff'),
+	url('<%= fontPath %><%= fontName %>.ttf<%= cacheBusterQueryString %>') format('truetype'),
+	url('<%= fontPath %><%= fontName %>.svg<%= cacheBusterQueryString %>') format('svg');
+    font-style: normal;
+	font-weight: normal;
+}
+.<%= cssClass %> {
+    display: inline-block;
+    text-rendering: auto;
+    font-family: "<%= fontName %>" !important;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+}
+.<%= cssClass %>:before {
+	vertical-align: top;
+}
+<% _.each(glyphs, function(glyph) { %>
+.<%= cssClass %>-<%= glyph.fileName %>:before {
+	content: "\<%= glyph.codePoint %>";
+}
+<% }); %>

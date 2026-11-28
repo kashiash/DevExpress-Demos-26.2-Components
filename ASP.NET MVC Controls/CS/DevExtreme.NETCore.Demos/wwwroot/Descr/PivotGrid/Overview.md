@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core Pivot Grid is a client-side component for analyzing multi-dimensional data. Key features: various summary calculations, customizable layout, and data filtering. You can configure it with Razor C# syntax. Use it in MVC views and Razor Pages.
+<!--split-->

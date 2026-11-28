@@ -1,0 +1,205 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.SchedulerViewModel
+
+<div class="long-title"><h3>DXCinema Show Times</h3></div>
+@(Html.DevExtreme().Scheduler()
+        .ID("scheduler")
+        .DataSource(Model.CinemaData)
+        .TimeZone("America/Los_Angeles")
+        .StartDateExpr("StartDate")
+        .EndDateExpr("EndDate")
+        .Views(new[] {
+            SchedulerViewType.Day,
+            SchedulerViewType.Week,
+            SchedulerViewType.TimelineDay
+        })
+        .CurrentView(SchedulerViewType.Day)
+        .CurrentDate(new DateTime(2025, 4, 27))
+        .FirstDayOfWeek(DayOfWeek.Sunday)
+        .StartDayHour(9)
+        .EndDayHour(23)
+        .ShowAllDayPanel(false)
+        .Height(600)
+        .Groups(new[] { "TheatreId" })
+        .CrossScrollingEnabled(true)
+        .CellDuration(20)
+        .Resources(res =>
+        {
+            res.Add()
+                .FieldExpr("MovieId")
+                .AllowMultiple(false)
+                .UseColorAsDefault(true)
+                .DataSource(Model.Movies)
+                .ColorExpr("Color")
+                .ValueExpr("ID");
+
+            res.Add()
+                .FieldExpr("TheatreId")
+                .Label("Text")
+                .DataSource(Model.Theatres)
+                .DisplayExpr("Text")
+                .ValueExpr("ID");
+        })
+        .AppointmentTemplate(@<text>
+            <%
+                var movie = getMovieById(targetedAppointmentData.MovieId) || {};
+            %>
+            <div class="movie-preview">
+                <div class="movie-preview-image">
+                    <img src="<%- movie.Image %>" alt="<%- movie.Text %> poster" />
+                </div>
+                <div class="movie-details">
+                    <div class="title"><%- movie.Text %></div>
+                    <div>Ticket Price: <b>$<%- targetedAppointmentData.Price %></b></div>
+                    <div>
+                        <%- DevExpress.localization.formatDate(targetedAppointmentData.displayStartDate, 'shortTime') %> -
+                        <%- DevExpress.localization.formatDate(targetedAppointmentData.displayEndDate, 'shortTime') %>
+                    </div>
+                </div>
+            </div>
+        </text>)
+        .AppointmentTooltipTemplate(@<text>
+            <%
+                var movie = getMovieById(appointmentData.MovieId);
+            %>
+            <div class="movie-info">
+                <div class="movie-preview-image">
+                    <img src="<%- movie.Image %>" alt="<%- movie.Text %> poster" />
+                </div>
+                <div class="movie-details">
+                    <div class="title"><%- movie.Text %> (<%- movie.Year %>)</div>
+                    <div>Director: <%- movie.Director %></div>
+                    <div>Duration: <%- movie.Duration %> minutes</div>
+                </div>
+            </div>
+        </text>)
+        .Editing(e => e
+            .AllowAdding(false)
+            .Form(form => form
+                .OnInitialized("onFormInitialized")
+                .Items(items =>
+                {
+                    items.AddSimple()
+                        .Template(new JS("movieInfoTemplateFunc"));
+
+                    items.AddGroup()
+                        .ColCount(2)
+                        .ColCountByScreen(o => o.Xs(2))
+                        .Items(groupItems =>
+                        {
+                        groupItems.AddSimple()
+                            .DataField("MovieId")
+                            .Label(l => l.Text("Movie"))
+                            .ColSpan(1)
+                            .Editor(e => e.SelectBox()
+                                .DataSource(Model.Movies)
+                                .DisplayExpr("Text")
+                                .ValueExpr("ID")
+                                .Option("stylingMode", new JS("getEditorStylingMode()"))
+                                .OnValueChanged("onMovieChanged")
+                                .OnContentReady("function(e) { e.component.option('stylingMode', getEditorStylingMode()); }")
+                            );
+
+                        groupItems.AddSimple()
+                            .DataField("Price")
+                            .Label(l => l.Text("Price"))
+                            .ColSpan(1)
+                            .Editor(e => e.SelectBox()
+                                .DataSource(new[] { 5, 10, 15, 20 })
+                                .DisplayExpr(new JS("function(value) { return '$' + value; }"))
+                                .Option("stylingMode", new JS("getEditorStylingMode()"))
+                                .OnContentReady("function(e) { e.component.option('stylingMode', getEditorStylingMode()); }")
+                            );
+                        });
+
+                    items.AddGroup()
+                        .Name("startDateGroup");
+
+                    items.AddGroup()
+                        .Name("endDateGroup")
+                        .Option("disabled", true);
+                })
+            )
+            .Popup(popup => popup
+                .MaxWidth(440)
+                .OnOptionChanged("onPopupOptionChanged")
+            )
+        )
+)
+
+<script>
+    const moviesData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Movies));
+    let form;
+    let $movieInfoContainer;
+
+    function getMovieById(id) {
+        return DevExpress.data.query(moviesData)
+            .filter("ID", id)
+            .toArray()[0];
+    }
+
+    function updateEndDate(form, movie) {
+        const formData = form.option('formData');
+        const startDate = formData.StartDate;
+        const newEndDate = new Date(new Date(startDate).getTime() + 60 * 1000 * movie.Duration);
+        form.updateData('EndDate', newEndDate);
+    }
+
+    function movieInfoTemplate(movie) {
+        const $container = $('<div>').addClass('movie-info');
+        const $imageDiv = $('<div>').addClass('movie-preview-image');
+        const $img = $('<img>').attr('src', movie.Image).attr('alt', movie.Text + ' poster');
+        $imageDiv.append($img);
+        
+        const $detailsDiv = $('<div>').addClass('movie-details');
+        const $titleDiv = $('<div>').addClass('title').text(movie.Text + ' (' + movie.Year + ')');
+        const $directorDiv = $('<div>').text('Director: ' + movie.Director);
+        const $durationDiv = $('<div>').text('Duration: ' + movie.Duration + ' minutes');
+        
+        $detailsDiv.append($titleDiv).append($directorDiv).append($durationDiv);
+        $container.append($imageDiv).append($detailsDiv);
+        
+        return $container;
+    }
+
+    function updateMovieInfoContainer(movie) {
+        const $movieInfo = movieInfoTemplate(movie);
+        $movieInfoContainer.empty().append($movieInfo);
+    }
+
+    function movieInfoTemplateFunc() {
+        $movieInfoContainer = $('<div class="movie-info-container">');
+        updateMovieInfoContainer({});
+        return $movieInfoContainer;
+    }
+
+    function onFormInitialized(e) {
+        form = e.component;
+        
+        form.on('fieldDataChanged', function(e) {
+            if (e.dataField === 'StartDate') {
+                const movie = getMovieById(form.option('formData').MovieId);
+                updateEndDate(form, movie);
+            }
+        });
+    }
+
+    function onMovieChanged(e) {
+        const movie = getMovieById(e.value);
+        updateMovieInfoContainer(movie);
+        updateEndDate(form, movie);
+    }
+
+    function onPopupOptionChanged(e) {
+        if (e.fullName === 'toolbarItems' && e.value) {
+            e.value.forEach(function(item, index) {
+                if (item.shortcut === 'done' || item.shortcut === 'cancel') {
+                    e.component.option('toolbarItems[' + index + '].toolbar', 'bottom');
+                }
+            });
+        }
+    }
+
+    function getEditorStylingMode() {
+        return DevExpress.ui.themes.current().startsWith('generic') ? 'outlined' : 'filled';
+    }
+</script>

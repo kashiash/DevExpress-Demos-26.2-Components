@@ -1,0 +1,1343 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DC8079B0-FCDA-4F92-8552-19D395C2D862}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>
+    </RootNamespace>
+    <AssemblyName>ChartsWebDemo</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Entity">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.ApplicationServices">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.EnterpriseServices">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.CodeParser.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <ProjectReference Include="..\..\CS\Web.DemoData\Web.DemoData.csproj">
+      <Project>{B681C0F5-978D-45A0-A3B5-6D3860FD749D}</Project>
+      <Name>Web.DemoData</Name>
+    </ProjectReference>
+    <Reference Include="DevExpress.Web.DemoTheme.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxThemes.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.DataVisualization.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Drawing.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2.Web">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Web" />
+    <Import Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AdvancedViewTypes\BoxPlotSeries.aspx" />
+    <Content Include="AdvancedViewTypes\CandleStickSeries.aspx" />
+    <Content Include="AdvancedViewTypes\GanttSeries.aspx" />
+    <Content Include="AdvancedViewTypes\GanttSideBySideSeries.aspx" />
+    <Content Include="AdvancedViewTypes\StockSeries.aspx" />
+    <Content Include="Annotations\AnnotationLayout.aspx" />
+    <Content Include="Annotations\ImageAnnotation.aspx" />
+    <Content Include="Annotations\TextAnnotation.aspx" />
+    <Content Include="App_Data\AppleStock.xml" />
+    <Content Include="App_Data\BostonMarathon.xml" />
+    <Content Include="App_Data\carbon.xml" />
+    <Content Include="App_Data\CityWeather.xml" />
+    <Content Include="App_Data\countriesDB.mdb" />
+    <Content Include="App_Data\GDPofG7.xml" />
+    <Content Include="App_Data\GoogleStock.xml" />
+    <Content Include="App_Data\gsp.mdb" />
+    <Content Include="App_Data\HPI.xml" />
+    <Content Include="App_Data\nwind.mdb" />
+    <Content Include="App_Data\Population.xml" />
+    <Content Include="AreaViewTypes\Area3DFullStackedSeries.aspx" />
+    <Content Include="AreaViewTypes\Area3DSeries.aspx" />
+    <Content Include="AreaViewTypes\Area3DStackedSeries.aspx" />
+    <Content Include="AreaViewTypes\AreaFullStackedSeries.aspx" />
+    <Content Include="AreaViewTypes\AreaSeries.aspx" />
+    <Content Include="AreaViewTypes\AreaStackedSeries.aspx" />
+    <Content Include="AreaViewTypes\FullStackedStepAreaSeries.aspx" />
+    <Content Include="AreaViewTypes\SplineArea3DFullStackedSeries.aspx" />
+    <Content Include="AreaViewTypes\SplineArea3DSeries.aspx" />
+    <Content Include="AreaViewTypes\SplineArea3DStackedSeries.aspx" />
+    <Content Include="AreaViewTypes\SplineAreaFullStackedSeries.aspx" />
+    <Content Include="AreaViewTypes\SplineAreaSeries.aspx" />
+    <Content Include="AreaViewTypes\SplineAreaStackedSeries.aspx" />
+    <Content Include="AreaViewTypes\StackedStepAreaSeries.aspx" />
+    <Content Include="AreaViewTypes\StepArea3DSeries.aspx" />
+    <Content Include="AreaViewTypes\StepAreaSeries.aspx" />
+    <Content Include="BarViewTypes\Bar3DFullStackedSeries.aspx" />
+    <Content Include="BarViewTypes\Bar3DFullStackedSideBySideSeries.aspx" />
+    <Content Include="BarViewTypes\Bar3DSeries.aspx" />
+    <Content Include="BarViewTypes\Bar3DStackedSeries.aspx" />
+    <Content Include="BarViewTypes\Bar3DStackedSideBySideSeries.aspx" />
+    <Content Include="BarViewTypes\BarFullStackedSeries.aspx" />
+    <Content Include="BarViewTypes\BarFullStackedSideBySideSeries.aspx" />
+    <Content Include="BarViewTypes\BarSeries.aspx" />
+    <Content Include="BarViewTypes\BarStackedSeries.aspx" />
+    <Content Include="BarViewTypes\BarStackedSideBySideSeries.aspx" />
+    <Content Include="BarViewTypes\ManhattanBarSeries.aspx" />
+    <Content Include="BarViewTypes\TornadoChart.aspx" />
+    <Content Include="BarViewTypes\WaterfallSeries.aspx" />
+    <Content Include="ChartElements\ChartTitles.aspx" />
+    <Content Include="ChartElements\GridPaneLayout.aspx" />
+    <Content Include="ChartElements\Legend.aspx" />
+    <Content Include="ChartElements\LegendCheckboxes.aspx" />
+    <Content Include="ChartElements\LinearPaneLayout.aspx" />
+    <Content Include="ChartElements\ScaleBreaks.aspx" />
+    <Content Include="ChartElements\SecondaryAxes.aspx" />
+    <Content Include="ChartElements\SeriesTitles.aspx" />
+    <Content Include="Content\arrowDown.svg" />
+    <Content Include="Content\arrowUp.svg" />
+    <Content Include="Content\CodeFormatter.css" />
+    <Content Include="Content\del_VideoBanner.png" />
+    <Content Include="Content\DemoIcons\BoxPlot.png" />
+    <Content Include="Content\DemoIcons\DrillDown.png" />
+    <Content Include="Content\DemoIcons\Histogram.png" />
+    <Content Include="Content\DemoIcons\MultiSelection.png" />
+    <Content Include="Content\DemoIcons\SegmentColorizer.png" />
+    <Content Include="Content\DemoIcons\SeriesTemplate.png" />
+    <Content Include="Content\DemoIcons\TimeSpanScale.png" />
+    <Content Include="Content\DemoIcons\Tooltips.png" />
+    <Content Include="Content\DemoIcons\TrendIndicators.png" />
+    <Content Include="Content\DemoIcons\VectorRendering.png" />
+    <Content Include="Content\DemoIcons\Waterfall.png" />
+    <Content Include="Content\Demo\AnnotationMaximum.png" />
+    <Content Include="Content\Demo\AnnotationMinimum.png" />
+    <Content Include="Content\Demo\Bug.png" />
+    <Content Include="Content\Demo\Mars.png" />
+    <Content Include="Content\Demo\NoBug.png" />
+    <Content Include="Content\Designer.css" />
+    <Content Include="Content\FeatureIcons\2d.png" />
+    <Content Include="Content\FeatureIcons\2dExtended.png" />
+    <Content Include="Content\FeatureIcons\3d.png" />
+    <Content Include="Content\FeatureIcons\Ajax.png" />
+    <Content Include="Content\FeatureIcons\ClientSide.png" />
+    <Content Include="Content\FeatureIcons\CrossBrowser.png" />
+    <Content Include="Content\FeatureIcons\DataBinding.png" />
+    <Content Include="Content\FeatureIcons\DesignTime.png" />
+    <Content Include="Content\FeatureIcons\Export.png" />
+    <Content Include="Content\FeatureIcons\Gantt.png" />
+    <Content Include="Content\FeatureIcons\MultiDiagram.png" />
+    <Content Include="Content\FeatureIcons\Palettes.png" />
+    <Content Include="Content\FeatureIcons\RadarAndPolar.png" />
+    <Content Include="Content\FeatureIcons\Scales.png" />
+    <Content Include="Content\FeatureIcons\StripsAndLines.png" />
+    <Content Include="Content\FeatureIcons\Versions.png" />
+    <Content Include="Content\feedback.css" />
+    <Content Include="Content\FeedbackIcons\icon-cancel-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-cancel.svg" />
+    <Content Include="Content\FeedbackIcons\icon-chat-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-chat.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-down-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-down.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-up-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-up.svg" />
+    <Content Include="Content\IconsDark\angle-down.svg" />
+    <Content Include="Content\IconsDark\angle-right.svg" />
+    <Content Include="Content\IconsDark\arrow-left.svg" />
+    <Content Include="Content\IconsDark\arrow-right.svg" />
+    <Content Include="Content\IconsDark\copy.svg" />
+    <Content Include="Content\IconsDark\drop-down.svg" />
+    <Content Include="Content\IconsDark\font.svg" />
+    <Content Include="Content\IconsDark\phone-selected.svg" />
+    <Content Include="Content\IconsDark\phone.svg" />
+    <Content Include="Content\IconsDark\rotate.svg" />
+    <Content Include="Content\IconsDark\search.svg" />
+    <Content Include="Content\IconsDark\tablet-selected.svg" />
+    <Content Include="Content\IconsDark\tablet.svg" />
+    <Content Include="Content\IconsDark\three-dots.svg" />
+    <Content Include="Content\Loading.gif" />
+    <Content Include="Content\NavigationBarGroupTop.png" />
+    <Content Include="Content\sprite.css" />
+    <Content Include="Content\sprite.svg" />
+    <Content Include="Content\Toolbar\Print.svg" />
+    <Content Include="Content\Toolbar\Save.svg" />
+    <Content Include="Content\Toolbar\SaveAs.svg" />
+    <Content Include="Content\VideoBanner.png" />
+    <Content Include="Content\VideoButton.png" />
+    <Content Include="CustomDraw\CustomDrawAxisLabels.aspx" />
+    <Content Include="CustomDraw\CustomDrawLegend.aspx" />
+    <Content Include="CustomDraw\CustomDrawSeriesPoints.aspx" />
+    <Content Include="CustomDraw\DiagramToPoint.aspx" />
+    <Content Include="CustomDraw\RadarDiagramToPoint.aspx" />
+    <Content Include="DataAnalysis\ErrorBars.aspx" />
+    <Content Include="DataAnalysis\FibonacciIndicators.aspx" />
+    <Content Include="DataAnalysis\MovingAverage.aspx" />
+    <Content Include="DataAnalysis\Oscillators.aspx" />
+    <Content Include="DataAnalysis\PriceIndicators.aspx" />
+    <Content Include="DataAnalysis\RegressionLines.aspx" />
+    <Content Include="DataAnalysis\TrendIndicators.aspx" />
+    <Content Include="DataAnalysis\Trendlines.aspx" />
+    <Content Include="DataBinding\Colorizer.aspx" />
+    <Content Include="DataBinding\DataFiltering.aspx" />
+    <Content Include="DataBinding\SeriesBinding.aspx" />
+    <Content Include="DataBinding\SeriesTemplateBinding.aspx" />
+    <Content Include="DataBinding\Summarization.aspx" />
+    <Content Include="DataBinding\TagBinding.aspx" />
+    <Content Include="Default.aspx" />
+    <Content Include="Error404.aspx" />
+    <Content Include="Error500.aspx" />
+    <Content Include="FunnelViewTypes\Funnel3DSeries.aspx" />
+    <Content Include="FunnelViewTypes\FunnelSeries.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Miscellaneous\DateTimeMeasureUnits.aspx" />
+    <Content Include="Miscellaneous\DisplayPatterns.aspx" />
+    <Content Include="Miscellaneous\DrillDown.aspx" />
+    <Content Include="Miscellaneous\EmptyPoints.aspx" />
+    <Content Include="Miscellaneous\EqualSizeForPieAndDoughnut.aspx" />
+    <Content Include="Miscellaneous\Histogram.aspx" />
+    <Content Include="Miscellaneous\HitTesting.aspx" />
+    <Content Include="Miscellaneous\LogarithmicScale.aspx" />
+    <Content Include="Miscellaneous\Multiselection.aspx" />
+    <Content Include="Miscellaneous\RenderFormat.aspx" />
+    <Content Include="Miscellaneous\SegmentColorizer.aspx" />
+    <Content Include="Miscellaneous\TimeSpanScale.aspx" />
+    <Content Include="Miscellaneous\ToolTips.aspx" />
+    <Content Include="Miscellaneous\TopNOptions.aspx" />
+    <Content Include="Overview.aspx" />
+    <Content Include="PieViewTypes\Doughnut3DSeries.aspx" />
+    <Content Include="PieViewTypes\DoughnutSeries.aspx" />
+    <Content Include="PieViewTypes\NestedDoughnutSeries.aspx" />
+    <Content Include="PieViewTypes\Pie3DSeries.aspx" />
+    <Content Include="PieViewTypes\PieSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\BubbleSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\FullStackedLine3DSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\FullStackedLineSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\Line3DSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\LineSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\PointSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\ScatterLineSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\Spline3DSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\SplineSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\StackedLine3DSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\StackedLineSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\StepLine3DSeries.aspx" />
+    <Content Include="PointAndLineViewTypes\StepLineSeries.aspx" />
+    <Content Include="RadarViewTypes\PolarAreaSeries.aspx" />
+    <Content Include="RadarViewTypes\PolarLineSeries.aspx" />
+    <Content Include="RadarViewTypes\PolarPointSeries.aspx" />
+    <Content Include="RadarViewTypes\PolarRangeAreaSeries.aspx" />
+    <Content Include="RadarViewTypes\RadarAreaSeries.aspx" />
+    <Content Include="RadarViewTypes\RadarLineSeries.aspx" />
+    <Content Include="RadarViewTypes\RadarPointSeries.aspx" />
+    <Content Include="RadarViewTypes\RadarRangeAreaSeries.aspx" />
+    <Content Include="RadarViewTypes\ScatterPolarLineSeries.aspx" />
+    <Content Include="RadarViewTypes\ScatterRadarLineSeries.aspx" />
+    <Content Include="RangeViewTypes\RangeArea3DSeries.aspx" />
+    <Content Include="RangeViewTypes\RangeAreaSeries.aspx" />
+    <Content Include="RangeViewTypes\RangeBarSeries.aspx" />
+    <Content Include="RangeViewTypes\RangeBarSideBySideSeries.aspx" />
+    <Content Include="ResolveOverlapping\ResolveOverlappingAxisLabel.aspx" />
+    <Content Include="ResolveOverlapping\ResolveOverlappingLine.aspx" />
+    <Content Include="ResolveOverlapping\ResolveOverlappingPie3D.aspx" />
+    <Content Include="Scripts\Demo.js" />
+    <Content Include="Scripts\Feedback.js" />
+    <Content Include="UserControls\ChartDemoToolbar.ascx" />
+    <Content Include="UserControls\CodeViewer.ascx" />
+    <Content Include="UserControls\CustomResources.ascx" />
+    <Content Include="UserControls\DemoTabs.ascx" />
+    <Content Include="UserControls\ErrorMessage.ascx" />
+    <Content Include="UserControls\EventMonitor.ascx" />
+    <Content Include="UserControls\FeedbackPanel.ascx" />
+    <Content Include="UserControls\FooterText.ascx" />
+    <Content Include="UserControls\Head.ascx" />
+    <Content Include="UserControls\Navigation.ascx" />
+    <Content Include="UserControls\Products.ascx" />
+    <Content Include="UserControls\Search.ascx" />
+    <Content Include="UserControls\ServerEventMonitor.ascx" />
+    <Content Include="UserControls\ThemeParametersSelector.ascx" />
+    <Content Include="UserControls\ThemeSelector.ascx" />
+    <Content Include="ViewCombinations\BarAndArea3D.aspx" />
+    <Content Include="ViewCombinations\BarAndLine.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Error404.aspx.vb">
+      <DependentUpon>Error404.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error404.aspx.designer.vb">
+      <DependentUpon>Error404.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error500.aspx.vb">
+      <DependentUpon>Error500.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error500.aspx.designer.vb">
+      <DependentUpon>Error500.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\BoxPlotSeries.aspx.vb">
+      <DependentUpon>BoxPlotSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\BoxPlotSeries.aspx.designer.vb">
+      <DependentUpon>BoxPlotSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\CandleStickSeries.aspx.vb">
+      <DependentUpon>CandleStickSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\CandleStickSeries.aspx.designer.vb">
+      <DependentUpon>CandleStickSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\GanttSeries.aspx.vb">
+      <DependentUpon>GanttSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\GanttSeries.aspx.designer.vb">
+      <DependentUpon>GanttSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\GanttSideBySideSeries.aspx.vb">
+      <DependentUpon>GanttSideBySideSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\GanttSideBySideSeries.aspx.designer.vb">
+      <DependentUpon>GanttSideBySideSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\StockSeries.aspx.vb">
+      <DependentUpon>StockSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdvancedViewTypes\StockSeries.aspx.designer.vb">
+      <DependentUpon>StockSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Annotations\AnnotationLayout.aspx.vb">
+      <DependentUpon>AnnotationLayout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Annotations\AnnotationLayout.aspx.designer.vb">
+      <DependentUpon>AnnotationLayout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Annotations\ImageAnnotation.aspx.vb">
+      <DependentUpon>ImageAnnotation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Annotations\ImageAnnotation.aspx.designer.vb">
+      <DependentUpon>ImageAnnotation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Annotations\TextAnnotation.aspx.vb">
+      <DependentUpon>TextAnnotation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Annotations\TextAnnotation.aspx.designer.vb">
+      <DependentUpon>TextAnnotation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\Area3DFullStackedSeries.aspx.designer.vb">
+      <DependentUpon>Area3DFullStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\Area3DSeries.aspx.designer.vb">
+      <DependentUpon>Area3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\Area3DStackedSeries.aspx.designer.vb">
+      <DependentUpon>Area3DStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\AreaFullStackedSeries.aspx.designer.vb">
+      <DependentUpon>AreaFullStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\AreaSeries.aspx.designer.vb">
+      <DependentUpon>AreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\AreaStackedSeries.aspx.designer.vb">
+      <DependentUpon>AreaStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\FullStackedStepAreaSeries.aspx.designer.vb">
+      <DependentUpon>FullStackedStepAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineArea3DFullStackedSeries.aspx.designer.vb">
+      <DependentUpon>SplineArea3DFullStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineArea3DSeries.aspx.designer.vb">
+      <DependentUpon>SplineArea3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineArea3DStackedSeries.aspx.designer.vb">
+      <DependentUpon>SplineArea3DStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineAreaFullStackedSeries.aspx.designer.vb">
+      <DependentUpon>SplineAreaFullStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineAreaSeries.aspx.designer.vb">
+      <DependentUpon>SplineAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineAreaStackedSeries.aspx.designer.vb">
+      <DependentUpon>SplineAreaStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\StackedStepAreaSeries.aspx.designer.vb">
+      <DependentUpon>StackedStepAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\StepArea3DSeries.aspx.designer.vb">
+      <DependentUpon>StepArea3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AreaViewTypes\StepAreaSeries.aspx.designer.vb">
+      <DependentUpon>StepAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DFullStackedSeries.aspx.designer.vb">
+      <DependentUpon>Bar3DFullStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DFullStackedSideBySideSeries.aspx.designer.vb">
+      <DependentUpon>Bar3DFullStackedSideBySideSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DSeries.aspx.designer.vb">
+      <DependentUpon>Bar3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DStackedSeries.aspx.designer.vb">
+      <DependentUpon>Bar3DStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DStackedSideBySideSeries.aspx.designer.vb">
+      <DependentUpon>Bar3DStackedSideBySideSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\BarFullStackedSeries.aspx.designer.vb">
+      <DependentUpon>BarFullStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\BarFullStackedSideBySideSeries.aspx.designer.vb">
+      <DependentUpon>BarFullStackedSideBySideSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\BarSeries.aspx.designer.vb">
+      <DependentUpon>BarSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\BarStackedSeries.aspx.designer.vb">
+      <DependentUpon>BarStackedSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\BarStackedSideBySideSeries.aspx.designer.vb">
+      <DependentUpon>BarStackedSideBySideSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\ManhattanBarSeries.aspx.designer.vb">
+      <DependentUpon>ManhattanBarSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\TornadoChart.aspx.designer.vb">
+      <DependentUpon>TornadoChart.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BarViewTypes\WaterfallSeries.aspx.designer.vb">
+      <DependentUpon>WaterfallSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartElements\ChartTitles.aspx.designer.vb">
+      <DependentUpon>ChartTitles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartElements\GridPaneLayout.aspx.designer.vb">
+      <DependentUpon>GridPaneLayout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartElements\Legend.aspx.designer.vb">
+      <DependentUpon>Legend.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartElements\LegendCheckboxes.aspx.designer.vb">
+      <DependentUpon>LegendCheckboxes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartElements\LinearPaneLayout.aspx.designer.vb">
+      <DependentUpon>LinearPaneLayout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartElements\ScaleBreaks.aspx.designer.vb">
+      <DependentUpon>ScaleBreaks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartElements\SecondaryAxes.aspx.designer.vb">
+      <DependentUpon>SecondaryAxes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ChartElements\SeriesTitles.aspx.designer.vb">
+      <DependentUpon>SeriesTitles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CustomDraw\CustomDrawAxisLabels.aspx.designer.vb">
+      <DependentUpon>CustomDrawAxisLabels.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CustomDraw\CustomDrawLegend.aspx.designer.vb">
+      <DependentUpon>CustomDrawLegend.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CustomDraw\CustomDrawSeriesPoints.aspx.designer.vb">
+      <DependentUpon>CustomDrawSeriesPoints.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CustomDraw\DiagramToPoint.aspx.designer.vb">
+      <DependentUpon>DiagramToPoint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CustomDraw\RadarDiagramToPoint.aspx.designer.vb">
+      <DependentUpon>RadarDiagramToPoint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataAnalysis\ErrorBars.aspx.designer.vb">
+      <DependentUpon>ErrorBars.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataAnalysis\FibonacciIndicators.aspx.designer.vb">
+      <DependentUpon>FibonacciIndicators.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataAnalysis\MovingAverage.aspx.designer.vb">
+      <DependentUpon>MovingAverage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataAnalysis\Oscillators.aspx.designer.vb">
+      <DependentUpon>Oscillators.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataAnalysis\PriceIndicators.aspx.designer.vb">
+      <DependentUpon>PriceIndicators.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataAnalysis\RegressionLines.aspx.designer.vb">
+      <DependentUpon>RegressionLines.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataAnalysis\TrendIndicators.aspx.designer.vb">
+      <DependentUpon>TrendIndicators.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataAnalysis\Trendlines.aspx.designer.vb">
+      <DependentUpon>Trendlines.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataBinding\Colorizer.aspx.designer.vb">
+      <DependentUpon>Colorizer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataBinding\DataFiltering.aspx.designer.vb">
+      <DependentUpon>DataFiltering.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataBinding\SeriesBinding.aspx.designer.vb">
+      <DependentUpon>SeriesBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataBinding\SeriesTemplateBinding.aspx.designer.vb">
+      <DependentUpon>SeriesTemplateBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataBinding\Summarization.aspx.designer.vb">
+      <DependentUpon>Summarization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DataBinding\TagBinding.aspx.designer.vb">
+      <DependentUpon>TagBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FunnelViewTypes\Funnel3DSeries.aspx.designer.vb">
+      <DependentUpon>Funnel3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FunnelViewTypes\FunnelSeries.aspx.designer.vb">
+      <DependentUpon>FunnelSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\DateTimeMeasureUnits.aspx.designer.vb">
+      <DependentUpon>DateTimeMeasureUnits.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\DisplayPatterns.aspx.designer.vb">
+      <DependentUpon>DisplayPatterns.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\DrillDown.aspx.designer.vb">
+      <DependentUpon>DrillDown.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\EmptyPoints.aspx.designer.vb">
+      <DependentUpon>EmptyPoints.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\EqualSizeForPieAndDoughnut.aspx.designer.vb">
+      <DependentUpon>EqualSizeForPieAndDoughnut.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\Histogram.aspx.designer.vb">
+      <DependentUpon>Histogram.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\HitTesting.aspx.designer.vb">
+      <DependentUpon>HitTesting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\LogarithmicScale.aspx.designer.vb">
+      <DependentUpon>LogarithmicScale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\Multiselection.aspx.designer.vb">
+      <DependentUpon>Multiselection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\RenderFormat.aspx.designer.vb">
+      <DependentUpon>RenderFormat.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\SegmentColorizer.aspx.designer.vb">
+      <DependentUpon>SegmentColorizer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\TimeSpanScale.aspx.designer.vb">
+      <DependentUpon>TimeSpanScale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\ToolTips.aspx.designer.vb">
+      <DependentUpon>ToolTips.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Miscellaneous\TopNOptions.aspx.designer.vb">
+      <DependentUpon>TopNOptions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Code\ChartBasePage.vb" />
+    <Compile Include="Code\ChartUtils.vb" />
+    <Compile Include="Code\DataGenerator.vb" />
+    <Compile Include="Code\DataSourceItem.vb" />
+    <Compile Include="Code\MarkerKindUtils.vb" />
+    <Compile Include="Code\PhotoUtils.vb" />
+    <Compile Include="Code\ScatterCalculator.vb" />
+    <Compile Include="Code\SeriesGenerator.vb" />
+    <Compile Include="AreaViewTypes\Area3DFullStackedSeries.aspx.vb">
+      <DependentUpon>Area3DFullStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\Area3DSeries.aspx.vb">
+      <DependentUpon>Area3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\Area3DStackedSeries.aspx.vb">
+      <DependentUpon>Area3DStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\AreaFullStackedSeries.aspx.vb">
+      <DependentUpon>AreaFullStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\AreaSeries.aspx.vb">
+      <DependentUpon>AreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\AreaStackedSeries.aspx.vb">
+      <DependentUpon>AreaStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\FullStackedStepAreaSeries.aspx.vb">
+      <DependentUpon>FullStackedStepAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineArea3DFullStackedSeries.aspx.vb">
+      <DependentUpon>SplineArea3DFullStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineArea3DSeries.aspx.vb">
+      <DependentUpon>SplineArea3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineArea3DStackedSeries.aspx.vb">
+      <DependentUpon>SplineArea3DStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineAreaFullStackedSeries.aspx.vb">
+      <DependentUpon>SplineAreaFullStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineAreaSeries.aspx.vb">
+      <DependentUpon>SplineAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\SplineAreaStackedSeries.aspx.vb">
+      <DependentUpon>SplineAreaStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\StackedStepAreaSeries.aspx.vb">
+      <DependentUpon>StackedStepAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\StepArea3DSeries.aspx.vb">
+      <DependentUpon>StepArea3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AreaViewTypes\StepAreaSeries.aspx.vb">
+      <DependentUpon>StepAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DFullStackedSeries.aspx.vb">
+      <DependentUpon>Bar3DFullStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DFullStackedSideBySideSeries.aspx.vb">
+      <DependentUpon>Bar3DFullStackedSideBySideSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DSeries.aspx.vb">
+      <DependentUpon>Bar3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DStackedSeries.aspx.vb">
+      <DependentUpon>Bar3DStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\Bar3DStackedSideBySideSeries.aspx.vb">
+      <DependentUpon>Bar3DStackedSideBySideSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\BarFullStackedSeries.aspx.vb">
+      <DependentUpon>BarFullStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\BarFullStackedSideBySideSeries.aspx.vb">
+      <DependentUpon>BarFullStackedSideBySideSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\BarSeries.aspx.vb">
+      <DependentUpon>BarSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\BarStackedSeries.aspx.vb">
+      <DependentUpon>BarStackedSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\BarStackedSideBySideSeries.aspx.vb">
+      <DependentUpon>BarStackedSideBySideSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\ManhattanBarSeries.aspx.vb">
+      <DependentUpon>ManhattanBarSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\TornadoChart.aspx.vb">
+      <DependentUpon>TornadoChart.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BarViewTypes\WaterfallSeries.aspx.vb">
+      <DependentUpon>WaterfallSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartElements\ChartTitles.aspx.vb">
+      <DependentUpon>ChartTitles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartElements\GridPaneLayout.aspx.vb">
+      <DependentUpon>GridPaneLayout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartElements\Legend.aspx.vb">
+      <DependentUpon>Legend.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartElements\LegendCheckboxes.aspx.vb">
+      <DependentUpon>LegendCheckboxes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartElements\LinearPaneLayout.aspx.vb">
+      <DependentUpon>LinearPaneLayout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartElements\ScaleBreaks.aspx.vb">
+      <DependentUpon>ScaleBreaks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartElements\SecondaryAxes.aspx.vb">
+      <DependentUpon>SecondaryAxes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ChartElements\SeriesTitles.aspx.vb">
+      <DependentUpon>SeriesTitles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CustomDraw\CustomDrawAxisLabels.aspx.vb">
+      <DependentUpon>CustomDrawAxisLabels.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CustomDraw\CustomDrawLegend.aspx.vb">
+      <DependentUpon>CustomDrawLegend.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CustomDraw\CustomDrawSeriesPoints.aspx.vb">
+      <DependentUpon>CustomDrawSeriesPoints.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CustomDraw\DiagramToPoint.aspx.vb">
+      <DependentUpon>DiagramToPoint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CustomDraw\RadarDiagramToPoint.aspx.vb">
+      <DependentUpon>RadarDiagramToPoint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataAnalysis\ErrorBars.aspx.vb">
+      <DependentUpon>ErrorBars.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataAnalysis\FibonacciIndicators.aspx.vb">
+      <DependentUpon>FibonacciIndicators.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataAnalysis\MovingAverage.aspx.vb">
+      <DependentUpon>MovingAverage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataAnalysis\Oscillators.aspx.vb">
+      <DependentUpon>Oscillators.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataAnalysis\PriceIndicators.aspx.vb">
+      <DependentUpon>PriceIndicators.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataAnalysis\RegressionLines.aspx.vb">
+      <DependentUpon>RegressionLines.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataAnalysis\TrendIndicators.aspx.vb">
+      <DependentUpon>TrendIndicators.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataAnalysis\Trendlines.aspx.vb">
+      <DependentUpon>Trendlines.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataBinding\Colorizer.aspx.vb">
+      <DependentUpon>Colorizer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataBinding\DataFiltering.aspx.vb">
+      <DependentUpon>DataFiltering.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataBinding\SeriesBinding.aspx.vb">
+      <DependentUpon>SeriesBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataBinding\SeriesTemplateBinding.aspx.vb">
+      <DependentUpon>SeriesTemplateBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataBinding\Summarization.aspx.vb">
+      <DependentUpon>Summarization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DataBinding\TagBinding.aspx.vb">
+      <DependentUpon>TagBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FunnelViewTypes\Funnel3DSeries.aspx.vb">
+      <DependentUpon>Funnel3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FunnelViewTypes\FunnelSeries.aspx.vb">
+      <DependentUpon>FunnelSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\DateTimeMeasureUnits.aspx.vb">
+      <DependentUpon>DateTimeMeasureUnits.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\DisplayPatterns.aspx.vb">
+      <DependentUpon>DisplayPatterns.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\DrillDown.aspx.vb">
+      <DependentUpon>DrillDown.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\EmptyPoints.aspx.vb">
+      <DependentUpon>EmptyPoints.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\EqualSizeForPieAndDoughnut.aspx.vb">
+      <DependentUpon>EqualSizeForPieAndDoughnut.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\Histogram.aspx.vb">
+      <DependentUpon>Histogram.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\HitTesting.aspx.vb">
+      <DependentUpon>HitTesting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\LogarithmicScale.aspx.vb">
+      <DependentUpon>LogarithmicScale.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\Multiselection.aspx.vb">
+      <DependentUpon>Multiselection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\RenderFormat.aspx.vb">
+      <DependentUpon>RenderFormat.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\SegmentColorizer.aspx.vb">
+      <DependentUpon>SegmentColorizer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\TimeSpanScale.aspx.vb">
+      <DependentUpon>TimeSpanScale.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\ToolTips.aspx.vb">
+      <DependentUpon>ToolTips.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Miscellaneous\TopNOptions.aspx.vb">
+      <DependentUpon>TopNOptions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PieViewTypes\Doughnut3DSeries.aspx.vb">
+      <DependentUpon>Doughnut3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PieViewTypes\Doughnut3DSeries.aspx.designer.vb">
+      <DependentUpon>Doughnut3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PieViewTypes\DoughnutSeries.aspx.vb">
+      <DependentUpon>DoughnutSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PieViewTypes\DoughnutSeries.aspx.designer.vb">
+      <DependentUpon>DoughnutSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PieViewTypes\NestedDoughnutSeries.aspx.vb">
+      <DependentUpon>NestedDoughnutSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PieViewTypes\NestedDoughnutSeries.aspx.designer.vb">
+      <DependentUpon>NestedDoughnutSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PieViewTypes\Pie3DSeries.aspx.vb">
+      <DependentUpon>Pie3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PieViewTypes\Pie3DSeries.aspx.designer.vb">
+      <DependentUpon>Pie3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PieViewTypes\PieSeries.aspx.vb">
+      <DependentUpon>PieSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PieViewTypes\PieSeries.aspx.designer.vb">
+      <DependentUpon>PieSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\BubbleSeries.aspx.vb">
+      <DependentUpon>BubbleSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\BubbleSeries.aspx.designer.vb">
+      <DependentUpon>BubbleSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\FullStackedLine3DSeries.aspx.vb">
+      <DependentUpon>FullStackedLine3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\FullStackedLine3DSeries.aspx.designer.vb">
+      <DependentUpon>FullStackedLine3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\FullStackedLineSeries.aspx.vb">
+      <DependentUpon>FullStackedLineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\FullStackedLineSeries.aspx.designer.vb">
+      <DependentUpon>FullStackedLineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\Line3DSeries.aspx.vb">
+      <DependentUpon>Line3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\Line3DSeries.aspx.designer.vb">
+      <DependentUpon>Line3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\LineSeries.aspx.vb">
+      <DependentUpon>LineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\LineSeries.aspx.designer.vb">
+      <DependentUpon>LineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\PointSeries.aspx.vb">
+      <DependentUpon>PointSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\PointSeries.aspx.designer.vb">
+      <DependentUpon>PointSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\ScatterLineSeries.aspx.vb">
+      <DependentUpon>ScatterLineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\ScatterLineSeries.aspx.designer.vb">
+      <DependentUpon>ScatterLineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\Spline3DSeries.aspx.vb">
+      <DependentUpon>Spline3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\Spline3DSeries.aspx.designer.vb">
+      <DependentUpon>Spline3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\SplineSeries.aspx.vb">
+      <DependentUpon>SplineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\SplineSeries.aspx.designer.vb">
+      <DependentUpon>SplineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\StackedLine3DSeries.aspx.vb">
+      <DependentUpon>StackedLine3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\StackedLine3DSeries.aspx.designer.vb">
+      <DependentUpon>StackedLine3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\StackedLineSeries.aspx.vb">
+      <DependentUpon>StackedLineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\StackedLineSeries.aspx.designer.vb">
+      <DependentUpon>StackedLineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\StepLine3DSeries.aspx.vb">
+      <DependentUpon>StepLine3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\StepLine3DSeries.aspx.designer.vb">
+      <DependentUpon>StepLine3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\StepLineSeries.aspx.vb">
+      <DependentUpon>StepLineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PointAndLineViewTypes\StepLineSeries.aspx.designer.vb">
+      <DependentUpon>StepLineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="RadarViewTypes\PolarAreaSeries.aspx.vb">
+      <DependentUpon>PolarAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\PolarAreaSeries.aspx.designer.vb">
+      <DependentUpon>PolarAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\PolarLineSeries.aspx.vb">
+      <DependentUpon>PolarLineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\PolarLineSeries.aspx.designer.vb">
+      <DependentUpon>PolarLineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\PolarPointSeries.aspx.vb">
+      <DependentUpon>PolarPointSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\PolarPointSeries.aspx.designer.vb">
+      <DependentUpon>PolarPointSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\PolarRangeAreaSeries.aspx.vb">
+      <DependentUpon>PolarRangeAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\PolarRangeAreaSeries.aspx.designer.vb">
+      <DependentUpon>PolarRangeAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\RadarAreaSeries.aspx.vb">
+      <DependentUpon>RadarAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\RadarAreaSeries.aspx.designer.vb">
+      <DependentUpon>RadarAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\RadarLineSeries.aspx.vb">
+      <DependentUpon>RadarLineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\RadarLineSeries.aspx.designer.vb">
+      <DependentUpon>RadarLineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\RadarPointSeries.aspx.vb">
+      <DependentUpon>RadarPointSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\RadarPointSeries.aspx.designer.vb">
+      <DependentUpon>RadarPointSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\RadarRangeAreaSeries.aspx.vb">
+      <DependentUpon>RadarRangeAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\RadarRangeAreaSeries.aspx.designer.vb">
+      <DependentUpon>RadarRangeAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\ScatterPolarLineSeries.aspx.vb">
+      <DependentUpon>ScatterPolarLineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\ScatterPolarLineSeries.aspx.designer.vb">
+      <DependentUpon>ScatterPolarLineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RadarViewTypes\ScatterRadarLineSeries.aspx.vb">
+      <DependentUpon>ScatterRadarLineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RadarViewTypes\ScatterRadarLineSeries.aspx.designer.vb">
+      <DependentUpon>ScatterRadarLineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RangeViewTypes\RangeArea3DSeries.aspx.vb">
+      <DependentUpon>RangeArea3DSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeViewTypes\RangeArea3DSeries.aspx.designer.vb">
+      <DependentUpon>RangeArea3DSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RangeViewTypes\RangeAreaSeries.aspx.vb">
+      <DependentUpon>RangeAreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeViewTypes\RangeAreaSeries.aspx.designer.vb">
+      <DependentUpon>RangeAreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RangeViewTypes\RangeBarSeries.aspx.vb">
+      <DependentUpon>RangeBarSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeViewTypes\RangeBarSeries.aspx.designer.vb">
+      <DependentUpon>RangeBarSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RangeViewTypes\RangeBarSideBySideSeries.aspx.vb">
+      <DependentUpon>RangeBarSideBySideSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeViewTypes\RangeBarSideBySideSeries.aspx.designer.vb">
+      <DependentUpon>RangeBarSideBySideSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ResolveOverlapping\ResolveOverlappingAxisLabel.aspx.vb">
+      <DependentUpon>ResolveOverlappingAxisLabel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ResolveOverlapping\ResolveOverlappingAxisLabel.aspx.designer.vb">
+      <DependentUpon>ResolveOverlappingAxisLabel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ResolveOverlapping\ResolveOverlappingLine.aspx.vb">
+      <DependentUpon>ResolveOverlappingLine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ResolveOverlapping\ResolveOverlappingLine.aspx.designer.vb">
+      <DependentUpon>ResolveOverlappingLine.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ResolveOverlapping\ResolveOverlappingPie3D.aspx.vb">
+      <DependentUpon>ResolveOverlappingPie3D.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ResolveOverlapping\ResolveOverlappingPie3D.aspx.designer.vb">
+      <DependentUpon>ResolveOverlappingPie3D.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ChartDemoToolbar.ascx.vb">
+      <DependentUpon>ChartDemoToolbar.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ChartDemoToolbar.ascx.designer.vb">
+      <DependentUpon>ChartDemoToolbar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\CodeViewer.ascx.vb">
+      <DependentUpon>CodeViewer.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\CodeViewer.ascx.designer.vb">
+      <DependentUpon>CodeViewer.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\DemoTabs.ascx.vb">
+      <DependentUpon>DemoTabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\DemoTabs.ascx.designer.vb">
+      <DependentUpon>DemoTabs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\EventMonitor.ascx.vb">
+      <DependentUpon>EventMonitor.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\EventMonitor.ascx.designer.vb">
+      <DependentUpon>EventMonitor.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\FeedbackPanel.ascx.vb">
+      <DependentUpon>FeedbackPanel.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\FeedbackPanel.ascx.designer.vb">
+      <DependentUpon>FeedbackPanel.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Search.ascx.vb">
+      <DependentUpon>Search.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\Search.ascx.designer.vb">
+      <DependentUpon>Search.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ServerEventMonitor.ascx.vb">
+      <DependentUpon>ServerEventMonitor.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ServerEventMonitor.ascx.designer.vb">
+      <DependentUpon>ServerEventMonitor.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="ViewCombinations\BarAndArea3D.aspx.vb">
+      <DependentUpon>BarAndArea3D.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewCombinations\BarAndArea3D.aspx.designer.vb">
+      <DependentUpon>BarAndArea3D.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ViewCombinations\BarAndLine.aspx.vb">
+      <DependentUpon>BarAndLine.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewCombinations\BarAndLine.aspx.designer.vb">
+      <DependentUpon>BarAndLine.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\AUDUSDDaily.csv" />
+    <Content Include="App_Data\USDJPYDaily.csv" />
+    <Content Include="Content\Fonts\OpenSans-CondBold.woff" />
+    <Content Include="Content\Fonts\overpass-semibold.woff" />
+    <Content Include="Content\Site.scss" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Site.master" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61002/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+  </PropertyGroup>
+</Project>

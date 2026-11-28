@@ -1,0 +1,191 @@
+﻿<div class="long-title"><h3>Monthly Prices of Copper, Nickel and Palladium</h3></div>
+<div id="chart-demo">
+    <table class="demo-table" border="1">
+        <tr>
+            <th><div class="dx-screen-reader-only">Year</div></th>
+            <th>Copper (USD/ton)</th>
+            <th>Nickel (USD/ton)</th>
+            <th>Palladium (USD/troy ounce)</th>
+        </tr>
+        <tr>
+            <th>2021</th>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("cop2021")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Copper""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2021")
+                    .Type(SparklineType.Bar)
+                    .ShowMinMax(true)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("nick2021")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Nickel""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2021")
+                    .Type(SparklineType.Bar)
+                    .ShowMinMax(true)
+                    .ShowFirstLast(false)
+                    .BarPositiveColor("#6babac")
+                    .MinColor("#9ab57e")
+                    .MaxColor("#8076bb")
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("pal2021")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Palladium""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2021")
+                    .Type(SparklineType.Bar)
+                    .BarPositiveColor("#e55253")
+                    .FirstLastColor("#ebdd8f")
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+        </tr>
+        <tr>
+            <th>2022</th>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("cop2022")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Copper""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2022")
+                    .Type(SparklineType.Bar)
+                    .ShowMinMax(true)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("nick2022")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Nickel""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2022")
+                    .Type(SparklineType.Bar)
+                    .ShowMinMax(true)
+                    .ShowFirstLast(false)
+                    .BarPositiveColor("#6babac")
+                    .MinColor("#9ab57e")
+                    .MaxColor("#8076bb")
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("pal2022")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Palladium""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2022")
+                    .Type(SparklineType.Bar)
+                    .BarPositiveColor("#e55253")
+                    .FirstLastColor("#ebdd8f")
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+        </tr>
+        <tr>
+            <th>2023</th>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("cop2023")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Copper""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2023")
+                    .Type(SparklineType.Bar)
+                    .ShowMinMax(true)
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("nick2023")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Nickel""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2023")
+                    .Type(SparklineType.Bar)
+                    .ShowMinMax(true)
+                    .ShowFirstLast(false)
+                    .BarPositiveColor("#6babac")
+                    .MinColor("#9ab57e")
+                    .MaxColor("#8076bb")
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+            <td>
+                @(Html.DevExtreme().Sparkline()
+                    .ID("pal2023")
+                    .DataSource(d => d.Mvc().LoadAction("GetMonthlyPrices"))
+                    .DataSourceOptions(o => o.Filter(@"[[""Month"", ""<="", ""12""],[""Category"", ""Palladium""]]"))
+                    .ArgumentField("Month")
+                    .ValueField("Y2023")
+                    .Type(SparklineType.Bar)
+                    .BarPositiveColor("#e55253")
+                    .FirstLastColor("#ebdd8f")
+                    .Tooltip(t => t.Format(f => f.Type(Format.Currency).Precision(2)))
+                    .ElementAttr("class", "sparkline")
+                )
+            </td>
+        </tr>
+    </table>
+    <div class="action">
+        <div class="selectBox-label">
+            Choose a number of months:
+        </div>
+        @(Html.DevExtreme().SelectBox()
+            .ID("choose-months")
+            .InputAttr("aria-label", "Month")
+            .DataSource(new[] { 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 })
+            .Value(12)
+            .OnValueChanged("selectBox_valueChanged")
+        )
+    </div>
+</div>
+
+<script>
+    function updateSparklineFilter(sparkline, count, category) {
+        dataSource = sparkline.getDataSource();
+        dataSource.filter(["Month", "<=", count], ["Category", category]);
+        dataSource.load();
+    }
+
+    function selectBox_valueChanged(data) {
+        var count = data.value;
+
+        $("#cop2021, #cop2022, #cop2023").each(function() {
+            var sparkline = $(this).dxSparkline("instance");
+            updateSparklineFilter(sparkline, count, "Copper");
+        });
+
+        $("#nick2021, #nick2022, #nick2023").each(function() {
+            var sparkline = $(this).dxSparkline("instance");
+            updateSparklineFilter(sparkline, count, "Nickel");
+        });
+
+        $("#pal2021, #pal2022, #pal2023").each(function() {
+            var sparkline = $(this).dxSparkline("instance");
+            updateSparklineFilter(sparkline, count, "Palladium");
+        });
+    }
+</script>

@@ -1,0 +1,246 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+@using DevExtreme.NETCore.Demos.Models.Chat
+
+@(Html.DevExtreme().Form<PageLevelAIAssistantEmployee>()
+    .ID("form-container")
+    .FormData(Model.Employee)
+    .ColCount(3)
+    .LabelLocation(FormLabelLocation.Top)
+    .AiIntegration(new JS("aiIntegration"))
+    .OnOptionChanged("onFormOptionChanged")
+    .Items(items => {
+        items.AddSimpleFor(m => m.Prefix)
+            .Label(l => l.Text("Title"))
+            .Editor(e => e.SelectBox().DataSource(new[] { "Mr.", "Mrs.", "Ms." }).SearchEnabled(true))
+            .AiOptions(a => a.Instruction(
+                """
+                Only fill this field with one of the allowed values (Mr., Mrs., Ms.) if a title is explicitly
+                mentioned in the text. Never use this field for any part of a person's name.
+                """
+            ));
+
+        items.AddSimpleFor(m => m.FirstName)
+            .Label(l => l.Text("First Name"))
+            .AiOptions(a => a.Instruction(
+                """
+                Only fill this field if the text clearly refers to a person's given name. Never use grid/task-related
+                words like Subject, Priority, Status, Due Date, Completion, or generic verbs like
+                sort/filter/show as a name.
+                """
+            ));
+
+        items.AddSimpleFor(m => m.LastName)
+            .Label(l => l.Text("Last Name"))
+            .AiOptions(a => a.Instruction(
+                """
+                If the text gives a full person name (e.g. 'customer name', 'employee name') without
+                separately labeled first/last names, use only the first word as First Name and the rest of
+                the name as Last Name.
+                """
+            ));
+
+        items.AddSimpleFor(m => m.Position)
+            .Editor(e => e.SelectBox().DataSource(new[] { "CEO", "Sales Assistant", "CMO", "Manager", "Designer", "Developer" }).SearchEnabled(true))
+            .AiOptions(a => a.Instruction(
+                """
+                Only fill this field with one of the allowed job position values if the text explicitly
+                refers to the employee's own job title/role.
+                """
+            ));
+
+        items.AddSimpleFor(m => m.State)
+            .Editor(e => e.SelectBox().DataSource(new[] { "California", "New York", "Texas" }).SearchEnabled(true))
+            .AiOptions(a => a.Instruction(
+                """
+                Only fill this field with one of the allowed US state values if the text explicitly refers
+                to the employee's home/office state
+                """
+            ));
+
+        items.AddSimpleFor(m => m.BirthDate)
+            .Editor(e => e.DateBox().DisplayFormat("M/d/yyyy"))
+            .AiOptions(a => a.Instruction(
+                """
+                Only fill this field if the text explicitly refers to the employee's own birth date or date
+                of birth.
+                """
+            ));
+
+        items.AddButton()
+            .Name("Save")
+            .ColSpan(3)
+            .CssClass("save-button")
+            .ButtonOptions(b => b
+                .Text("Save")
+                .Type(ButtonType.Default)
+                .Disabled(true)
+                .UseSubmitBehavior(true)
+                .Width("120px")
+                .OnClick("onSaveClick")
+            );
+    })
+)
+
+@(Html.DevExtreme().Toast()
+    .ID("toast")
+    .DisplayTime(600)
+    .MaxWidth(568)
+    .CloseOnClick(true)
+    .Message("Form data is saved.")
+    .Type(ToastType.Success)
+    .Position(p => p
+        .Of("#form-container")
+        .At(HorizontalAlignment.Center, VerticalAlignment.Bottom)
+        .My(HorizontalAlignment.Center, VerticalAlignment.Bottom)
+        .Offset(0, -20)
+    )
+)
+
+<script>
+    function getFormFieldOptions(form) {
+        return (form.option("items") || [])
+            .filter((item) => item.dataField)
+            .map((item) => ({
+                dataField: item.dataField,
+                label: item.label?.text ?? item.dataField,
+            }));
+    }
+
+    function applyFormClearAction(form, formAction) {
+        if (!formAction || formAction.type === "smart_paste") return null;
+
+        if (formAction.type === "clear_all") {
+            try {
+                form.clear();
+                return { status: "success", message: "Cleared all Form fields." };
+            } catch {
+                return {
+                    status: "failure",
+                    message: "I couldn't clear the form.",
+                };
+            }
+        }
+
+        if (formAction.type === "clear_field") {
+            const isKnownField = getFormFieldOptions(form).some((f) => f.dataField === formAction.field);
+
+            if (!isKnownField) {
+                return {
+                    status: "failure",
+                    message: `I couldn't find a field named '${formAction.field}' to clear.`,
+                };
+            }
+
+            form.updateData(formAction.field, null);
+
+            return { status: "success", message: `Cleared ${formAction.field}.` };
+        }
+
+        return null;
+    }
+
+    function formatAiResultDetails(form, aiResult) {
+        const labelByField = new Map(getFormFieldOptions(form).map((f) => [f.dataField, f.label]));
+
+        return Object.keys(aiResult)
+            .map((field) => labelByField.get(field) ?? field)
+            .join(", ");
+    }
+
+    function applyFormSmartPaste(form, text) {
+        return new Promise((resolve) => {
+            let settled = false;
+            let timedOut = false;
+
+            const finish = (result) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timeoutId);
+                form.off("smartPasted", handleSmartPasted);
+                resolve(result);
+            };
+
+            const handleSmartPasted = (e) => {
+                if (timedOut) {
+                    return;
+                }
+
+                const aiResult = e.aiResult ?? {};
+                const fieldCount = Object.keys(aiResult).length;
+                finish(
+                    fieldCount > 0
+                        ? { status: "success", message: `Updated the form (${formatAiResultDetails(form, aiResult)}).` }
+                        : {
+                            status: "failure",
+                            message: "I couldn't find any Form fields matching the request.",
+                        },
+                );
+            };
+
+            const timeoutId = setTimeout(() => {
+                timedOut = true;
+                finish({
+                    status: "failure",
+                    message: "I couldn't process your request. Please try rephrasing it.",
+                });
+            }, SMART_PASTE_TIMEOUT_MS);
+
+            form.on("smartPasted", handleSmartPasted);
+
+            try {
+                form.smartPaste(text);
+            } catch {
+                finish({
+                    status: "failure",
+                    message: "I couldn't process your request. Please try rephrasing it.",
+                });
+            }
+        });
+    }
+
+    function buildFormActionPromptSection(form) {
+        const fieldList = getFormFieldOptions(form)
+            .map((f) => `${f.dataField} (${f.label})`)
+            .join(", ");
+
+        return `
+            Form fields (dataField and label): ${fieldList}.
+            If the request is about the form, also set 'formAction' to one of:
+            - {type: "clear_field", field: "<dataField>"} to clear one specific field.
+            - {type: "clear_all"} to clear/reset the whole form.
+            - {type: "smart_paste"} to fill in form data from the request text.
+            Set 'formAction' to null if the request is not about the form.
+        `;
+    }
+
+    function buildFormResultsPromise(form, formAction, text) {
+        const clearResult = applyFormClearAction(form, formAction);
+        if (clearResult) {
+            return Promise.resolve({ results: [clearResult], error: null });
+        }
+
+        return applyFormSmartPaste(form, text)
+            .then((result) => ({ results: [result], error: null }))
+            .catch((error) => ({ results: [], error }));
+    }
+
+    function getFormInstance() {
+        return $("#form-container").dxForm("instance");
+    }
+
+    function getToastInstance() {
+        return $("#toast").dxToast("instance");
+    }
+
+    function onFormOptionChanged(e) {
+        if (e.name === "isDirty") {
+            e.component.getButton("Save").option("disabled", !e.value);
+        }
+    }
+
+    function onSaveClick() {
+        const formData = getFormInstance().option("formData");
+        getFormInstance().reset(formData);
+        getToastInstance().show();
+    }
+</script>

@@ -1,0 +1,1 @@
+The DevExpress ASP.NET Core Spreadsheet allows you to visualize data by inserting a chart to a document. A comprehensive set of 2D and 3D charts is provided to address a broad range of business needs with ease. To insert a specific chart, click the corrsponding button on the **Insert** ribbon tab.  This demo demonstrates the document that contains a 2D pie chart. 

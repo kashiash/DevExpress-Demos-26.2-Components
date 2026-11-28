@@ -1,0 +1,52 @@
+﻿<div id="chart-demo">
+    @(Html.DevExtreme().Chart()
+        .ID("area-chart")
+        .Palette(VizPalette.HarmonyLight)
+        .CommonSeriesSettings(s => s
+            .ArgumentField("Country")
+            .Type(SeriesType.Area)
+        )
+        .Series(s => {
+            s.Add().ValueField("Y1564").Name("15-64 years");
+            s.Add().ValueField("Y014").Name("0-14 years");
+            s.Add().ValueField("Y65").Name("65 years and older");
+        })
+        .Margin(m => m.Bottom(20))
+        .Title("Population: Age Structure (2024)")
+        .ArgumentAxis(a => a.ValueMarginsEnabled(false))
+        .Export(e => e.Enabled(true))
+        .Legend(l => l
+            .VerticalAlignment(VerticalEdge.Bottom)
+            .HorizontalAlignment(HorizontalAlignment.Center)
+        )
+        .DataSource(new[] {
+            new {  Country = "India",  Y014 = 351600000,  Y1564 = 974800000,  Y65 = 101500000 },
+            new {  Country = "United States",  Y014 = 58600000,  Y1564 = 219300000,  Y65 = 60700000 },
+            new {  Country = "United Kingdom",  Y014 = 11900000,  Y1564 = 44200000,  Y65 = 12000000 },
+            new {  Country = "Brazil",  Y014 = 43200000,  Y1564 = 151600000,  Y65 = 24100000 },
+            new {  Country = "Canada",  Y014 = 6000000,  Y1564 = 26000000,  Y65 = 7900000 }
+        })
+    )
+
+    <div class="options">
+        <div class="caption">Options</div>
+        <div class="option">
+            <span>Series Type</span>
+            @(Html.DevExtreme().SelectBox()
+                .DataSource(new[] {
+                SeriesType.Area,
+                SeriesType.StackedArea,
+                SeriesType.FullStackedArea
+                })
+                .Value(SeriesType.Area)
+                .InputAttr("aria-label", "Series Type")
+                .OnValueChanged(@<text>
+                    function(e) {
+                        var chart = $("#area-chart").dxChart("instance");
+                        chart.option("commonSeriesSettings.type", e.value);
+                    }
+                </text>)
+            )
+        </div>
+    </div>
+</div>

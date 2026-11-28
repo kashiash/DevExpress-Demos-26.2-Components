@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 26 26" style="enable-background:new 0 0 26 26;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill-rule:evenodd;clip-rule:evenodd;fill:#f87c1d;}
+</style>
+<g>
+	<path class="st0" d="M13,0c7.2,0,13,5.8,13,13s-5.8,13-13,13C5.8,26,0,20.2,0,13S5.8,0,13,0z"/>
+	<path class="st0" d="M13,2c6.1,0,11,4.9,11,11s-4.9,11-11,11C6.9,24,2,19.1,2,13S6.9,2,13,2z"/>
+	<path class="st0" d="M14.5,20H12v-2h2.5c1.9,0,3.5-1.6,3.5-3.5c0-1.9-1.6-3.5-3.5-3.5H12l0,0h-2l2,3l-2,1l-4-5l4-5l2,1l-2,3h2l0,0
+		h2.5c3,0,5.5,2.5,5.5,5.5C20,17.5,17.5,20,14.5,20z"/>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+﻿@(Html.DevExtreme().Chart()
+    .ID("chart")
+    .Palette(VizPalette.Soft)
+    .CommonSeriesSettings(s => s
+        .ArgumentField("State")
+        .Type(SeriesType.Bar)
+        .BarPadding(0.5)
+    )
+    .Series(s => {
+        s.Add().ValueField("Year1990").Name("1990");
+        s.Add().ValueField("Year2000").Name("2000");
+        s.Add().ValueField("Year2010").Name("2010");
+        s.Add().ValueField("Year2020").Name("2020");
+        s.Add().ValueField("Year2021").Name("2021");
+        s.Add().ValueField("Year2022").Name("2022");
+    })
+    .Legend(l => l
+        .VerticalAlignment(VerticalEdge.Bottom)
+        .HorizontalAlignment(HorizontalAlignment.Center)
+    )
+    .Export(e => e.Enabled(true))
+    .Title(t => t
+        .Text("Oil Production")
+        .Subtitle(s => s.Text("(in millions tonnes)"))
+    )
+    .DataSource(new[] {
+        new { State = "Saudi Arabia", Year1990 = 339, Year2000 = 404, Year2010 = 462, Year2020 = 498, Year2021 = 515, Year2022 = 602 },
+        new { State = "USA", Year1990 = 410, Year2000 = 303, Year2010 = 333, Year2020 = 712, Year2021 = 711, Year2022 = 762 },
+        new { State = "Canada", Year1990 = 92, Year2000 = 126, Year2010 = 161, Year2020 = 252, Year2021 = 267, Year2022 = 274 },
+        new { State = "Mexico", Year1990 = 151, Year2000 = 172, Year2010 = 146, Year2020 = 85, Year2021 = 97, Year2022 = 95 },
+        new { State = "Brazil", Year1990 = 33, Year2000 = 63, Year2010 = 109, Year2020 = 155, Year2021 = 153, Year2022 = 165 }
+    })
+)

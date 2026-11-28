@@ -1,0 +1,21 @@
+﻿@model ReportsDemoModel
+@section AdditionalResources {
+    <link rel="stylesheet" type="text/css" href="@this.GetUrlContentWithVersionSuffix("~/Content/RunDesignerButton.css")" />
+    <link rel="stylesheet" type="text/css" href="@this.GetUrlContentWithVersionSuffix("~/Content/ViewerSelector.css")" />
+    <script type="text/javascript">
+        function EditingFieldsHighlightingEnable(s, e) {
+            e.reportPreview.editingFieldsHighlighted = true;
+        }
+    </script>
+}
+
+@section TopRightMenuRegion {
+    @Html.Partial("ReportControlToggleButtonPartial", Model)
+}
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "webDocumentViewer";
+    settings.ClientSideEvents.BeforeRender = "EditingFieldsHighlightingEnable";
+}).Bind(Model.ReportID).GetHtml()
+

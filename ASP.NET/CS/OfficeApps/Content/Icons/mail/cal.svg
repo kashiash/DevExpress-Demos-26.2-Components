@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 26 26" style="enable-background:new 0 0 26 26;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#f87c1d;}
+	.st1{fill-rule:evenodd;clip-rule:evenodd;fill:#f87c1d;}
+</style>
+<g>
+	<path class="st0" d="M20,10h-3v3h3V10z M20,14h-3v3h3V14z M20,18h-3v3h3V18z"/>
+	<path class="st1" d="M22.4,25H2.6C1.7,25,1,24.3,1,23.4V3.6C1,2.7,1.7,2,2.6,2h19.8C23.3,2,24,2.7,24,3.6v19.8
+		C24,24.3,23.3,25,22.4,25z M22,8H3v15h19V8z"/>
+	<path class="st0" d="M16,10h-3v3h3V10z M16,14h-3v3h3V14z M16,18h-3v3h3V18z"/>
+	<path class="st0" d="M12,10H9v3h3V10z M12,14H9v3h3V14z M12,18H9v3h3V18z"/>
+	<path class="st0" d="M8,14H5v3h3V14z M8,18H5v3h3V18z"/>
+</g>
+</svg>

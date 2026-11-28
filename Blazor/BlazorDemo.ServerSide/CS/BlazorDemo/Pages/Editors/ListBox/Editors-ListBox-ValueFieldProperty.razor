@@ -1,0 +1,36 @@
+@*BeginHide*@
+@using BlazorDemo.Pages.Editors.ListBox.HelperComponents
+@*EndHide*@
+
+<DemoPageSectionComponent Id="Editors-ListBox-ValueFieldProperty" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        @inject NwindDataService NwindDataService
+
+        <div class="d-flex flex-wrap cw-800">
+            <DxListBox Data="@Data"
+                       TextFieldName="@nameof(Employee.Text)"
+                       ValueFieldName="@nameof(Employee.EmployeeId)"
+                       SelectionMode="ListBoxSelectionMode.Multiple"
+                       CssClass="mt-1 me-1 flex-grow-1 chi-220 flex-basis-240"
+                       SizeMode="Params.SizeMode"
+                       @bind-Values="@Values"
+                       aria-label="Employees">
+            </DxListBox>
+            <SelectedItemsListBox TItem="int"
+                                  Data="@Values"
+                                  Caption="Selected Values:"
+                                  SizeMode="Params.SizeMode"
+                                  AriaLabel="Selected Values" />
+        </div>
+    </ChildContentWithParameters>
+
+    @code {
+        IEnumerable<Employee> Data { get; set; }
+        IEnumerable<int> Values { get; set; }
+
+        protected override async Task OnInitializedAsync() {
+            Data = await NwindDataService.GetEmployeesAsync();
+            Values = Data.Take(2).Select(e => e.EmployeeId);
+        }
+    }
+</DemoPageSectionComponent>

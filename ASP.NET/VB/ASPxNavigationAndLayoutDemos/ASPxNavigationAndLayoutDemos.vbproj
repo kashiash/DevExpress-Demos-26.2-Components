@@ -1,0 +1,1553 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{22B86277-181E-40E2-9D90-E02F397F7731}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>
+    </RootNamespace>
+    <AssemblyName>ASPxNavigationAndLayoutDemos</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Entity">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.ApplicationServices">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.EnterpriseServices">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.CodeParser.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Xpo.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <ProjectReference Include="..\..\CS\Web.DemoData\Web.DemoData.csproj">
+      <Project>{B681C0F5-978D-45A0-A3B5-6D3860FD749D}</Project>
+      <Name>Web.DemoData</Name>
+    </ProjectReference>
+    <Reference Include="DevExpress.Web.DemoTheme.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxThemes.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Drawing.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Web" />
+    <Import Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Accessibility\Compliance.aspx" />
+    <Content Include="Accessibility\RightToLeft.aspx" />
+    <Content Include="App_Data\Appearances.xml" />
+    <Content Include="App_Data\Charts.xml" />
+    <Content Include="App_Data\CloudControlWords.xml" />
+    <Content Include="App_Data\Components.xml" />
+    <Content Include="App_Data\Contacts.xml" />
+    <Content Include="App_Data\Data.mdf" />
+    <Content Include="App_Data\Html\Articles.html" />
+    <Content Include="App_Data\Html\Blueberry.html" />
+    <Content Include="App_Data\Html\Callisto.html" />
+    <Content Include="App_Data\Html\Europa.html" />
+    <Content Include="App_Data\Html\Fragaria.html" />
+    <Content Include="App_Data\Html\Ganymede.html" />
+    <Content Include="App_Data\Html\Io.html" />
+    <Content Include="App_Data\Html\Mushroom.html" />
+    <Content Include="App_Data\Menu\Gallery.xml" />
+    <Content Include="App_Data\Menu\SimpleMenu.xml" />
+    <Content Include="App_Data\Menu\TabbedMenu.xml" />
+    <Content Include="App_Data\Menu\ToolBarOffice2007.xml" />
+    <Content Include="App_Data\Menu\ToolBars.xml" />
+    <Content Include="App_Data\Menu\ToolBarWindowsXP.xml" />
+    <Content Include="App_Data\NavBar\Cameras.xml" />
+    <Content Include="App_Data\NavBar\Homes.xml" />
+    <Content Include="App_Data\NavBar\Lessons.xml" />
+    <Content Include="App_Data\NavBar\SimpleNavBar.xml" />
+    <Content Include="App_Data\NWind.mdf" />
+    <Content Include="App_Data\Platforms.xml" />
+    <Content Include="App_Data\Ribbon\MathInterface.xml" />
+    <Content Include="App_Data\TreeView\ChemicalElements.xml" />
+    <Content Include="App_Data\TreeView\HelpNav.xml" />
+    <Content Include="App_Data\TreeView\SimpleTreeView.xml" />
+    <Content Include="App_Data\WorldCities.mdf" />
+    <Content Include="CloudControl\Appearance.aspx" />
+    <Content Include="CloudControl\Appearances\Demo.ascx" />
+    <Content Include="CloudControl\Appearances\Strict.ascx" />
+    <Content Include="CloudControl\Appearances\Technology.ascx" />
+    <Content Include="CloudControl\Appearances\Violet.ascx" />
+    <Content Include="CloudControl\DataBinding.aspx" />
+    <Content Include="CloudControl\Features.aspx" />
+    <Content Include="CloudControl\Overview.aspx" />
+    <Content Include="CloudControl\Resources\Strict\styles.css" />
+    <Content Include="CloudControl\Resources\Technology\styles.css" />
+    <Content Include="CloudControl\Resources\Violet\styles.css" />
+    <Content Include="Content\AdaptiveGridLayout.css" />
+    <Content Include="Content\arrowDown.svg" />
+    <Content Include="Content\arrowUp.svg" />
+    <Content Include="Content\CodeFormatter.css" />
+    <Content Include="Content\ComponentList\Sprite.png" />
+    <Content Include="Content\ComponentList\Styles.css" />
+    <Content Include="Content\DemoIcons\AdaptiveGridLayout.png" />
+    <Content Include="Content\DemoIcons\ContextTabs.png" />
+    <Content Include="Content\DemoIcons\NavBar.png" />
+    <Content Include="Content\DemoIcons\PageControl.png" />
+    <Content Include="Content\DemoIcons\ResponsiveLayout.png" />
+    <Content Include="Content\DemoIcons\ResponsiveMenu.png" />
+    <Content Include="Content\DemoIcons\TreeView.png" />
+    <Content Include="Content\deviceViewer.css" />
+    <Content Include="Content\Dragable.png" />
+    <Content Include="Content\DragableBox.png" />
+    <Content Include="Content\DragableLineHorizontal.png" />
+    <Content Include="Content\DragableLineVertical.png" />
+    <Content Include="Content\FeatureIcons\Ajax.png" />
+    <Content Include="Content\FeatureIcons\Appearance.png" />
+    <Content Include="Content\FeatureIcons\ClientSide.png" />
+    <Content Include="Content\FeatureIcons\Cookies.png" />
+    <Content Include="Content\FeatureIcons\CrossBrowser.png" />
+    <Content Include="Content\FeatureIcons\DataBinding.png" />
+    <Content Include="Content\FeatureIcons\Lite.png" />
+    <Content Include="Content\feedback.css" />
+    <Content Include="Content\FeedbackIcons\icon-cancel-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-cancel.svg" />
+    <Content Include="Content\FeedbackIcons\icon-chat-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-chat.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-down-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-down.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-up-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-up.svg" />
+    <Content Include="Content\FloatingActionButton\Features.css" />
+    <Content Include="Content\FloatingActionButton\Images\Cancel.svg" />
+    <Content Include="Content\FloatingActionButton\Images\Comment.svg" />
+    <Content Include="Content\FloatingActionButton\Images\CommentItemContext.svg" />
+    <Content Include="Content\FloatingActionButton\Images\Copy.svg" />
+    <Content Include="Content\FloatingActionButton\Images\Delete.svg" />
+    <Content Include="Content\FloatingActionButton\Images\Edit.svg" />
+    <Content Include="Content\FloatingActionButton\Images\EditRowContext.svg" />
+    <Content Include="Content\FloatingActionButton\Images\Email.svg" />
+    <Content Include="Content\FloatingActionButton\Images\Facebook.svg" />
+    <Content Include="Content\FloatingActionButton\Images\GooglePlus.svg" />
+    <Content Include="Content\FloatingActionButton\Images\MultipleComment.svg" />
+    <Content Include="Content\FloatingActionButton\Images\RemoveComment.svg" />
+    <Content Include="Content\FloatingActionButton\Images\Save.svg" />
+    <Content Include="Content\FloatingActionButton\Images\Share.svg" />
+    <Content Include="Content\IconsDark\angle-down.svg" />
+    <Content Include="Content\IconsDark\angle-right.svg" />
+    <Content Include="Content\IconsDark\arrow-left.svg" />
+    <Content Include="Content\IconsDark\arrow-right.svg" />
+    <Content Include="Content\IconsDark\arrowDown.svg" />
+    <Content Include="Content\IconsDark\arrowUp.svg" />
+    <Content Include="Content\IconsDark\copy.svg" />
+    <Content Include="Content\IconsDark\drop-down.svg" />
+    <Content Include="Content\IconsDark\font.svg" />
+    <Content Include="Content\IconsDark\phone-selected.svg" />
+    <Content Include="Content\IconsDark\phone.svg" />
+    <Content Include="Content\IconsDark\rotate.svg" />
+    <Content Include="Content\IconsDark\scrollLeft.svg" />
+    <Content Include="Content\IconsDark\scrollRight.svg" />
+    <Content Include="Content\IconsDark\search.svg" />
+    <Content Include="Content\IconsDark\sprite.svg" />
+    <Content Include="Content\IconsDark\tablet-selected.svg" />
+    <Content Include="Content\IconsDark\tablet.svg" />
+    <Content Include="Content\IconsDark\three-dots.svg" />
+    <Content Include="Content\ImagePreview.gif" />
+    <Content Include="Content\Images\Contacts\Alberto_Alonso.jpg" />
+    <Content Include="Content\Images\Contacts\Alfredo_Gomez.jpg" />
+    <Content Include="Content\Images\Contacts\Andrew_Lee.jpg" />
+    <Content Include="Content\Images\Contacts\Angela_Murphy.jpg" />
+    <Content Include="Content\Images\Contacts\Clarence_Nath.jpg" />
+    <Content Include="Content\Images\Contacts\Colin_He.jpg" />
+    <Content Include="Content\Images\Contacts\Connor_Jenkins.jpg" />
+    <Content Include="Content\Images\Contacts\Connor_Lopez.jpg" />
+    <Content Include="Content\Images\Contacts\Destiny_Clark.jpg" />
+    <Content Include="Content\Images\Contacts\Diana_Martin.jpg" />
+    <Content Include="Content\Images\Contacts\Gary_Rubio.jpg" />
+    <Content Include="Content\Images\Contacts\Heidi_Lopez.jpg" />
+    <Content Include="Content\Images\Contacts\Jesse_Gonzalez.jpg" />
+    <Content Include="Content\Images\Contacts\Jessie_She.jpg" />
+    <Content Include="Content\Images\Contacts\Julia_Bell.jpg" />
+    <Content Include="Content\Images\Contacts\Julia_Evans.jpg" />
+    <Content Include="Content\Images\Contacts\Katelyn_Lopez.jpg" />
+    <Content Include="Content\Images\Contacts\Kevin_Collins.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Alberto_Alonso.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Alfredo_Gomez.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Andrew_Lee.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Angela_Murphy.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Clarence_Nath.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Colin_He.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Connor_Jenkins.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Connor_Lopez.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Destiny_Clark.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Diana_Martin.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Gary_Rubio.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Heidi_Lopez.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Jesse_Gonzalez.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Jessie_She.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Julia_Bell.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Julia_Evans.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Katelyn_Lopez.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Kevin_Collins.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Logan_Hernandez.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Maria_Hernandez.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Martha_Gao.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Megan_Sanchez.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Miguel_Jones.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Naomi_Moreno.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Nathan_Bryant.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Rafael_Raje.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Rebekah_Raman.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Shannon_Sanz.jpg" />
+    <Content Include="Content\Images\Contacts\Large\Xavier_Richardson.jpg" />
+    <Content Include="Content\Images\Contacts\Logan_Hernandez.jpg" />
+    <Content Include="Content\Images\Contacts\Maria_Hernandez.jpg" />
+    <Content Include="Content\Images\Contacts\Martha_Gao.jpg" />
+    <Content Include="Content\Images\Contacts\Megan_Sanchez.jpg" />
+    <Content Include="Content\Images\Contacts\Miguel_Jones.jpg" />
+    <Content Include="Content\Images\Contacts\Naomi_Moreno.jpg" />
+    <Content Include="Content\Images\Contacts\Nathan_Bryant.jpg" />
+    <Content Include="Content\Images\Contacts\Rafael_Raje.jpg" />
+    <Content Include="Content\Images\Contacts\Rebekah_Raman.jpg" />
+    <Content Include="Content\Images\Contacts\Shannon_Sanz.jpg" />
+    <Content Include="Content\Images\Contacts\Xavier_Richardson.jpg" />
+    <Content Include="Content\Loading.gif" />
+    <Content Include="Content\Menu\Images\Collapse\Hovered\Baking.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Hovered\Beverages.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Hovered\FastFood.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Hovered\Fruit.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Hovered\HealthyFood.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Hovered\Juice.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Hovered\MeatAndPoultry.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Hovered\Wine.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Normal\Baking.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Normal\Beverages.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Normal\FastFood.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Normal\Fruit.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Normal\HealthyFood.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Normal\Juice.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Normal\MeatAndPoultry.svg" />
+    <Content Include="Content\Menu\Images\Collapse\Normal\Wine.svg" />
+    <Content Include="Content\Menu\ResponsiveLayout.css" />
+    <Content Include="Content\PseudoImg.jpg" />
+    <Content Include="Content\sprite.css" />
+    <Content Include="Content\sprite.svg" />
+    <Content Include="Content\TabControl\Features.css" />
+    <Content Include="Content\TabControl\Images\Cities\BrooklynBridge.jpg" />
+    <Content Include="Content\TabControl\Images\Cities\TokyoTower.jpg" />
+    <Content Include="Content\TabControl\Images\Cities\TowerBridge.jpg" />
+    <Content Include="Content\VideoBanner.png" />
+    <Content Include="Content\VideoButton.png" />
+    <Content Include="Content\WAVE.png" />
+    <Content Include="Default.aspx" />
+    <Content Include="Error404.aspx" />
+    <Content Include="Error500.aspx" />
+    <Content Include="FloatingActionButton\Features.aspx" />
+    <Content Include="FloatingActionButton\FloatingActionButtonForGridView.aspx" />
+    <Content Include="FloatingActionButton\FloatingActionButtonForGridViewPage.aspx" />
+    <Content Include="FormLayout\AdaptiveGridLayout.aspx" />
+    <Content Include="FormLayout\ClientSideAPI.aspx" />
+    <Content Include="FormLayout\Columns.aspx" />
+    <Content Include="FormLayout\DataBindingToDatabase.aspx" />
+    <Content Include="FormLayout\DataBindingToSingleObject.aspx" />
+    <Content Include="FormLayout\Features.aspx" />
+    <Content Include="FormLayout\Overview.aspx" />
+    <Content Include="FormLayout\RegistrationForm.aspx" />
+    <Content Include="FormLayout\ResponsiveLayout.aspx" />
+    <Content Include="FormLayout\ResponsiveLayoutPage.aspx" />
+    <Content Include="FormLayout\TabbedGroups.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Menu\ClientSide.aspx" />
+    <Content Include="Menu\ClientSideAPI.aspx" />
+    <Content Include="Menu\CSS\PopupMenu.css" />
+    <Content Include="Menu\CSS\TabbedMenu.css" />
+    <Content Include="Menu\CSS\ToolBars.css" />
+    <Content Include="Menu\CSS\WorldCupImages.css" />
+    <Content Include="Menu\DataBinding.aspx" />
+    <Content Include="Menu\Features.aspx" />
+    <Content Include="Menu\FullWidthSubMenu.aspx" />
+    <Content Include="Menu\FullWidthSubMenuControls\FullWidthSubMenuAboutSubMenu.ascx" />
+    <Content Include="Menu\FullWidthSubMenuControls\FullWidthSubMenuAccountSubMenu.ascx" />
+    <Content Include="Menu\FullWidthSubMenuControls\FullWidthSubMenuBuySubMenu.ascx" />
+    <Content Include="Menu\FullWidthSubMenuControls\FullWidthSubMenuDemosSubMenu.ascx" />
+    <Content Include="Menu\FullWidthSubMenuControls\FullWidthSubMenuProductsSubMenu.ascx" />
+    <Content Include="Menu\FullWidthSubMenuControls\FullWidthSubMenuSupportSubMenu.ascx" />
+    <Content Include="Menu\FullWidthSubMenuPage.aspx" />
+    <Content Include="Menu\Images\amex.png" />
+    <Content Include="Menu\Images\blackBullet.gif" />
+    <Content Include="Menu\Images\BO_Persons_Large.png" />
+    <Content Include="Menu\Images\BO_Reports_Large.png" />
+    <Content Include="Menu\Images\BO_Tasks_Large.png" />
+    <Content Include="Menu\Images\Bullet.gif" />
+    <Content Include="Menu\Images\HeaderBackImage.gif" />
+    <Content Include="Menu\Images\maestro.png" />
+    <Content Include="Menu\Images\master.png" />
+    <Content Include="Menu\Images\MenuBackground.gif" />
+    <Content Include="Menu\Images\MenuBar_BackFrame.png" />
+    <Content Include="Menu\Images\MenuBar_Delete.png" />
+    <Content Include="Menu\Images\MenuBar_ExportToExcel.png" />
+    <Content Include="Menu\Images\MenuBar_ExportToHTML.png" />
+    <Content Include="Menu\Images\MenuBar_ExportToXML.png" />
+    <Content Include="Menu\Images\MenuBar_ForwardFrame.png" />
+    <Content Include="Menu\Images\MenuBar_New.png" />
+    <Content Include="Menu\Images\MenuBar_Next.png" />
+    <Content Include="Menu\Images\MenuBar_Prev.png" />
+    <Content Include="Menu\Images\MenuBar_Refresh.png" />
+    <Content Include="Menu\Images\MenuItemBackground.gif" />
+    <Content Include="Menu\Images\OL_CreateMail.gif" />
+    <Content Include="Menu\Images\OL_Find.gif" />
+    <Content Include="Menu\Images\OL_Send_Recv.gif" />
+    <Content Include="Menu\Images\TabbedMenu\ItemArrow.gif" />
+    <Content Include="Menu\Images\TabbedMenu\ItemBackground.gif" />
+    <Content Include="Menu\Images\TabbedMenu\ItemBackgroundHover.gif" />
+    <Content Include="Menu\Images\TabbedMenu\ItemBackgroundSelected.gif" />
+    <Content Include="Menu\Images\TabbedMenu\LeftSideSeparators.gif" />
+    <Content Include="Menu\Images\TabbedMenu\RootItemSeparator.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\Background.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\BackgroundHover.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\BackgroundPressed.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\BackgroundSelected.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\BottomLeftCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\BottomRightCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonBold.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonCenter.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonEdit.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonItalic.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonJustify.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonLeft.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonNew.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonOpen.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonPrint.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonPrintPreview.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonRight.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonSave.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonSaveAndClose.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonSaveTo.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonSearch.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\ButtonUnderline.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\LeftCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\MiddleBottom.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\MiddleLeft.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\MiddleRight.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\MiddleTop.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\SeparatorBackground.png" />
+    <Content Include="Menu\Images\ToolBars\Office2003\TopLeftCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2003\TopRightCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Background.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\BackgroundHover.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\BackgroundSelected.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\BottomLeftCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\BottomRightCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonBold.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonCascade.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonCenter.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonHor.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonItalic.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonJustify.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonLeft.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonRight.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ButtonVert.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\ContentBackground.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\Background.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\BottomLeftCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\BottomLeftCorner.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\BottomRightCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\BottomRightCorner.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\MiddleBottom.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\MiddleLeft.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\MiddleRight.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\MiddleTop.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\TopLeftCorner.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\Main\TopRightCorner.png" />
+    <Content Include="Menu\Images\ToolBars\Office2007\MiddleBottom.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\MiddleLeft.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\MiddleRight.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\MiddleTop.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\TopLeftCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\Office2007\TopRightCorner.gif" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\Background.gif" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\BackgroundHover.gif" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\ButtonBack.png" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\ButtonForward.png" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\ButtonHome.png" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\ButtonRefresh.png" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\ButtonSave.png" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\ButtonSearch.png" />
+    <Content Include="Menu\Images\ToolBars\WindowsXP\SeparatorBackground.gif" />
+    <Content Include="Menu\Images\union.png" />
+    <Content Include="Menu\Images\visa.png" />
+    <Content Include="Menu\Images\WorldCup.png" />
+    <Content Include="Menu\ItemLinkMode.aspx" />
+    <Content Include="Menu\Overview.aspx" />
+    <Content Include="Menu\PopupMenu.aspx" />
+    <Content Include="Menu\ResponsiveLayout.aspx" />
+    <Content Include="Menu\ResponsiveLayoutPage.aspx" />
+    <Content Include="Menu\Scrolling.aspx" />
+    <Content Include="Menu\ScrollingPage.aspx" />
+    <Content Include="Menu\ServerSide.aspx" />
+    <Content Include="Menu\TabbedMenu.aspx" />
+    <Content Include="Menu\Templates.aspx" />
+    <Content Include="Menu\ToolBars.aspx" />
+    <Content Include="Menu\ToolBars\Office2003.ascx" />
+    <Content Include="Menu\ToolBars\Office2007.ascx" />
+    <Content Include="Menu\ToolBars\Office2007Children.ascx" />
+    <Content Include="Menu\ToolBars\WindowsXP.ascx" />
+    <Content Include="NavBar\ClientSide.aspx" />
+    <Content Include="NavBar\ClientSideAPI.aspx" />
+    <Content Include="NavBar\CSS\ClientSideAPI.css" />
+    <Content Include="NavBar\DataBinding.aspx" />
+    <Content Include="NavBar\EnableCallBacks.aspx" />
+    <Content Include="NavBar\Features.aspx" />
+    <Content Include="NavBar\Images\BO_Notes_Large.png" />
+    <Content Include="NavBar\Images\BO_Organizations.png" />
+    <Content Include="NavBar\Images\BO_Organizations_Large.png" />
+    <Content Include="NavBar\Images\BO_Reports_Large.png" />
+    <Content Include="NavBar\Images\BO_Scheduler.png" />
+    <Content Include="NavBar\Images\BO_Users.png" />
+    <Content Include="NavBar\Images\BO_Users_Large.png" />
+    <Content Include="NavBar\Images\Bullet.gif" />
+    <Content Include="NavBar\Images\Charts\BarAndLine.jpg" />
+    <Content Include="NavBar\Images\Charts\BarAndLine.png" />
+    <Content Include="NavBar\Images\Charts\BarStacked.jpg" />
+    <Content Include="NavBar\Images\Charts\BarStacked.png" />
+    <Content Include="NavBar\Images\Charts\Gantt.jpg" />
+    <Content Include="NavBar\Images\Charts\Gantt.png" />
+    <Content Include="NavBar\Images\Charts\ManhattanBar.jpg" />
+    <Content Include="NavBar\Images\Charts\ManhattanBar.png" />
+    <Content Include="NavBar\Images\Charts\Pie.jpg" />
+    <Content Include="NavBar\Images\Charts\Pie.png" />
+    <Content Include="NavBar\Images\Checked.gif" />
+    <Content Include="NavBar\Images\DBMS\Bar16x16.gif" />
+    <Content Include="NavBar\Images\DBMS\Bar32x32.gif" />
+    <Content Include="NavBar\Images\DBMS\DataBinding16x16.png" />
+    <Content Include="NavBar\Images\DBMS\Diskette16x16.png" />
+    <Content Include="NavBar\Images\DBMS\ListItems16x16.png" />
+    <Content Include="NavBar\Images\DBMS\Mail16x16.png" />
+    <Content Include="NavBar\Images\DBMS\Mail32x32.png" />
+    <Content Include="NavBar\Images\DBMS\Options.png" />
+    <Content Include="NavBar\Images\DBMS\Options16x16.png" />
+    <Content Include="NavBar\Images\DBMS\Pie16x16.gif" />
+    <Content Include="NavBar\Images\DBMS\Pie32x32.gif" />
+    <Content Include="NavBar\Images\DBMS\Properties16x16.png" />
+    <Content Include="NavBar\Images\DBMS\Restore16x16.png" />
+    <Content Include="NavBar\Images\DBMS\Search.png" />
+    <Content Include="NavBar\Images\DBMS\Search16x16.png" />
+    <Content Include="NavBar\Images\Icq_NA.gif" />
+    <Content Include="NavBar\Images\Icq_OffLine.gif" />
+    <Content Include="NavBar\Images\Icq_OnLine.gif" />
+    <Content Include="NavBar\Images\keys-16x16.png" />
+    <Content Include="NavBar\Images\keys-32x32.png" />
+    <Content Include="NavBar\Images\Lessons\bbg.gif" />
+    <Content Include="NavBar\Images\Lessons\bCollapse.gif" />
+    <Content Include="NavBar\Images\Lessons\bExpand.gif" />
+    <Content Include="NavBar\Images\Lessons\bl.gif" />
+    <Content Include="NavBar\Images\Lessons\br.gif" />
+    <Content Include="NavBar\Images\Lessons\bWatchCollapsed.gif" />
+    <Content Include="NavBar\Images\Lessons\bWatchExpanded.gif" />
+    <Content Include="NavBar\Images\Lessons\lbg.gif" />
+    <Content Include="NavBar\Images\Lessons\lesson1.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson1s.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson2.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson2s.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson3.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson3s.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson4.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson4s.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson5.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson5s.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson6.jpg" />
+    <Content Include="NavBar\Images\Lessons\lesson6s.jpg" />
+    <Content Include="NavBar\Images\Lessons\rbg.gif" />
+    <Content Include="NavBar\Images\Lessons\tbg.gif" />
+    <Content Include="NavBar\Images\Lessons\tl.gif" />
+    <Content Include="NavBar\Images\Lessons\tr.gif" />
+    <Content Include="NavBar\Images\nbBack.gif" />
+    <Content Include="NavBar\Images\nbCollapse.gif" />
+    <Content Include="NavBar\Images\nbExpand.gif" />
+    <Content Include="NavBar\Images\nbHeaderBack.gif" />
+    <Content Include="NavBar\Images\nbHeaderBackCollapsed.gif" />
+    <Content Include="NavBar\Images\offline.png" />
+    <Content Include="NavBar\Images\online.png" />
+    <Content Include="NavBar\ItemBulletStyle.aspx" />
+    <Content Include="NavBar\ItemLinkMode.aspx" />
+    <Content Include="NavBar\Overview.aspx" />
+    <Content Include="NavBar\ServerSide.aspx" />
+    <Content Include="NavBar\Templates.aspx" />
+    <Content Include="Panel\Css\FixedPosition.css" />
+    <Content Include="Panel\Css\ResponsiveLayout.css" />
+    <Content Include="Panel\Css\ResponsiveLayoutWithScrolling.css" />
+    <Content Include="Panel\FixedPosition.aspx" />
+    <Content Include="Panel\FixedPositionPage.aspx" />
+    <Content Include="Panel\ResponsiveLayout.aspx" />
+    <Content Include="Panel\ResponsiveLayoutPage.aspx" />
+    <Content Include="Panel\ResponsiveLayoutWithScrolling.aspx" />
+    <Content Include="Panel\ResponsiveLayoutWithScrollingPage.aspx" />
+    <Content Include="Ribbon\ClientSide.aspx" />
+    <Content Include="Ribbon\ContextTabs.aspx" />
+    <Content Include="Ribbon\Css\Galleries.css" />
+    <Content Include="Ribbon\Css\Ribbon.css" />
+    <Content Include="Ribbon\DataBinding.aspx" />
+    <Content Include="Ribbon\Features.aspx" />
+    <Content Include="Ribbon\Galleries.aspx" />
+    <Content Include="Ribbon\Images\ArrowIcon.png" />
+    <Content Include="Ribbon\Images\editor.png" />
+    <Content Include="Ribbon\Images\Galleries\Bullets.png" />
+    <Content Include="Ribbon\Images\Galleries\Fonts.png" />
+    <Content Include="Ribbon\Images\Galleries\Shapes.png" />
+    <Content Include="Ribbon\Images\Galleries\Styles.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeAqua.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeBlackGlass.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeDefault.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeDevex.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeGlass.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeMetropolis.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeMetropolisBlue.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeModerno.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeMulberry.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeOffice2003Blue.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeOffice2003Olive.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeOffice2003Silver.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeOffice2010Black.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeOffice2010Blue.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeOffice2010Silver.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemePlasticBlue.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeRedWine.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeSoftOrange.png" />
+    <Content Include="Ribbon\Images\Galleries\ThemeYouthful.png" />
+    <Content Include="Ribbon\Images\Galleries\Underlines.png" />
+    <Content Include="Ribbon\Images\Galleries\Watermark.png" />
+    <Content Include="Ribbon\Images\LiveChat.png" />
+    <Content Include="Ribbon\Images\logo.png" />
+    <Content Include="Ribbon\Images\MathIcons\3DPlot.png" />
+    <Content Include="Ribbon\Images\MathIcons\AnalyzeCode.png" />
+    <Content Include="Ribbon\Images\MathIcons\ClearCommands.png" />
+    <Content Include="Ribbon\Images\MathIcons\Continuous.png" />
+    <Content Include="Ribbon\Images\MathIcons\Copy.png" />
+    <Content Include="Ribbon\Images\MathIcons\Copy32x32.png" />
+    <Content Include="Ribbon\Images\MathIcons\Cut.png" />
+    <Content Include="Ribbon\Images\MathIcons\Delete.png" />
+    <Content Include="Ribbon\Images\MathIcons\Discrete.png" />
+    <Content Include="Ribbon\Images\MathIcons\Discrete32x32.png" />
+    <Content Include="Ribbon\Images\MathIcons\FullScreen.png" />
+    <Content Include="Ribbon\Images\MathIcons\InterfaceColor.png" />
+    <Content Include="Ribbon\Images\MathIcons\InterfaceColor32x32.png" />
+    <Content Include="Ribbon\Images\MathIcons\PolarPlot.png" />
+    <Content Include="Ribbon\Images\MathIcons\Restore.png" />
+    <Content Include="Ribbon\Images\MathIcons\Run.png" />
+    <Content Include="Ribbon\Images\MathIcons\Undo.png" />
+    <Content Include="Ribbon\Images\MathIcons\Unzoom.png" />
+    <Content Include="Ribbon\Images\MathIcons\View.png" />
+    <Content Include="Ribbon\Images\MathIcons\XYPlot.png" />
+    <Content Include="Ribbon\Images\MathIcons\XYPlot32x32.png" />
+    <Content Include="Ribbon\Images\MathIcons\Zoom.png" />
+    <Content Include="Ribbon\Images\Smiles\arrow.gif" />
+    <Content Include="Ribbon\Images\Smiles\biggrin.gif" />
+    <Content Include="Ribbon\Images\Smiles\confused.gif" />
+    <Content Include="Ribbon\Images\Smiles\cool.gif" />
+    <Content Include="Ribbon\Images\Smiles\eek.gif" />
+    <Content Include="Ribbon\Images\Smiles\evil.gif" />
+    <Content Include="Ribbon\Images\Smiles\exclaim.gif" />
+    <Content Include="Ribbon\Images\Smiles\geek.gif" />
+    <Content Include="Ribbon\Images\Smiles\neutral.gif" />
+    <Content Include="Ribbon\Images\Smiles\question.gif" />
+    <Content Include="Ribbon\Images\Smiles\razz.gif" />
+    <Content Include="Ribbon\Images\Smiles\smile.gif" />
+    <Content Include="Ribbon\Images\Smiles\wink.gif" />
+    <Content Include="Ribbon\KeyboardSupport.aspx" />
+    <Content Include="Ribbon\MenuEmulation.aspx" />
+    <Content Include="Ribbon\OneLineMode.aspx" />
+    <Content Include="Ribbon\Overview.aspx" />
+    <Content Include="Ribbon\Scripts\Ribbon.js" />
+    <Content Include="Ribbon\Templates.aspx" />
+    <Content Include="Scripts\AdaptiveGridLayout.js" />
+    <Content Include="Scripts\Demo.js" />
+    <Content Include="Scripts\Feedback.js" />
+    <Content Include="SiteMap\Categorized.aspx" />
+    <Content Include="SiteMap\DataBinding.aspx" />
+    <Content Include="SiteMap\Features.aspx" />
+    <Content Include="SiteMap\FlowLayout.aspx" />
+    <Content Include="SiteMap\Images\new.gif" />
+    <Content Include="SiteMap\Images\soon.gif" />
+    <Content Include="SiteMap\Images\update.gif" />
+    <Content Include="SiteMap\Overview.aspx" />
+    <Content Include="SiteMap\Resources\MultiColumnCategorized\csmBullet.gif" />
+    <Content Include="SiteMap\Resources\MultiColumnCategorized\styles.css" />
+    <Content Include="SiteMap\Templates.aspx" />
+    <Content Include="Splitter\ClientSideEvents.aspx" />
+    <Content Include="Splitter\ClientSideFunctionality.aspx" />
+    <Content Include="Splitter\CollapseExpand.aspx" />
+    <Content Include="Splitter\ContentUrl.aspx" />
+    <Content Include="Splitter\ControlsResizing.aspx" />
+    <Content Include="Splitter\Css\PaneAutoSizing.css" />
+    <Content Include="Splitter\FullscreenMode.aspx" />
+    <Content Include="Splitter\Images\Blueberry.jpg" />
+    <Content Include="Splitter\Images\Fragaria.jpg" />
+    <Content Include="Splitter\Images\Mushroom.jpg" />
+    <Content Include="Splitter\LiveResizing.aspx" />
+    <Content Include="Splitter\MinMaxSize.aspx" />
+    <Content Include="Splitter\Overview.aspx" />
+    <Content Include="Splitter\PaneAutoSizing.aspx" />
+    <Content Include="Splitter\SamplePages\FullscreenModePage.aspx" />
+    <Content Include="Splitter\SamplePages\Page1.aspx" />
+    <Content Include="Splitter\SamplePages\Page2.aspx" />
+    <Content Include="Splitter\SamplePages\Page3.aspx" />
+    <Content Include="Splitter\ScrollBars.aspx" />
+    <Content Include="TabControl\ClientSide.aspx" />
+    <Content Include="TabControl\ClientSideAPI.aspx" />
+    <Content Include="TabControl\CSS\ServerSide.css" />
+    <Content Include="TabControl\DataBinding.aspx" />
+    <Content Include="TabControl\EnableCallBacks.aspx" />
+    <Content Include="TabControl\Features.aspx" />
+    <Content Include="TabControl\Images\11561bw.jpg" />
+    <Content Include="TabControl\Images\11561_C41_E6.jpg" />
+    <Content Include="TabControl\Images\11561_original.jpg" />
+    <Content Include="TabControl\Images\Callisto.jpg" />
+    <Content Include="TabControl\Images\componentsSpriteImage.png" />
+    <Content Include="TabControl\Images\Europa.jpg" />
+    <Content Include="TabControl\Images\Ganymede.jpg" />
+    <Content Include="TabControl\Images\Io.jpg" />
+    <Content Include="TabControl\Images\Template.gif" />
+    <Content Include="TabControl\Images\Templates\ContentBottomCenter.gif" />
+    <Content Include="TabControl\Images\Templates\ContentBottomLeft.gif" />
+    <Content Include="TabControl\Images\Templates\ContentBottomRight.gif" />
+    <Content Include="TabControl\Images\Templates\ContentCenter.gif" />
+    <Content Include="TabControl\Images\Templates\ContentTopLeft.gif" />
+    <Content Include="TabControl\Images\Templates\ContentTopRight.gif" />
+    <Content Include="TabControl\Images\Templates\SelectedCenter.gif" />
+    <Content Include="TabControl\Images\Templates\SelectedLeft.gif" />
+    <Content Include="TabControl\Images\Templates\SelectedRight.gif" />
+    <Content Include="TabControl\Images\Templates\UnSelectedCenter.gif" />
+    <Content Include="TabControl\Images\Templates\UnSelectedLeft.gif" />
+    <Content Include="TabControl\Images\Templates\UnSelectedRight.gif" />
+    <Content Include="TabControl\MultiRow.aspx" />
+    <Content Include="TabControl\Overview.aspx" />
+    <Content Include="TabControl\ServerSide.aspx" />
+    <Content Include="TabControl\TabScrolling.aspx" />
+    <Content Include="TabControl\Templates.aspx" />
+    <Content Include="TitleIndex\Features.aspx" />
+    <Content Include="TitleIndex\Filtering.aspx" />
+    <Content Include="TitleIndex\Grouping.aspx" />
+    <Content Include="TitleIndex\Overview.aspx" />
+    <Content Include="TitleIndex\Resources\BlackRed\styles.css" />
+    <Content Include="TreeView\ClientSide.aspx" />
+    <Content Include="TreeView\ClientSideEvents.aspx" />
+    <Content Include="TreeView\DataBinding.aspx" />
+    <Content Include="TreeView\EnableCallbacks.aspx" />
+    <Content Include="TreeView\Features.aspx" />
+    <Content Include="TreeView\Images\Controls\asp.png" />
+    <Content Include="TreeView\Images\Controls\ASPxEditors.png" />
+    <Content Include="TreeView\Images\Controls\ASPxHtmlEditor.png" />
+    <Content Include="TreeView\Images\Controls\ASPxMenu.png" />
+    <Content Include="TreeView\Images\Controls\win.png" />
+    <Content Include="TreeView\Images\Controls\XtraGrid.png" />
+    <Content Include="TreeView\Images\Controls\XtraPivotGrid.png" />
+    <Content Include="TreeView\Images\Controls\XtraTreeList.png" />
+    <Content Include="TreeView\Images\FileSystem\directory.png" />
+    <Content Include="TreeView\Images\FileSystem\file.png" />
+    <Content Include="TreeView\Images\HelpNav\class.gif" />
+    <Content Include="TreeView\Images\HelpNav\delegate.gif" />
+    <Content Include="TreeView\Images\HelpNav\event.gif" />
+    <Content Include="TreeView\Images\HelpNav\method.gif" />
+    <Content Include="TreeView\Images\HelpNav\property.gif" />
+    <Content Include="TreeView\Images\MediaContent\music.png" />
+    <Content Include="TreeView\Images\MediaContent\musicDisabled.png" />
+    <Content Include="TreeView\Images\MediaContent\pictures.png" />
+    <Content Include="TreeView\Images\MediaContent\picturesDisabled.png" />
+    <Content Include="TreeView\Images\MediaContent\video.png" />
+    <Content Include="TreeView\Images\MediaContent\videoDisabled.png" />
+    <Content Include="TreeView\NodeLinkMode.aspx" />
+    <Content Include="TreeView\NodeTextWrapping.aspx" />
+    <Content Include="TreeView\Overview.aspx" />
+    <Content Include="TreeView\ServerSide.aspx" />
+    <Content Include="TreeView\Templates.aspx" />
+    <Content Include="TreeView\VirtualMode.aspx" />
+    <Content Include="UserControls\AccessibilityValidatorLink.ascx" />
+    <Content Include="UserControls\CodeViewer.ascx" />
+    <Content Include="UserControls\ComponentView.ascx" />
+    <Content Include="UserControls\CustomResources.ascx" />
+    <Content Include="UserControls\DemoTabs.ascx" />
+    <Content Include="UserControls\ErrorMessage.ascx" />
+    <Content Include="UserControls\EventMonitor.ascx" />
+    <Content Include="UserControls\FeedbackPanel.ascx" />
+    <Content Include="UserControls\FooterText.ascx" />
+    <Content Include="UserControls\FullScreenViewerQRCode.aspx" />
+    <Content Include="UserControls\Head.ascx" />
+    <Content Include="UserControls\Navigation.ascx" />
+    <Content Include="UserControls\Products.ascx" />
+    <Content Include="UserControls\Search.ascx" />
+    <Content Include="UserControls\ServerEventMonitor.ascx" />
+    <Content Include="UserControls\SkipRepetitiveNavigationLinksControl.ascx" />
+    <Content Include="UserControls\ThemeParametersSelector.ascx" />
+    <Content Include="UserControls\ThemeSelector.ascx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Error404.aspx.vb">
+      <DependentUpon>Error404.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error404.aspx.designer.vb">
+      <DependentUpon>Error404.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error500.aspx.vb">
+      <DependentUpon>Error500.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error500.aspx.designer.vb">
+      <DependentUpon>Error500.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DeviceViewer.master.vb">
+      <DependentUpon>DeviceViewer.master</DependentUpon>
+    </Compile>
+    <Compile Include="DeviceViewer.master.designer.vb">
+      <DependentUpon>DeviceViewer.master</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Accessibility\Compliance.aspx.vb">
+      <DependentUpon>Compliance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accessibility\Compliance.aspx.designer.vb">
+      <DependentUpon>Compliance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Accessibility\RightToLeft.aspx.vb">
+      <DependentUpon>RightToLeft.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Accessibility\RightToLeft.aspx.designer.vb">
+      <DependentUpon>RightToLeft.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CloudControl\Appearance.aspx.designer.vb">
+      <DependentUpon>Appearance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CloudControl\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CloudControl\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FloatingActionButton\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FloatingActionButton\FloatingActionButtonForGridViewPage.aspx.designer.vb">
+      <DependentUpon>FloatingActionButtonForGridViewPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormLayout\AdaptiveGridLayout.aspx.designer.vb">
+      <DependentUpon>AdaptiveGridLayout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormLayout\ClientSideAPI.aspx.designer.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormLayout\Columns.aspx.designer.vb">
+      <DependentUpon>Columns.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormLayout\DataBindingToDatabase.aspx.designer.vb">
+      <DependentUpon>DataBindingToDatabase.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormLayout\DataBindingToSingleObject.aspx.designer.vb">
+      <DependentUpon>DataBindingToSingleObject.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormLayout\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormLayout\RegistrationForm.aspx.designer.vb">
+      <DependentUpon>RegistrationForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormLayout\TabbedGroups.aspx.designer.vb">
+      <DependentUpon>TabbedGroups.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ClientSide.aspx.designer.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ClientSideAPI.aspx.designer.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ItemLinkMode.aspx.designer.vb">
+      <DependentUpon>ItemLinkMode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\PopupMenu.aspx.designer.vb">
+      <DependentUpon>PopupMenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ResponsiveLayout.aspx.designer.vb">
+      <DependentUpon>ResponsiveLayout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\Scrolling.aspx.designer.vb">
+      <DependentUpon>Scrolling.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ScrollingPage.aspx.designer.vb">
+      <DependentUpon>ScrollingPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ServerSide.aspx.designer.vb">
+      <DependentUpon>ServerSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\TabbedMenu.aspx.designer.vb">
+      <DependentUpon>TabbedMenu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ToolBars.aspx.designer.vb">
+      <DependentUpon>ToolBars.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ToolBars\Office2003.ascx.designer.vb">
+      <DependentUpon>Office2003.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ToolBars\Office2007.ascx.designer.vb">
+      <DependentUpon>Office2007.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ToolBars\Office2007Children.ascx.designer.vb">
+      <DependentUpon>Office2007Children.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Menu\ToolBars\WindowsXP.ascx.designer.vb">
+      <DependentUpon>WindowsXP.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\ClientSide.aspx.designer.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\ClientSideAPI.aspx.designer.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\EnableCallBacks.aspx.designer.vb">
+      <DependentUpon>EnableCallBacks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\ItemBulletStyle.aspx.designer.vb">
+      <DependentUpon>ItemBulletStyle.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\ItemLinkMode.aspx.designer.vb">
+      <DependentUpon>ItemLinkMode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\ServerSide.aspx.designer.vb">
+      <DependentUpon>ServerSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NavBar\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Code\FormLayoutData.vb" />
+    <Compile Include="Code\PhotoUtils.vb" />
+    <Compile Include="CloudControl\Appearance.aspx.vb">
+      <DependentUpon>Appearance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CloudControl\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CloudControl\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FloatingActionButton\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FloatingActionButton\FloatingActionButtonForGridViewPage.aspx.vb">
+      <DependentUpon>FloatingActionButtonForGridViewPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormLayout\AdaptiveGridLayout.aspx.vb">
+      <DependentUpon>AdaptiveGridLayout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormLayout\ClientSideAPI.aspx.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormLayout\Columns.aspx.vb">
+      <DependentUpon>Columns.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormLayout\DataBindingToDatabase.aspx.vb">
+      <DependentUpon>DataBindingToDatabase.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormLayout\DataBindingToSingleObject.aspx.vb">
+      <DependentUpon>DataBindingToSingleObject.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormLayout\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormLayout\RegistrationForm.aspx.vb">
+      <DependentUpon>RegistrationForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FormLayout\TabbedGroups.aspx.vb">
+      <DependentUpon>TabbedGroups.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ClientSide.aspx.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ClientSideAPI.aspx.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ItemLinkMode.aspx.vb">
+      <DependentUpon>ItemLinkMode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\PopupMenu.aspx.vb">
+      <DependentUpon>PopupMenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ResponsiveLayout.aspx.vb">
+      <DependentUpon>ResponsiveLayout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\Scrolling.aspx.vb">
+      <DependentUpon>Scrolling.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ScrollingPage.aspx.vb">
+      <DependentUpon>ScrollingPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ServerSide.aspx.vb">
+      <DependentUpon>ServerSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\TabbedMenu.aspx.vb">
+      <DependentUpon>TabbedMenu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ToolBars.aspx.vb">
+      <DependentUpon>ToolBars.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ToolBars\Office2003.ascx.vb">
+      <DependentUpon>Office2003.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ToolBars\Office2007.ascx.vb">
+      <DependentUpon>Office2007.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ToolBars\Office2007Children.ascx.vb">
+      <DependentUpon>Office2007Children.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Menu\ToolBars\WindowsXP.ascx.vb">
+      <DependentUpon>WindowsXP.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\ClientSide.aspx.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\ClientSideAPI.aspx.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\EnableCallBacks.aspx.vb">
+      <DependentUpon>EnableCallBacks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\ItemBulletStyle.aspx.vb">
+      <DependentUpon>ItemBulletStyle.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\ItemLinkMode.aspx.vb">
+      <DependentUpon>ItemLinkMode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\ServerSide.aspx.vb">
+      <DependentUpon>ServerSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NavBar\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Panel\FixedPositionPage.aspx.vb">
+      <DependentUpon>FixedPositionPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Panel\FixedPositionPage.aspx.designer.vb">
+      <DependentUpon>FixedPositionPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="Ribbon\ClientSide.aspx.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\ClientSide.aspx.designer.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ribbon\ContextTabs.aspx.vb">
+      <DependentUpon>ContextTabs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\ContextTabs.aspx.designer.vb">
+      <DependentUpon>ContextTabs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ribbon\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ribbon\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ribbon\Galleries.aspx.vb">
+      <DependentUpon>Galleries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\Galleries.aspx.designer.vb">
+      <DependentUpon>Galleries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ribbon\KeyboardSupport.aspx.vb">
+      <DependentUpon>KeyboardSupport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\KeyboardSupport.aspx.designer.vb">
+      <DependentUpon>KeyboardSupport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ribbon\MenuEmulation.aspx.vb">
+      <DependentUpon>MenuEmulation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\MenuEmulation.aspx.designer.vb">
+      <DependentUpon>MenuEmulation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ribbon\OneLineMode.aspx.vb">
+      <DependentUpon>OneLineMode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\OneLineMode.aspx.designer.vb">
+      <DependentUpon>OneLineMode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Ribbon\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ribbon\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SiteMap\Categorized.aspx.vb">
+      <DependentUpon>Categorized.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SiteMap\Categorized.aspx.designer.vb">
+      <DependentUpon>Categorized.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SiteMap\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SiteMap\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SiteMap\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SiteMap\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SiteMap\FlowLayout.aspx.vb">
+      <DependentUpon>FlowLayout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SiteMap\FlowLayout.aspx.designer.vb">
+      <DependentUpon>FlowLayout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SiteMap\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SiteMap\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\ClientSideEvents.aspx.vb">
+      <DependentUpon>ClientSideEvents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\ClientSideEvents.aspx.designer.vb">
+      <DependentUpon>ClientSideEvents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\ClientSideFunctionality.aspx.vb">
+      <DependentUpon>ClientSideFunctionality.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\ClientSideFunctionality.aspx.designer.vb">
+      <DependentUpon>ClientSideFunctionality.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\CollapseExpand.aspx.vb">
+      <DependentUpon>CollapseExpand.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\CollapseExpand.aspx.designer.vb">
+      <DependentUpon>CollapseExpand.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\ContentUrl.aspx.vb">
+      <DependentUpon>ContentUrl.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\ContentUrl.aspx.designer.vb">
+      <DependentUpon>ContentUrl.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\ControlsResizing.aspx.vb">
+      <DependentUpon>ControlsResizing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\ControlsResizing.aspx.designer.vb">
+      <DependentUpon>ControlsResizing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\LiveResizing.aspx.vb">
+      <DependentUpon>LiveResizing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\LiveResizing.aspx.designer.vb">
+      <DependentUpon>LiveResizing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\MinMaxSize.aspx.vb">
+      <DependentUpon>MinMaxSize.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\MinMaxSize.aspx.designer.vb">
+      <DependentUpon>MinMaxSize.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\PaneAutoSizing.aspx.vb">
+      <DependentUpon>PaneAutoSizing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\PaneAutoSizing.aspx.designer.vb">
+      <DependentUpon>PaneAutoSizing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Splitter\ScrollBars.aspx.vb">
+      <DependentUpon>ScrollBars.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Splitter\ScrollBars.aspx.designer.vb">
+      <DependentUpon>ScrollBars.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\ClientSide.aspx.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\ClientSide.aspx.designer.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\ClientSideAPI.aspx.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\ClientSideAPI.aspx.designer.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\EnableCallBacks.aspx.vb">
+      <DependentUpon>EnableCallBacks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\EnableCallBacks.aspx.designer.vb">
+      <DependentUpon>EnableCallBacks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\MultiRow.aspx.vb">
+      <DependentUpon>MultiRow.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\MultiRow.aspx.designer.vb">
+      <DependentUpon>MultiRow.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\ServerSide.aspx.vb">
+      <DependentUpon>ServerSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\ServerSide.aspx.designer.vb">
+      <DependentUpon>ServerSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\TabScrolling.aspx.vb">
+      <DependentUpon>TabScrolling.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\TabScrolling.aspx.designer.vb">
+      <DependentUpon>TabScrolling.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TabControl\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TabControl\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TitleIndex\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TitleIndex\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TitleIndex\Filtering.aspx.vb">
+      <DependentUpon>Filtering.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TitleIndex\Filtering.aspx.designer.vb">
+      <DependentUpon>Filtering.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TitleIndex\Grouping.aspx.vb">
+      <DependentUpon>Grouping.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TitleIndex\Grouping.aspx.designer.vb">
+      <DependentUpon>Grouping.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TitleIndex\Overview.aspx.vb">
+      <DependentUpon>Overview.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TitleIndex\Overview.aspx.designer.vb">
+      <DependentUpon>Overview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\ClientSide.aspx.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\ClientSide.aspx.designer.vb">
+      <DependentUpon>ClientSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\ClientSideEvents.aspx.vb">
+      <DependentUpon>ClientSideEvents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\ClientSideEvents.aspx.designer.vb">
+      <DependentUpon>ClientSideEvents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\EnableCallbacks.aspx.vb">
+      <DependentUpon>EnableCallbacks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\EnableCallbacks.aspx.designer.vb">
+      <DependentUpon>EnableCallbacks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\Features.aspx.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\Features.aspx.designer.vb">
+      <DependentUpon>Features.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\NodeLinkMode.aspx.vb">
+      <DependentUpon>NodeLinkMode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\NodeLinkMode.aspx.designer.vb">
+      <DependentUpon>NodeLinkMode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\Overview.aspx.vb">
+      <DependentUpon>Overview.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\Overview.aspx.designer.vb">
+      <DependentUpon>Overview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\ServerSide.aspx.vb">
+      <DependentUpon>ServerSide.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\ServerSide.aspx.designer.vb">
+      <DependentUpon>ServerSide.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TreeView\VirtualMode.aspx.vb">
+      <DependentUpon>VirtualMode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TreeView\VirtualMode.aspx.designer.vb">
+      <DependentUpon>VirtualMode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\CodeViewer.ascx.vb">
+      <DependentUpon>CodeViewer.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\CodeViewer.ascx.designer.vb">
+      <DependentUpon>CodeViewer.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\DemoTabs.ascx.vb">
+      <DependentUpon>DemoTabs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\DemoTabs.ascx.designer.vb">
+      <DependentUpon>DemoTabs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\EventMonitor.ascx.vb">
+      <DependentUpon>EventMonitor.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\EventMonitor.ascx.designer.vb">
+      <DependentUpon>EventMonitor.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\FeedbackPanel.ascx.vb">
+      <DependentUpon>FeedbackPanel.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\FeedbackPanel.ascx.designer.vb">
+      <DependentUpon>FeedbackPanel.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\FullScreenViewerQRCode.aspx.vb">
+      <DependentUpon>FullScreenViewerQRCode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\FullScreenViewerQRCode.aspx.designer.vb">
+      <DependentUpon>FullScreenViewerQRCode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Search.ascx.vb">
+      <DependentUpon>Search.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\Search.ascx.designer.vb">
+      <DependentUpon>Search.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ServerEventMonitor.ascx.vb">
+      <DependentUpon>ServerEventMonitor.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ServerEventMonitor.ascx.designer.vb">
+      <DependentUpon>ServerEventMonitor.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\Menu\Menu.sitemap" />
+    <Content Include="App_Data\Menu\WorldCup2010.sitemap" />
+    <Content Include="App_Data\NavBar\SmallImagesAppearance.sitemap" />
+    <Content Include="App_Data\SiteMap\CategorizedData.sitemap" />
+    <Content Include="App_Data\SiteMap\Feature.sitemap" />
+    <Content Include="App_Data\SiteMap\FlowLayout.sitemap" />
+    <Content Include="App_Data\SiteMap\Menu.sitemap" />
+    <Content Include="App_Data\SiteMap\Overview.sitemap" />
+    <Content Include="App_Data\SiteMap\Products.sitemap" />
+    <Content Include="Content\Fonts\CustomFont0.woff" />
+    <Content Include="Content\Fonts\CustomFont1.woff" />
+    <Content Include="Content\Fonts\CustomFont2.woff" />
+    <Content Include="Content\Fonts\OpenSans-CondBold.woff" />
+    <Content Include="Content\Fonts\overpass-semibold.woff" />
+    <Content Include="Content\Site.scss" />
+    <Content Include="Content\Site.css" />
+    <Content Include="DeviceViewer.master" />
+    <Content Include="Site.master" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
+    <PackageReference Include="Microsoft.AspNet.EntityDataSource" />
+    <PackageReference Include="EntityFramework" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="System.Security.AccessControl" />
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61002/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+  </PropertyGroup>
+</Project>

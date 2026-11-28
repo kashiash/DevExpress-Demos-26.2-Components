@@ -1,0 +1,18 @@
+@using DevExtreme.NETCore.Demos.Models.CardView.SimpleArray
+
+@model IEnumerable<Customer>
+
+@(Html.DevExtreme().CardView<Customer>()
+        .ID("cardView")
+        .DataSource(Model, "ID")
+        .CardsPerRow(Mode.Auto)
+        .CardMinWidth(320)
+        .Columns(c => {
+            c.AddFor(m => m.Company);
+            c.AddFor(m => m.Address);
+            c.AddFor(m => m.City);
+            c.AddFor(m => m.State);
+            c.AddFor(m => m.Zipcode);
+            c.AddFor(m => m.Phone);
+        })
+)

@@ -1,0 +1,14 @@
+{
+  "sourceOfTruth": "Blazor web demos under Demos.Office/Web are the primary source for corresponding console demos under Demos.Office/Console.",
+  "lastWebSourceCommit": "945600a722edbddb3b94fac18c052f30a8e040b5",
+  "lastWebSourceCommitDate": "2026-11-16T11:02:50Z",
+  "lastConsoleSyncDate": "2026-11-16T17:35:10.102628+04:00",
+  "scope": [
+    "NewWordApi",
+    "PdfProcessing",
+    "PowerPointPresentation",
+    "SpreadsheetProcessing",
+    "WordProcessing"
+  ],
+  "notes": "Update this file whenever console demos are synchronized from the Blazor web demos."
+}

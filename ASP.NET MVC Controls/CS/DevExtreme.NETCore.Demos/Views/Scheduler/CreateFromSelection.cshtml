@@ -1,0 +1,54 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.SampleData.AppointmentWithResources>
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model)
+    .TimeZone("America/Los_Angeles")
+    .Views(views => {
+        views.Add()
+            .Type(SchedulerViewType.WorkWeek)
+            .GroupOrientation(Orientation.Horizontal)
+            .CellDuration(30);
+    })
+    .CurrentView(SchedulerViewType.WorkWeek)
+    .CurrentDate(new DateTime(2021, 4, 21))
+    .StartDayHour(9)
+    .EndDayHour(16)
+    .Groups(new[] { "PriorityId" })
+    .Resources(res => {
+        res.Add()
+            .FieldExpr("PriorityId")
+            .AllowMultiple(false)
+            .Label("Priority")
+            .DataSource(new[] {
+                new { id = 1, text = "Low Priority", color = "#1D90FF" },
+                new { id = 2, text = "High Priority", color = "#FF9747" }
+            });
+    })
+    .ShowCurrentTimeIndicator(false)
+    .AllDayPanelMode(AllDayPanelMode.AllDay)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .AllDayExpr("AllDay")
+    .OnSelectionEnd("onSelectionEnd")
+)
+
+<script>
+    function onSelectionEnd(e) {
+        const cells = e.selectedCellData;
+        if(cells.length <= 1) {
+            return;
+        }
+
+        const startDate = cells[0].startDateUTC || cells[0].startDate;
+        const endDate = cells[cells.length - 1].endDateUTC || cells[cells.length - 1].endDate;
+
+        e.component.showAppointmentPopup({
+            StartDate: startDate,
+            EndDate: endDate,
+            AllDay: cells[0].allDay,
+            ...cells[0].groups
+        }, true);
+    }
+</script>

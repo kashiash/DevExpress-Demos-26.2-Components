@@ -1,0 +1,43 @@
+﻿@inject IWebHostEnvironment env
+
+<script src="~/DemosScripts/ContextMenuCustomization.js" asp-append-version="true"></script>
+
+<div id="popoverContainer" class="custom-popover">
+</div>
+
+@{
+    var documentPath = System.IO.Path.Combine(
+        env.ContentRootPath,
+        DirectoryManagmentUtils.GetDocumentSampleFolderPath(Context), "ContextMenu.xlsx");
+}
+
+@(Html.DevExpress()
+    .Spreadsheet("spreadsheet")
+    .Height("500px")
+    .Width("100%")
+    .ConfirmOnLosingChanges(confirm => confirm.Enabled(false))
+    .DocumentRequestHandlerUrl(Url.Action("DxDocumentRequest"))
+    .Open(documentPath)
+    .ClientSideEvents(events => {
+        events.OnPopupMenuShowing("SpreadsheetPopupMenuShowing");
+        events.OnCustomCommandExecuted("SpreadsheetCustomCommandExecuted");
+    })
+)
+
+<script>
+    $("#popoverContainer").dxPopover({
+        position: "right",
+        maxWidth: 230
+    });
+    function getContextMenuCustomData(onSuccess) {
+        var spreadsheetState = spreadsheet.getSpreadsheetState();
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("GetContextMenuCustomData")',
+            data: { spreadsheetState: spreadsheetState, rowIndex: spreadsheet.getSelection().activeCellRowIndex },
+            success:function(data) {
+                onSuccess(data);
+            }
+        });
+    }
+</script>

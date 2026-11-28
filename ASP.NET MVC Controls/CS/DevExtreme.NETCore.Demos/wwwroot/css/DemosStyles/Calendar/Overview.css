@@ -1,0 +1,51 @@
+﻿#calendar-demo {
+    display: flex;
+}
+  
+.calendar-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.dx-calendar-cell:not(.dx-calendar-other-month) .weekend,
+.dx-calendar-cell:not(.dx-calendar-other-month) .holiday {
+    text-shadow: none;
+    font-weight: bold;
+}
+
+.dx-calendar-cell:not(.dx-calendar-other-month) .weekend {
+    color: var(--dxds-color-content-indigo, #3030ff);
+}
+
+.dx-state-disabled.dx-calendar .dx-calendar-cell:not(.dx-calendar-other-month) .weekend {
+    color: rgb(from var(--dxds-color-content-indigo, #8080ff) r g b / var(--dxds-opacity-80, 1));
+}
+
+.dx-calendar-cell:not(.dx-calendar-other-month) .holiday {
+    color: var(--dxds-color-content-red, #ff3030);
+}
+
+.dx-state-disabled.dx-calendar .dx-calendar-cell:not(.dx-calendar-other-month) .holiday {
+    color: rgb(from var(--dxds-color-content-red, #ff8080) r g b / var(--dxds-opacity-80, 1));
+}
+
+.dx-calendar-week-number-cell .week-number {
+    font-style: italic;
+}
+
+.caption {
+    font-weight: 500;
+    font-size: 18px;
+}
+
+.options {
+    padding: 20px;
+    background-color: var(--dx-color-options-panel-bg);
+}
+
+.option {
+    margin-top: 10px;
+}

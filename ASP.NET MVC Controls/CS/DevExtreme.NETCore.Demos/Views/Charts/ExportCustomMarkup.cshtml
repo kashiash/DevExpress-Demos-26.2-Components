@@ -1,0 +1,119 @@
+﻿<div class="chart-environment">
+    <div id="custom-markup-container">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"
+            width="820px" height="420px">
+            <path d="M 13 407 L 128 407 L 232 39 L 13 39" fill="#6D39C3"></path>
+            <path d="M 46 381 L 161 381 L 265 13 L 46 13" opacity="0.5" fill="#6D39C3"></path>
+            <text transform="translate(30,89)" class="custom-markup-text custom-markup-text-title">
+                <tspan x="0" y="0">Export </tspan>
+                <tspan x="0" y="38">Custom</tspan>
+                <tspan x="0" y="76">Markup</tspan>
+            </text>
+            <text transform="translate(32,199)" class="custom-markup-text custom-markup-text-subtitle"> 
+                <tspan x="0" y="0">Export a chart with</tspan>
+                <tspan x="0" y="19.2">custom elements</tspan>
+            </text>
+            <path opacity="0.8" d="M 0 0 L 820 0 L 820 420 L 0 420 L 0 0" stroke="#999999" stroke-width="1"
+                stroke-linecap="butt" fill="none" stroke-linejoin="miter"></path>
+        </svg>
+    </div>
+    @section ExternalDependencies {
+        <script src="https://cdn.jsdelivr.net/npm/canvg/dist/browser/canvg.min.js"></script>
+    }
+    @(Html.DevExtreme().Chart()
+        .ID("chart")
+        .Palette(VizPalette.Violet)
+        .CommonSeriesSettings(s => s
+            .ArgumentField("State")
+            .Type(SeriesType.Bar)
+            .BarPadding(0.3)
+        )
+        .Series(s => {
+            s.Add().ValueField("Year2000").Name("2000");
+            s.Add().ValueField("Year2010").Name("2010");
+            s.Add().ValueField("Year2020").Name("2020");
+            s.Add().ValueField("Year2021").Name("2021");
+            s.Add().ValueField("Year2022").Name("2022");
+        })
+        .Legend(l => l
+            .VerticalAlignment(VerticalEdge.Bottom)
+            .HorizontalAlignment(HorizontalAlignment.Center)
+        )
+        .Title(t => t
+            .Text("Oil Production")
+            .Subtitle(s => s.Text("(in millions tonnes)"))
+        )
+        .DataSource(new[] {
+            new { State = "Saudi Arabia", Year2000 = 408, Year2010 = 407, Year2020 = 498, Year2021 = 515, Year2022 = 602 },
+            new { State = "USA", Year2000 = 288, Year2010 = 270, Year2020 = 713, Year2021 = 711, Year2022 = 762 },
+            new { State = "Mexico", Year2000 = 150, Year2010 = 146, Year2020 = 101, Year2021 = 97, Year2022 = 95 }
+        })
+    )
+
+</div>
+<div class="controls-pane">
+    @(Html.DevExtreme().Button()
+        .Icon("export")
+        .Text("Export")
+        .OnClick("exportChart")
+        .Type(ButtonType.Default)
+        .Width(145)
+    )
+</div>
+<script>
+    function exportChart() {
+        DevExpress.viz.exportFromMarkup(prepareMarkup(), {
+            width: 820,
+            height: 420,
+            margin: 0,
+            format: "png",
+            svgToCanvas: function(svg, canvas) {
+                var deferred = $.Deferred();
+
+                canvas.getContext('2d')
+                    .drawSvg(new XMLSerializer().serializeToString(svg), 0, 0, null, null, {
+                    renderCallback: deferred.resolve
+                });
+                return deferred.promise();
+            }
+        });
+    }
+
+  function prepareMarkup() {
+    const sourceContainer = document.getElementById('custom-markup-container');
+    const sourceElements = sourceContainer.querySelectorAll('*');
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    svg.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+    svg.setAttribute('version', '1.1');
+    svg.setAttribute('width', '820px');
+    svg.setAttribute('height', '420px');
+
+    const clonedContainer = sourceContainer.cloneNode(true);
+    const clonedElements = clonedContainer.querySelectorAll('*');
+
+    clonedElements.forEach((clonedEl, index) => {
+      const sourceEl = sourceElements[index];
+      if (!sourceEl) return;
+
+      const computed = window.getComputedStyle(sourceEl);
+      ['fill', 'font-family', 'font-size', 'font-weight', 'opacity', 'stroke', 'stroke-width'].forEach((prop) => {
+        const value = computed.getPropertyValue(prop)?.trim();
+        if (value && value !== 'auto' && value !== 'normal' && value !== 'initial') {
+          clonedEl.setAttribute(prop, value);
+        }
+      });
+    });
+
+    svg.innerHTML = clonedContainer.innerHTML;
+
+    const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    group.setAttribute('transform', 'translate(305,12)');
+    const chartInstance = $('#chart').dxChart('instance');
+    group.innerHTML = chartInstance.svg();
+    svg.appendChild(group);
+
+    return svg;
+  }
+</script>

@@ -1,0 +1,11 @@
+.chat-demo-container {
+    width: 100%;
+    border: 1px solid var(--dxds-color-border, var(--bs-card-border-color));
+    border-radius: var(--dxds-border-radius-40, var(--bs-card-border-radius));
+    overflow: hidden;
+}
+
+/*BeginHide*/::deep /*EndHide*/ .demo-chat {
+    width: 100%;
+    height: 610px;
+}

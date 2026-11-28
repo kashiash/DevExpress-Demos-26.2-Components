@@ -1,0 +1,20 @@
+﻿using System;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using DevExpress.Web;
+using DevExpress.Web.Demos;
+
+namespace DevExpress.Web.Demos {
+    public partial class ImageZoom_ImageZoomNavigator : Page {
+        protected void Page_Load(object sender, EventArgs e) {
+            DemoHelper.Instance.ControlAreaMaxWidth = Unit.Pixel(460);
+            DemoHelper.Instance.PrepareControlOptions(OptionsFormLayout, new ControlOptionsSettings {
+                ColumnMinWidth = 380,
+                RightBlockWidth = 400,
+                ColumnCountMode = RecalculateColumnCountMode.RootGroup
+            });
+            zoomNavigator.ActiveItemChangeAction = (ActiveItemChangeAction)ddlActiveItemChangeAction.Value;
+            zoomNavigator.NavigationButtonVisibility = (NavigationButtonVisibilityMode)ddlNavigationButtonVisibilityMode.Value;
+        }
+    }
+}

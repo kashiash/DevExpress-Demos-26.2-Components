@@ -1,0 +1,288 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.SchedulerResourcesViewModel
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model.Appointments)
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .Views(new[] {
+        SchedulerViewType.Day,
+        SchedulerViewType.Week,
+        SchedulerViewType.WorkWeek,
+        SchedulerViewType.Month
+    })
+    .CurrentView(SchedulerViewType.Week)
+    .CurrentDate(new DateTime(2026, 2, 10))
+    .FirstDayOfWeek(DayOfWeek.Sunday)
+    .StartDayHour(9)
+    .EndDayHour(19)
+    .ShowAllDayPanel(false)
+    .AllDayPanelMode(AllDayPanelMode.Hidden)
+    .Height(600)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .AllDayExpr("AllDay")
+    .RecurrenceRuleExpr("RecurrenceRule")
+    .RecurrenceExceptionExpr("RecurrenceException")
+    .Resources(res =>
+    {
+        res.Add()
+            .FieldExpr("AssigneeId")
+            .DataSource(Model.Assignees)
+            .ValueExpr("Id")
+            .DisplayExpr("Text")
+            .ColorExpr("Color")
+            .Icon("user")
+            .AllowMultiple(true);
+    })
+    .Editing(e => e
+        .Popup(popup => popup
+            .OnInitialized("onPopupInitialized")
+            .OnHidden("onPopupHidden")
+        )
+        .Form(form => form
+            .LabelMode(FormLabelMode.Hidden)
+            .ElementAttr(new { @class = "hide-informer", id = "form" })
+            .OnInitialized("onFormInitialized")
+            .Items(items =>
+            {
+                items.AddSimple()
+                    .Name("conflictInformer")
+                    .Template(new JS("conflictInformerTemplate"));
+
+                items.AddGroup()
+                    .Name("mainGroup")
+                    .Items(groupItems =>
+                    {
+                        groupItems.AddGroup()
+                            .Name("subjectGroup");
+
+                        groupItems.AddGroup()
+                            .Name("dateGroup");
+
+                        groupItems.AddGroup()
+                            .Name("repeatGroup");
+
+                        groupItems.AddGroup()
+                            .Name("AssigneeIdGroup")
+                            .Items(assigneeItems =>
+                            {
+                                assigneeItems.AddSimple()
+                                    .Name("AssigneeIdIcon");
+
+                                assigneeItems.AddSimple()
+                                    .Name("AssigneeIdEditor")
+                                    .IsRequired(true)
+                                    .Editor(e => e.TagBox()
+                                        .OnValueChanged("onAssigneeValueChanged")
+                                        .TagTemplate(new JS("tagTemplate"))
+                                    );
+                            });
+                    });
+
+                items.AddGroup()
+                    .Name("recurrenceGroup");
+            })
+            .CustomizeItem("customizeFormItem")
+        )
+    )
+    .OnAppointmentAdding("onAppointmentAdding")
+    .OnAppointmentUpdating("onAppointmentUpdating")
+)
+
+<div class="options">
+    <div class="option">
+        <span>Overlapping Rule</span>
+        @(Html.DevExtreme().SelectBox()
+            .ID("calendar-container")
+            .ValueExpr("value")
+            .DisplayExpr("text")
+            .Value("sameResource")
+            .DataSource(new[] { 
+                new { text= "Allow across resources", value= "sameResource" }, 
+                new { text= "Disallow all overlaps", value= "allResources" } 
+            })
+            .OnValueChanged("onSelectBoxValueChanged")
+        )
+        <div id="overlapping-rule"></div>
+    </div>
+</div>
+
+<script>
+    let popup;
+    let form;
+    let showConflictError = false;
+    let overlappingRule = 'sameResource';
+
+    function onSelectBoxValueChanged(e) {
+        overlappingRule = e.value;
+    }
+
+    function conflictInformerTemplate() {
+        return $('<div>')
+            .addClass('conflict-informer')
+            .text('This time slot conflicts with another appointment.');
+    }
+
+    function tagTemplate(tagData) {
+        return $('<div />')
+            .css('background-color', tagData.Color)
+            .css('border-color', tagData.Color)
+            .addClass('dx-tag-content')
+            .append(
+                $('<span />').text(tagData.Text),
+                $('<div />').addClass('dx-tag-remove-button'),
+            );
+    }
+
+    function onPopupInitialized(e) {
+        popup = e.component;
+    }
+
+    function onPopupHidden() {
+        setConflictError(false);
+    }
+
+    function onFormInitialized(e) {
+        form = e.component;
+
+        form.on('fieldDataChanged', function(e) {
+            if (showConflictError && ['StartDate', 'EndDate', 'AssigneeId', 'RecurrenceRule'].includes(e.dataField)) {
+                setConflictError(false);
+                form.validate();
+            }
+        });
+    }
+
+    function onAssigneeValueChanged(e) {
+        if (e.value && e.value.length > 1) {
+            e.component.option('value', [e.value[e.value.length - 1]]);
+        }
+    }
+
+    function customizeFormItem(item) {
+        if (item.name === 'allDayEditor' || item.name === 'recurrenceEndEditor') {
+            item.label.visible = true;
+        } else if (item.name === 'subjectEditor') {
+            item.editorOptions = item.editorOptions || {};
+            item.editorOptions.placeholder = 'Add title';
+        }
+
+        if (item.name === 'startTimeEditor' || item.name === 'endTimeEditor') {
+            item.validationRules = [
+                { type: 'required' },
+                {
+                    type: 'custom',
+                    message: 'Time conflict',
+                    ignoreEmptyValue: true,
+                    reevaluate: true,
+                    validationCallback: function() {
+                        return !showConflictError;
+                    }
+                }
+            ];
+        }
+    }
+
+    function onAppointmentAdding(e) {
+        console.log(e);
+        alertConflictIfNeeded(e, e.appointmentData);
+    }
+
+    function onAppointmentUpdating(e) {
+        console.log(e);
+        alertConflictIfNeeded(e, e.newData);
+    }
+
+    function setConflictError(show) {
+        showConflictError = show;
+        if (form) {
+            form.option('elementAttr.class', show ? '' : 'hide-informer');
+        }
+    }
+
+    function alertConflictIfNeeded(e, appointmentData) {
+        if (!detectConflict(e.component, appointmentData)) {
+            console.log('no conflict');
+            setConflictError(false);
+            return;
+        }
+
+        e.cancel = true;
+
+        if (popup && popup.option('visible')) {
+            setConflictError(true);
+            form.validate();
+        } else {
+            const dialog = DevExpress.ui.dialog.custom({
+                showTitle: false,
+                messageHtml: '<p id="conflict-dialog">This time slot conflicts with another appointment.</p>',
+                buttons: [{
+                    type: 'default',
+                    text: 'Close',
+                    stylingMode: 'contained',
+                    onClick: function() {
+                        dialog.hide();
+                    }
+                }]
+            });
+            dialog.show();
+        }
+    }
+
+    function getNextDay(date) {
+        const next = new Date(date);
+        next.setDate(next.getDate() + 1);
+        return next;
+    }
+
+    function getEndDate(occurrence) {
+        return occurrence.appointmentData.AllDay
+            ? getNextDay(occurrence.StartDate)
+            : occurrence.endDate;
+    }
+
+    function isOverlapping(a, b) {
+        const aEnd = getEndDate(a);
+        const bEnd = getEndDate(b);
+
+        if (a.startDate >= bEnd || b.startDate >= aEnd) {
+            return false;
+        }
+
+        if (overlappingRule === 'sameResource') {
+            return a.appointmentData.AssigneeId[0] === b.appointmentData.AssigneeId[0];
+        }
+
+        return true;
+    }
+
+    function detectConflict(scheduler, newAppointment) {
+        const allAppointments = scheduler.getDataSource().items();
+        const startDate = new Date(newAppointment.StartDate);
+        let endDate;
+        
+        if (newAppointment.RecurrenceRule) {
+            endDate = scheduler.getEndViewDate();
+        } else if (newAppointment.AllDay) {
+            endDate = getNextDay(startDate);
+        } else {
+            endDate = new Date(newAppointment.EndDate);
+        }
+
+        const existingOccurrences = scheduler
+            .getOccurrences(startDate, endDate, allAppointments)
+            .filter(function(occurrence) {
+                return occurrence.appointmentData.AppointmentId !== newAppointment.AppointmentId;
+            });
+
+        const newOccurrences = scheduler.getOccurrences(startDate, endDate, [newAppointment]);
+
+        return newOccurrences.some(function(newOccurrence) {
+            return existingOccurrences.some(function(existingOccurrence) {
+                return isOverlapping(newOccurrence, existingOccurrence);
+            });
+        });
+    }
+</script>

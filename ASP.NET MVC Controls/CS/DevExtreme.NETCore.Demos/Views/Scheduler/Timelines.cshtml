@@ -1,0 +1,68 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.EmployeeAppointment>
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model)
+    .TimeZone("America/Los_Angeles")
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .Views(new[] {
+        SchedulerViewType.TimelineDay,
+        SchedulerViewType.TimelineWeek,
+        SchedulerViewType.TimelineWorkWeek,
+        SchedulerViewType.TimelineMonth
+    })
+    .CurrentView(SchedulerViewType.TimelineMonth)
+    .CurrentDate(new DateTime(2021, 2, 2))
+    .FirstDayOfWeek(DayOfWeek.Sunday)
+    .StartDayHour(8)
+    .EndDayHour(20)
+    .CellDuration(60)
+    .SnapToCellsMode(SnapToCellsMode.Always)
+    .Groups(new[] { "Priority" })
+    .Resources(res => {
+        res.Add()
+            .FieldExpr("OwnerId")
+            .AllowMultiple(true)
+            .Label("Owner")
+            .Icon("user")
+            .UseColorAsDefault(true)
+            .DataSource(new[] {
+                new { id = 1, text = "Samantha Bright", color = "#C2185B" },
+                new { id = 2, text = "John Heart", color = "#2E7D32" },
+                new { id = 3, text = "Todd Hoffman", color = "#1564C0" },
+                new { id = 4, text = "Sandra Johnson", color = "#DD2C00" }
+            });
+
+        res.Add()
+            .FieldExpr("Priority")
+            .AllowMultiple(false)
+            .Label("Priority")
+            .Icon("tags")
+            .DataSource(new[] {
+                new { id = "Low", text = "Low Priority", color = "#1564C0" },
+                new { id = "High", text = "High Priority", color = "#DD2C00" }
+            });
+    })
+    .Height(580)
+)
+
+<div class="options">
+    <div class="caption">Options</div>
+    <div class="option">
+        <span>Snap to Grid:</span>
+        @(Html.DevExtreme().SelectBox()
+            .ID("snap-to-cells-mode")
+            .Value("always")
+            .DataSource(new[] {"auto", "always", "never"})
+            .OnValueChanged("onSnapToCellsModeChanged")
+        )
+    </div>
+</div>
+
+<script>
+    function onSnapToCellsModeChanged(e) {
+        $("#scheduler").dxScheduler("instance").option("snapToCellsMode", e.value);
+    }
+</script>

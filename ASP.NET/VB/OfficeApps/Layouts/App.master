@@ -1,0 +1,141 @@
+﻿<%@ Master Language="vb" AutoEventWireup="true" MasterPageFile="~/Layouts/Root.master" Inherits="DevExpress.Web.Demos.Layout_App" Codebehind="App.master.vb" %>
+<%@ Register Src="~/UserControls/ToolbarControl.ascx" TagPrefix="uc1" TagName="ToolbarControl" %>
+<%@ Register Src="~/UserControls/LoadingContainer.ascx" TagPrefix="uc1" TagName="LoadingContainer" %>
+<asp:Content runat="server" ContentPlaceHolderID="RootStylesPlaceholder">
+    <asp:ContentPlaceHolder ID="AppStylesPlaceHolder" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootScriptsPlaceHolder">
+    <uc1:LoadingContainer runat="server" ID="LoadingContainer" />
+    <script src='<%=DevExpress.Web.Demos.Utils.GetResourceWithVersionSuffix(ResolveUrl("~/Content/Scripts/Scripts.js"))%>'></script>
+    <script src='<%=DevExpress.Web.Demos.Utils.GetResourceWithVersionSuffix(ResolveUrl("~/Content/Scripts/Forms.js"))%>'></script>
+    <asp:ContentPlaceHolder ID="AppScriptsPlaceHolder" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootHeaderTitlePlaceHolder">
+    <dx:ASPxHyperLink runat="server" ID="RootTitle" CssClass="root-title" NavigateUrl="~/Apps/Default.aspx" />
+    <div class="title-separator"></div>
+    <dx:ASPxHyperLink runat="server" ID="AppTitle" CssClass="app-title" ClientInstanceName="appTitleLabel" />
+    <asp:ContentPlaceHolder ID="AppHeaderTitlePlaceHolder" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootHeaderLeftContentPlaceHolder">
+    <div class="menu">
+        <dx:ASPxMenu runat="server" ClientInstanceName="topLeftMenu" ShowAsToolbar="true" BackColor="Transparent"
+            CssClass="apps-top-left-menu" ShowPopOutImages="true">
+            <ClientSideEvents ItemClick="ControlHandlers.onTopLeftMenuItemClick" />
+            <ItemImage Width="26px" Height="26px" />
+            <ItemStyle CssClass="menu-item" HoverStyle-CssClass="hover" />
+            <Items>
+                <dx:MenuItem Image-Url="../Content/Icons/burger-menu.svg" ItemStyle-CssClass="burger" Name="burger" Image-Width="20px" Image-Height="20px" />
+                <dx:MenuItem Image-Url="../Content/Icons/inbox.svg" Name="selectAll" ClientVisible="false" />
+                <dx:MenuItem Image-Url="../Content/Icons/back-button.svg" Name="backButton" ClientVisible="false" />
+            </Items>
+        </dx:ASPxMenu>
+    </div>
+    <asp:ContentPlaceHolder ID="AppHeaderLeftContentPlaceHolder" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootHeaderRightContentPlaceHolder">
+    <dx:ASPxMenu runat="server" ShowAsToolbar="true" BackColor="Transparent" CssClass="mobile-menu" SeparatorCssClass="menu-separator" HorizontalAlign="Justify"
+        ClientInstanceName="mobileMenu" ShowPopOutImages="true">
+        <ClientSideEvents ItemClick="ControlHandlers.onMobileMenuItemClick" />
+        <%--<ItemImage Width="26px" Height="26px" />--%>
+        <ItemStyle CssClass="menu-item" HoverStyle-CssClass="hover" />
+        <Items>
+            <dx:MenuItem Name="search" ClientVisible="false" Image-Url="../Content/Icons/search-mobile.svg" ItemStyle-CssClass="search" />
+            <dx:MenuItem Name="select" ClientVisible="false" Image-Url="../Content/Icons/select_all.svg" />
+            <dx:MenuItem Name="new" ClientVisible="false" Image-Url="../Content/Icons/new.svg" ItemStyle-CssClass="new" />
+            <dx:MenuItem Name="today" ClientVisible="false" Image-Url="../Content/Icons/today.svg" ItemStyle-CssClass="today" />
+            <dx:MenuItem Name="cancel" ClientVisible="false" Image-Url="../Content/Icons/cancel.svg" ItemStyle-CssClass="cancel" />
+            <dx:MenuItem Name="replyMail" ClientVisible="false" Image-Url="../Content/Icons/mail/reply.svg" />
+            <dx:MenuItem Name="delete" ClientVisible="false" Image-Url="../Content/Icons/del.svg" ItemStyle-CssClass="delete" />
+            <dx:MenuItem Name="edit" ClientVisible="false" Image-Url="../Content/Icons/edit.svg" />
+            <dx:MenuItem Name="attach" ClientVisible="false" Image-Url="../Content/Icons/mail/attach.svg" ItemStyle-CssClass="attach" />
+            <dx:MenuItem Name="sendMail" ClientVisible="false" Image-Url="../Content/Icons/mail/send.svg" ItemStyle-CssClass="send-mail" />
+            <dx:MenuItem Name="ok" ClientVisible="false" Image-Url="../Content/Icons/ok.svg" />
+        </Items>
+    </dx:ASPxMenu>
+    <dx:ASPxButtonEdit runat="server" ID="MobileSearchBox" ClientInstanceName="mobileSearchBox" NullText="Search" NullTextDisplayMode="UnfocusedAndFocused" AutoCompleteType="Disabled"
+        CssClass="search-box" Width="100%" ClearButton-DisplayMode="Never" BackColor="#4a4a4a" ClientVisible="false">
+        <NullTextStyle CssClass="null-text" />
+        <ButtonStyle CssClass="button" />
+        <ClientSideEvents ButtonClick="ControlHandlers.onSearchBoxClick" ValueChanged="ControlHandlers.onSearchBoxValueChanged" KeyPress="ControlHandlers.onSearchBoxKeyPress" />
+        <Buttons>
+            <dx:DropDownButton Enabled="true" Image-Url="~/Content/Icons/cancel.svg" Image-Height="20px" />
+            <dx:EditButton Position="Left" Image-Url="~/Content/Icons/search-mobile.svg" Image-Height="26px" />
+        </Buttons>
+    </dx:ASPxButtonEdit>
+    <asp:ContentPlaceHolder ID="AppHeaderRightContentPlaceHolder" runat="server" />
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="RootContentPlaceholder">
+    <div>
+        <dx:ASPxPanel runat="server" ID="AppLeftPanel" ClientInstanceName="appLeftPanel" FixedPosition="WindowLeft"
+            FixedPositionOverlap="true" CssClass="app-left-panel" Collapsible="true">
+            <SettingsAdaptivity CollapseAtWindowInnerWidth="960" />
+            <SettingsCollapsing Modal="true" ExpandEffect="PopupToRight" AnimationType="Slide" ExpandButton-Visible="false" />
+            <Styles>
+                <ExpandBar CssClass="expand-bar" />
+            </Styles>
+            <PanelCollection>
+                <dx:PanelContent>
+                    <div class="mobile-account-wrapper">
+                        <div class="account">
+                            <div class="account-avatar-wrapper">
+                                <img runat="server" src="~/Content/Photo/Julia_Bell.jpg" class="account-avatar" />
+                            </div>
+                            <div class="account-info">
+                                <div class="account-company">DevExpress</div>
+                                <div class="account-email"><%=DevExpress.Web.Demos.Utils.JaneEmail%></div>
+                            </div>
+                        </div>
+                    </div>
+                    <dx:ASPxButtonEdit runat="server" ID="SearchBox" ClientInstanceName="searchBox" Width="100%" NullText="Search" CssClass="search-box" BackColor="#f0f0f0" AutoCompleteType="Disabled">
+                        <ClearButton DisplayMode="Always" />
+                        <ClientSideEvents ButtonClick="ControlHandlers.onSearchBoxClick" ValueChanged="ControlHandlers.onSearchBoxValueChanged" KeyPress="ControlHandlers.onSearchBoxKeyPress" />
+                        <Buttons>
+                            <dx:EditButton Position="Right" Image-Url="~/Content/Icons/search-gray.svg" Image-Height="16px" />
+                        </Buttons>
+                    </dx:ASPxButtonEdit>
+                    <asp:ContentPlaceHolder runat="server" ID="AppLeftPanelContentPlaceholder"></asp:ContentPlaceHolder>
+                    <uc1:ToolbarControl runat="server" ID="ToolbarControl1" />
+                </dx:PanelContent>
+            </PanelCollection>
+        </dx:ASPxPanel>
+    </div>
+    <div class="app-content-toolbar">
+        <asp:ContentPlaceHolder ID="AppContentToolbarPlaceholder" runat="server">
+        </asp:ContentPlaceHolder>
+    </div>
+    <div class="app-content-wrapper">
+        <asp:ContentPlaceHolder ID="AppContentPlaceholder" runat="server">
+        </asp:ContentPlaceHolder>
+    </div>
+    <dx:ASPxPanel runat="server" ID="AppRightPanel" ClientInstanceName="appRightPanel" FixedPosition="WindowRight"
+        FixedPositionOverlap="true" CssClass="app-right-panel" Collapsible="true">
+        <SettingsCollapsing ExpandEffect="PopupToRight" AnimationType="Slide" Modal="true">
+            <ExpandButton Visible="false" />
+        </SettingsCollapsing>
+        <Styles>
+            <ExpandBar CssClass="expand-bar" />
+        </Styles>
+        <PanelCollection>
+            <dx:PanelContent>
+                <asp:ContentPlaceHolder ID="AppRightPanelContentPlaceholder" runat="server" />
+            </dx:PanelContent>
+        </PanelCollection>
+    </dx:ASPxPanel>
+    <dx:ASPxPanel runat="server" ID="AppBottomPanel" ClientInstanceName="appBottomPanel"
+        FixedPosition="WindowBottom" CssClass="app-bottom-panel">
+        <SettingsCollapsing ExpandButton-Visible="false" />
+        <Styles>
+            <ExpandBar CssClass="expand-bar" />
+        </Styles>
+        <PanelCollection>
+            <dx:PanelContent>
+                <uc1:ToolbarControl runat="server" ID="ToolbarControl" />
+            </dx:PanelContent>
+        </PanelCollection>
+    </dx:ASPxPanel>
+    <dx:ASPxLoadingPanel ID="LoadingPanel" runat="server" ClientInstanceName="clientLoadingPanel" Modal="true" />
+</asp:Content>

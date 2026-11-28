@@ -1,0 +1,132 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+
+@{
+    var dayHeaderFormats = new[] { "dd/MM/yyyy", "dd.MM.yyyy", "MMMM dd, yyyy", "EEEE, MMMM dd" };
+    var messageTimestampFormats = new [] { "hh:mm a", "hh:mm:ss a", "HH:mm", "HH:mm:ss" };
+}
+
+<div class="chat-container">
+    @(Html.DevExtreme().Chat()
+        .ID("chat")
+        .Height(710)
+        .User(user => user
+            .Id(Model.CurrentUser.Id)
+            .Name(Model.CurrentUser.Name)
+        )
+        .DataSource(Model.Messages)
+        .ReloadOnChange(false)
+        .OnMessageEntered("onMessageEntered")
+        .DayHeaderFormat(dayHeaderFormats[0])
+        .MessageTimestampFormat(messageTimestampFormats[0])
+        .OnInitialized("chatInitialized")
+    )
+</div>
+<div class="options">
+    <div class="caption">Options</div>
+
+    <div class="option">
+        @(Html.DevExtreme().CheckBox()
+            .Value(true)
+            .Text("Avatar")
+            .OnValueChanged("showAvatarValueChanged")
+        )
+    </div>
+
+    <div class="option">
+        @(Html.DevExtreme().CheckBox()
+            .Value(true)
+            .Text("User Name")
+            .OnValueChanged("showUserNameValueChanged")
+        )
+    </div>
+
+    <div class="option-separator"></div>
+
+    <div class="option">
+        @(Html.DevExtreme().CheckBox()
+            .Value(true)
+            .Text("Day Headers")
+            .OnValueChanged("showDayHeadersValueChanged")
+        )
+    </div>
+
+    <div class="option">
+        <span>Day Header Format:</span>
+        @(Html.DevExtreme().SelectBox()
+            .DataSource(dayHeaderFormats)
+            .Value(dayHeaderFormats[0])
+            .InputAttr("aria-label", "Day Header Format")
+            .OnValueChanged("dayHeaderFormatValueChanged")
+        )
+    </div>
+
+    <div class="option-separator"></div>
+
+    <div class="option">
+        @(Html.DevExtreme().CheckBox()
+            .Value(true)
+            .Text("Message Timestamp")
+            .OnValueChanged("showMessageTimestampValueChanged")
+        )
+    </div>
+
+    <div class="option">
+        <span>Message Timestamp Format:</span>
+        @(Html.DevExtreme().SelectBox()
+            .DataSource(messageTimestampFormats)
+            .Value(messageTimestampFormats[0])
+            .InputAttr("aria-label", "Message Timestamp Format")
+            .OnValueChanged("messageTimestampFormatValueChanged")
+        )
+    </div>
+
+    <div class="option-separator"></div>
+
+    <div class="option">
+        @(Html.DevExtreme().CheckBox()
+            .Value(false)
+            .Text("Disable Chat")
+            .OnValueChanged("disabledValueChanged")
+        )
+    </div>
+</div>
+
+<script>
+    var userChat, supportChat;
+
+    function chatInitialized({ component }) {
+        chat = component;
+    }
+
+    function onMessageEntered({ message }) {
+        chat.renderMessage(message);
+    }
+
+    function showAvatarValueChanged(data) {
+        chat.option("showAvatar", data.value);
+    }
+
+    function showUserNameValueChanged(data) {
+        chat.option("showUserName", data.value);
+    }
+
+    function showDayHeadersValueChanged(data) {
+        chat.option("showDayHeaders", data.value);
+    }
+
+    function dayHeaderFormatValueChanged(data) {
+        chat.option("dayHeaderFormat", data.value);
+    }
+
+    function showMessageTimestampValueChanged(data) {
+        chat.option("showMessageTimestamp", data.value);
+    }
+
+    function messageTimestampFormatValueChanged(data) {
+        chat.option("messageTimestampFormat", data.value);
+    }
+
+    function disabledValueChanged(data) {
+        chat.option("disabled", data.value);
+    }
+</script>

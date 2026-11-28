@@ -1,0 +1,14 @@
+﻿@model ReportsDemoModel
+@section AdditionalResources {
+    <link rel="stylesheet" type="text/css" href="@this.GetUrlContentWithVersionSuffix("~/Content/RunDesignerButton.css")" />
+    <link rel="stylesheet" type="text/css" href="@this.GetUrlContentWithVersionSuffix("~/Content/ViewerSelector.css")" />
+}
+
+@section TopRightMenuRegion {
+    @Html.Partial("ReportControlToggleButtonPartial", Model)
+}
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "webDocumentViewer";
+}).Bind(Model.ReportID).GetHtml()

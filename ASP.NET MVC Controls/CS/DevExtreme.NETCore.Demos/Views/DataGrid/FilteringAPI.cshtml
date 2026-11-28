@@ -1,0 +1,56 @@
+﻿@using DevExtreme.NETCore.Demos.Models.DataGrid;
+@model IEnumerable<DataGridEmployeeTask>
+
+<div class="left-side">
+    <div class="logo">
+        <img src="~/images/DataGrid/logo-devav.png" alt="DEVAV" />
+        <img src="~/images/DataGrid/logo-tasks.png" alt="Tasks" />
+    </div>
+</div>
+<div class="right-side">
+    @{
+        var statuses = new[] { "All", "Not Started", "In Progress", "Need Assistance", "Deferred", "Completed" };
+    }
+    @(Html.DevExtreme().SelectBox()
+        .DataSource(statuses)
+        .Value(statuses[0])
+        .InputAttr("aria-label", "Status")
+        .OnValueChanged(@<text>
+            function(data) {
+                var dataGrid = $("#gridContainer").dxDataGrid("instance");
+                if (data.value == "All")
+                    dataGrid.clearFilter();
+                else
+                    dataGrid.filter(["Task_Status", "=", data.value]);
+            }
+        </text>)
+    )
+</div>
+
+@(Html.DevExtreme().DataGrid<DataGridEmployeeTask>()
+    .ID("gridContainer")
+    .DataSource(Model, "Task_ID")
+    .ColumnAutoWidth(true)
+    .ShowBorders(true)
+    .Pager(p => p.Visible(true))
+    .Columns(columns => {
+        columns.AddFor(m => m.Task_ID)
+            .Width(80);
+
+        columns.AddFor(m => m.Task_Start_Date)
+            .Caption("Start Date")
+            .DataType(GridColumnDataType.Date);
+
+        columns.AddFor(m => m.Employee_Full_Name)
+            .Caption("Assigned To")
+            .CssClass("employee")
+            .AllowSorting(false);
+
+        columns.AddFor(m => m.Task_Subject)
+            .Caption("Subject")
+            .Width(350);
+
+        columns.AddFor(m => m.Task_Status)
+            .Caption("Status");
+    })
+)

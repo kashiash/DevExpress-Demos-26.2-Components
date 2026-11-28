@@ -1,0 +1,82 @@
+@using Microsoft.Extensions.Options
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+
+<div class="chat-container">
+    @(Html.DevExtreme().Chat()
+        .ID("chat")
+        .Height(710)
+        .User(user => user
+            .Id(Model.CurrentUser.Id)
+            .Name(Model.CurrentUser.Name)
+        )
+        .DataSource(new JS("dataSource"))
+        .ReloadOnChange(false)
+        .FileUploaderOptions(options => options
+            .OnUploaded("chat_fileUploaderOptions_onUploaded")
+            .UploadFile("chat_fileUploaderOptions_uploadFile")  
+        )
+        .OnMessageEntered("chat_onMessageEntered")
+        .OnAttachmentDownloadClick("chat_onAttachmentDownloadClick")
+    )
+</div>
+
+<script>
+    const user = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CurrentUser));
+    const store = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Messages));
+    const customStore = new DevExpress.data.CustomStore({
+        key: "id",
+        load: async () => [...store],
+        insert: async (message) => {
+            store.push(message);
+            return message;
+        },
+    });
+
+    const dataSource = new DevExpress.data.DataSource({
+        store: customStore,
+        paginate: false,
+    });
+
+    const uploadedFilesMap = new Map();
+
+    function getFileUrl(filename) {
+        return uploadedFilesMap.get(filename);
+    }
+
+    function chat_fileUploaderOptions_onUploaded({ file }) {
+        const url = URL.createObjectURL(file);
+        uploadedFilesMap.set(file.name, url);
+    }
+
+    function chat_fileUploaderOptions_uploadFile() { }
+
+    function chat_onMessageEntered({ message }) {
+        const attachmentsWithUrls = message.attachments?.map((attachment) => ({
+            ...attachment,
+            url: getFileUrl(attachment.name),
+        }));
+
+        dataSource.store().push([{
+            type: 'insert',
+            data: {
+                id: new DevExpress.data.Guid(),
+                ...message,
+                attachments: attachmentsWithUrls,
+            },
+        }]);
+    }
+
+    function chat_onAttachmentDownloadClick({ attachment }) {
+        if (!attachment?.url) {
+            return;
+        }
+
+        const link = document.createElement('a');
+        link.setAttribute('href', attachment.url);
+        link.setAttribute('download', attachment.name);
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>

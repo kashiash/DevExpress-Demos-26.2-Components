@@ -1,0 +1,125 @@
+﻿@model IEnumerable<DevExtreme.NETCore.Demos.Models.SampleData.MonthName>
+
+@(Html.DevExtreme().Chart()
+    .ID("chart")
+    .DataSource(d => d.Mvc()
+        .Controller("TemperatureData")
+        .LoadAction("Get")
+        .OnBeforeSend("onBeforeSend")
+        .OnLoaded("onLoaded")
+    )
+    .Title("Temperature in Seattle, 2025")
+    .Size(s => s.Height(420))
+    .Series(s => s.Add()
+        .ArgumentField("Date")
+        .ValueField("Temperature")
+        .Type(SeriesType.Spline)
+    )
+    .Legend(l => l.Visible(false))
+    .CommonPaneSettings(s => s
+        .Border(b => b
+            .Visible(true)
+            .Width(2)
+            .Top(false)
+            .Right(false)
+        )
+    )
+    .Export(e => e.Enabled(true))
+    .Tooltip(t => t
+        .Enabled(true)
+        .CustomizeTooltip(@<text>
+            function(arg) {
+                return {
+                    text: arg.valueText + "&#176C"
+                };
+            }
+        </text>)
+    )
+    .ValueAxis(a => a
+        .Add()
+        .ValueType(ChartDataType.Numeric)
+        .Grid(g => g.Opacity(0.2))
+        .Label(l => l
+            .CustomizeText(@<text>
+                function() {
+                    return this.valueText + "&#176C";
+                }
+            </text>)
+        )
+    )
+    .ArgumentAxis(a => a
+        .Type(AxisScaleType.Discrete)
+        .Grid(g => g
+            .Visible(true)
+            .Opacity(0.5)
+        )
+        .Label(l => l
+            .CustomizeText(@<text>
+                function() {
+                    return new Date(this.value).getDate();;
+                }
+            </text>)
+        )
+    )
+    .LoadingIndicator(l => l.Enabled(true))
+)
+
+<div class="action">
+    <div class="monthlabel">Choose a month:</div>
+
+    @(Html.DevExtreme().SelectBox()
+        .ID("selectbox")
+        .Width(150)
+        .DataSource(Model)
+        .InputAttr("aria-label", "Month")
+        .Value(new JS("selectedMonth"))
+        .ValueExpr("Id")
+        .DisplayExpr("Name")
+        .OnValueChanged("onSelectBoxValueChanged")
+    )
+</div>
+
+<script>
+    const year = 2025;
+    let selectedMonth = 1;
+
+    let startDate = "01/01/2025";
+    let endDate = "01/31/2025";
+
+    const startOfMonthStr = (month) => `${month}/01/${year}`;
+    const endOfMonthStr = (month) => {
+      const nextMonth = (month === 12) ? 1 : month + 1;
+      const nextYear = (month === 12) ? year + 1 : year;
+
+      const lastDay = new Date(nextYear, nextMonth - 1, 0).getDate();
+
+      return `${month}/${lastDay}/${year}`;
+    };
+
+    function onBeforeSend(_, ajaxSettings) {
+        const startVisible = startOfMonthStr(selectedMonth);
+        const endVisible = endOfMonthStr(selectedMonth);
+        const startBound = startVisible;
+        const endBound = endVisible;
+
+        ajaxSettings.data = {
+            startVisible,
+            endVisible,
+            startBound,
+            endBound,
+        };
+    }
+
+    function onLoaded(loadResult) {
+        loadResult.forEach(function(element) {
+            element.Date = new Date(element.Date);
+            element.Temperature = (element.MinTemp + element.MaxTemp) / 2;
+        });
+    }
+
+    function onSelectBoxValueChanged(e) {
+        selectedMonth = e.value;
+        const chart = $("#chart").dxChart("instance");
+        chart.refresh();
+    }
+</script>

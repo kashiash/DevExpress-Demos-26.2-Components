@@ -1,0 +1,22 @@
+#grid {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#select-prefix {
+    width: 150px;
+    margin-right: 8px;
+}
+
+.selected-data {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: var(--dx-color-options-panel-bg);
+}
+
+.selected-data .caption {
+    font-weight: bold;
+    font-size: 115%;
+    margin-right: 4px;
+}

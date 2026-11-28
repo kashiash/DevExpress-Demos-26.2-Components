@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core Form uses jQuery for data editing with a customizable layout. It supports strongly-typed HTML helpers for client-side validation based on Data Annotations and allows configuration with Razor C# syntax. It is also compatible with Razor Pages. Other specialized UI components include Filter Builder, Range Selector, and Radio Group. Check the other demos in this section for more information.
+<!--split-->

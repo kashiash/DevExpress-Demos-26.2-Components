@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core components consist of client-side components powered by jQuery. These components display data and enable user actions on the view. You can configure each component with Razor C# syntax to use them in MVC views and Razor Pages.
+<!--split-->

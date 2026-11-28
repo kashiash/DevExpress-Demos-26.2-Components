@@ -1,0 +1,173 @@
+@font-face {
+	font-family: "demo-icons";
+	src: url('../fonts/demo-icons/demo-icons.eot');
+	src: url('../fonts/demo-icons/demo-icons.eot?#iefix') format('eot'),
+	url('../fonts/demo-icons/demo-icons.woff2') format('woff2'),
+	url('../fonts/demo-icons/demo-icons.woff') format('woff'),
+	url('../fonts/demo-icons/demo-icons.ttf') format('truetype'),
+	url('../fonts/demo-icons/demo-icons.svg') format('svg');
+    font-style: normal;
+	font-weight: normal;
+}
+.icon {
+    display: inline-block;
+    text-rendering: auto;
+    font-family: "demo-icons" !important;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+}
+.icon:before {
+	vertical-align: top;
+}
+
+.icon-1ic:before {
+	content: "\E001";
+}
+
+.icon-2ic:before {
+	content: "\E002";
+}
+
+.icon-3ic:before {
+	content: "\E003";
+}
+
+.icon-4ic:before {
+	content: "\E004";
+}
+
+.icon-5ic:before {
+	content: "\E005";
+}
+
+.icon-6ic:before {
+	content: "\E006";
+}
+
+.icon-Cancel:before {
+	content: "\E007";
+}
+
+.icon-Delete:before {
+	content: "\E008";
+}
+
+.icon-Edit:before {
+	content: "\E009";
+}
+
+.icon-Logo:before {
+	content: "\E00A";
+}
+
+.icon-Save:before {
+	content: "\E00B";
+}
+
+.icon-buy:before {
+	content: "\E00C";
+}
+
+.icon-card:before {
+	content: "\E00D";
+}
+
+.icon-chart:before {
+	content: "\E00E";
+}
+
+.icon-coll:before {
+	content: "\E00F";
+}
+
+.icon-day_v:before {
+	content: "\E010";
+}
+
+.icon-download:before {
+	content: "\E011";
+}
+
+.icon-editors:before {
+	content: "\E012";
+}
+
+.icon-exp:before {
+	content: "\E013";
+}
+
+.icon-filemanager:before {
+	content: "\E014";
+}
+
+.icon-form:before {
+	content: "\E015";
+}
+
+.icon-gettingstarted:before {
+	content: "\E016";
+}
+
+.icon-grid:before {
+	content: "\E017";
+}
+
+.icon-link:before {
+	content: "\E018";
+}
+
+.icon-menu:before {
+	content: "\E019";
+}
+
+.icon-mo_v:before {
+	content: "\E01A";
+}
+
+.icon-nav:before {
+	content: "\E01B";
+}
+
+.icon-rangeselector:before {
+	content: "\E01C";
+}
+
+.icon-richedit:before {
+	content: "\E01D";
+}
+
+.icon-right_arr:before {
+	content: "\E01E";
+}
+
+.icon-scheduler:before {
+	content: "\E01F";
+}
+
+.icon-search:before {
+	content: "\E020";
+}
+
+.icon-settings:before {
+	content: "\E021";
+}
+
+.icon-sparkline:before {
+	content: "\E022";
+}
+
+.icon-spreadsheet:before {
+	content: "\E023";
+}
+
+.icon-week_v:before {
+	content: "\E024";
+}
+
+.icon-x:before {
+	content: "\E025";
+}
+

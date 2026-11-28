@@ -1,0 +1,545 @@
+@import "./_common.scss";
+
+/* common */
+*:focus
+{
+    outline: none;
+}
+
+html, body, form, .app-content
+{
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    min-width: 320px;
+    overflow: hidden;
+}
+
+/* Disable bounce scroll but allow normal scrolling */
+html.dxMacOSMobilePlatform
+{
+    position: fixed;
+    width: 100%;
+}
+/* apps */
+.app-header-toolbar
+{
+    min-width: $minWindowWidth;
+    border: none;
+
+    .button
+    {
+        box-shadow: none;
+        border-radius: 0;
+        background-color: transparent;
+    }
+
+    .left
+    {
+        float: left;
+
+        .menu
+        {
+            display: inline-block;
+        }
+    }
+
+    .title
+    {
+        float: none;
+        vertical-align: top;
+        color: white;
+        @include demoFont(18px, $appContentToolbarHeight);
+
+        .root-title
+        {
+            display: none;
+            @include title-item();
+        }
+
+        .title-separator
+        {
+            display: none;
+            box-sizing: border-box;
+            vertical-align: top;
+            height: $appContentToolbarHeight;
+            padding: 4px 0;
+
+            &:before
+            {
+                content: ' ';
+                display: inline-block;
+                background-color: rgba(255, 255, 255, 0.4);
+                width: 1px;
+                height: 100%;
+            }
+        }
+
+        @media (min-width: $minDesktopLayoutWidth)
+        {
+            .root-title, .title-separator
+            {
+                display: inline-block;
+            }
+        }
+
+        .app-title
+        {
+            @include title-item();
+        }
+    }
+
+    .right
+    {
+        float: right;
+        display: inline-block;
+    }
+
+    .mobile-menu
+    {
+        @include toolbarMenu();
+        height: $toolbarHeight;
+        border: none;
+
+        &.several-items
+        {
+            border-left: 1px solid $menuSeparatorColor;
+        }
+
+        .menu-item
+        {
+            box-sizing: border-box;
+            height: $toolbarHeight;
+            width: $toolbarHeight;
+            color: #fff;
+            min-width: $toolbarHeight !important;
+
+            .dxm-content
+            {
+                @include icon(26px);
+            }
+
+            &.today, &.new, &.delete, &.mail-mark
+            {
+                .dxm-content
+                {
+                    @include icon(20px);
+                }
+            }
+
+            &.cancel
+            {
+                .dxm-content
+                {
+                    @include icon(14px);
+                }
+            }
+
+            &.attach, &.send-mail, &.show-more
+            {
+                .dxm-content
+                {
+                    @include icon(32px);
+                }
+            }
+
+            &.search
+            {
+                img
+                {
+                    margin-left: 1px;
+                    margin-right: -1px;
+                }
+            }
+        }
+
+        .menu-separator b
+        {
+            background-color: $menuSeparatorColor;
+        }
+    }
+
+    .search-box
+    {
+        color: #fff;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: $toolbarHeight;
+        background-color: $headerColor;
+
+        input
+        {
+            color: #fff;
+            /*background-color: $headerColor;*/
+        }
+
+        .button
+        {
+            background-color: $headerColor;
+        }
+    }
+}
+
+.app-content-wrapper
+{
+    box-sizing: border-box;
+    height: 100%;
+
+    @media (min-width: $minDesktopLayoutWidth)
+    {
+        padding-top: $appContentToolbarHeight + 1;
+        margin-top: -$appContentToolbarHeight - 1;
+    }
+}
+
+.app-left-panel, .app-right-panel
+{
+    margin-top: -($toolbarHeight + 1);
+    z-index: 1101 !important;
+    border: none;
+    width: 90%;
+    background-color: $leftPanelColor;
+}
+
+.app-left-panel
+{
+    border-right: $border;
+
+    @include leftShadow(true);
+    @include categoriesMenu();
+
+    .search-box
+    {
+        height: $appContentToolbarHeight - 1;
+        border: none;
+        padding: 6px;
+        border-bottom: 1px solid $borderColor;
+
+        .dxeButtonEditButton_#{$themePostfix}
+        {
+            background-color: #f0f0f0;
+        }
+    }
+
+    .apps-selector-menu
+    {
+        display: none;
+        min-width: 0 !important;
+    }
+}
+
+.app-right-panel
+{
+    @include rightShadow();
+    @include categoriesMenu(22px, 3px);
+
+    .categories-menu .menu-item
+    {
+        padding-bottom: 3px;
+    }
+}
+
+.app-left-panel.expand-bar,
+.app-right-panel.expand-bar
+{
+    width: 0;
+}
+
+.app-bottom-panel
+{
+    border-top: 1px solid #eaeaea;
+}
+
+.app-bottom-panel.expand-bar
+{
+    height: 0;
+}
+
+.app-header-toolbar, .app-bottom-panel
+{
+    padding-top: 15px;
+    padding-bottom: 14px;
+    height: $toolbarHeight;
+}
+
+@media (min-width: $minDesktopLayoutWidth)
+{
+    .app-left-panel, .app-right-panel
+    {
+        margin-top: auto;
+        width: $sidePanelsDesktopWidth;
+    }
+
+    .app-bottom-panel
+    {
+        display: none;
+    }
+
+    .app-left-panel .apps-selector-menu
+    {
+        display: inherit;
+    }
+
+    .mobile-menu
+    {
+        visibility: hidden;
+    }
+
+    .mobile-account-wrapper
+    {
+        display: none;
+    }
+}
+
+@media (max-width: $minDesktopLayoutWidth)
+{
+    .app-left-panel, .app-right-panel
+    {
+        max-width: $mobileSidePanelsDesktopMaxWidth;
+        border: none;
+    }
+}
+
+.app-content
+{
+    .app-left-panel .apps-selector-menu,
+    .app-bottom-panel .apps-selector-menu
+    {
+        @include rightAlignMenu($navigationToolbarColor, $toolbarHeight);
+    }
+}
+
+.apps-top-left-menu
+{
+    @include toolbarMenu();
+}
+
+.loading-container
+{
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    z-index: 10000;
+    text-align: center;
+
+    .app-info
+    {
+        margin: 180px 0 18px;
+
+        .app-title
+        {
+            vertical-align: top;
+            color: $baseColor;
+            @include demoFont(50px, 80px);
+        }
+
+        .app-icon
+        {
+            width: 75px;
+        }
+    }
+
+    .progress-bar-container
+    {
+        display: inline-block;
+        width: 300px;
+        height: 5px;
+        background-color: $borderColor;
+    }
+
+    .progress-bar
+    {
+        height: 100%;
+        background-color: $baseColor;
+        animation: loading 18s 1 forwards;
+    }
+
+    @keyframes loading
+    {
+        from
+        {
+            width: 0
+        }
+
+        to
+        {
+            width: 90%
+        }
+    }
+}
+
+.mobile-account-wrapper
+{
+    margin-bottom: 10px;
+
+    .account
+    {
+        height: 46px;
+        background-color: #F87C1D;
+        padding: 10px 14px;
+
+        .account-avatar-wrapper
+        {
+            padding-top: 1px;
+            display: inline-block;
+
+            .account-avatar
+            {
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+            }
+        }
+
+        .account-info
+        {
+            margin-left: 10px;
+            display: inline-block;
+            vertical-align: top;
+
+            .account-company, .account-email
+            {
+                font-family: $fontFamily;
+                color: #fff;
+            }
+
+            .account-company
+            {
+                font-size: 18px;
+                font-weight: 600;
+            }
+        }
+    }
+}
+/* theme hacks */
+.dxmLite_#{$themePostfix} .dxm-main
+{
+    border: none;
+}
+
+.dxmLite_#{$themePostfix} .dxm-main .dxm-item.dxm-hovered
+{
+    background-color: $baseColor;
+}
+
+#{$dxPanelPrefix}.dxpnl-edge, #{$dxPanelPrefix}.dxpnl-edge.dxpnl-bar
+{
+    padding: 0px;
+}
+
+#{$dxPanelPrefix}.dxpnl-edge.app-header-toolbar
+{
+    background-color: $headerColor;
+}
+
+.app-content-toolbar
+{
+    box-sizing: border-box;
+    height: $appContentToolbarHeight;
+    background-color: $appContentToolbarColor;
+    border-bottom: $border;
+
+    .content-menu
+    {
+        border-bottom: none;
+        background-color: $appContentToolbarColor;
+        font-family: $fontFamily;
+        font-size: 13px;
+        line-height: 2;
+        letter-spacing: 0.1px;
+        color: #666666;
+        padding-left: 0;
+        padding-right: 0.2em;
+
+        .item
+        {
+            > *
+            {
+                padding: 12px 1em 8px !important;
+            }
+
+            &.item-hover
+            {
+                background-color: $focusedRowColor;
+            }
+
+            span.dx-vam
+            {
+                padding-left: 2px !important;
+                line-height: 20px; // TODO: $iconSize = 20
+            }
+
+            .dxm-image
+            {
+                margin-top: -2px;
+            }
+        }
+
+        .menu-separator
+        {
+            padding-top: 12px;
+            padding-bottom: 10px;
+            height: 18px !important;
+        }
+    }
+}
+
+.secondary-button
+{
+    background-color: #ebebeb;
+    color: #666;
+}
+/* icons */
+.burger-icon
+{
+    @include iconUrl('../../Icons/burger-menu.svg', transparent);
+}
+
+.right-menu-icon
+{
+    @include iconUrl('../../Icons/show-more.svg', transparent);
+}
+
+.highlight-search
+{
+    background: $baseColor;
+    color: white;
+    font-weight: bold;
+}
+
+.dxcvLoadingPanel_#{$themePostfix},
+.dxgvLoadingPanel_#{$themePostfix},
+.dxscLoadingPanel_#{$themePostfix},
+.dxfmLoadingPanel_#{$themePostfix},
+.dxlpLoadingPanelWithContent_#{$themePostfix}
+{
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+
+    tr
+    {
+        td:nth-child(1)
+        {
+            padding: 0 0 0 8px;
+        }
+
+        td:nth-child(2)
+        {
+            display: none;
+        }
+    }
+}
+
+.loading-div
+{
+    opacity: unset !important;
+    background-color: $mailViewSelectedBodyColor;
+}

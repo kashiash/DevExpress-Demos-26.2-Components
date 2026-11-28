@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<MenuItems>
+  <MenuItem Name="markAsRead" Text="Mark as read" />
+  <MenuItem Name="markAsUnread" Text="Mark as unread" />
+  <MenuItem Name="delete" Text="Delete" />
+  <MenuItem Name="restore" Text="Restore" />
+</MenuItems>

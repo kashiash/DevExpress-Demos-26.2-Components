@@ -1,0 +1,39 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(d => d.Mvc()
+        .Controller("SchedulerData")
+        .Key("AppointmentId")
+        .LoadAction("Get")
+        .UpdateAction("Put")
+        .InsertAction("Post")
+        .DeleteAction("Delete")
+        .OnBeforeSend("onDataSourceBeforeSend")
+    )
+    .TimeZone("America/Los_Angeles")
+    .DateSerializationFormat("yyyy-MM-ddTHH:mm:ssZ")
+    .RemoteFiltering(true)
+    .Views(new[] {
+        SchedulerViewType.Day,
+        SchedulerViewType.WorkWeek,
+        SchedulerViewType.Month
+    })
+    .CurrentView(SchedulerViewType.Day)
+    .CurrentDate(new DateTime(2021, 4, 27))
+    .StartDayHour(9)
+    .EndDayHour(19)
+    .Height(600)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .AllDayExpr("AllDay")
+)
+
+<script>
+    function onDataSourceBeforeSend(operation, ajaxSettings) {
+        ajaxSettings.headers = {
+            RequestVerificationToken: '@Xsrf.GetAndStoreTokens(ViewContext.HttpContext).RequestToken'
+        };
+    }
+</script>

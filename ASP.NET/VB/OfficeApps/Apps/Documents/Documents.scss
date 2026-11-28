@@ -1,0 +1,358 @@
+﻿@import "../../Content/Styles/_common.scss";
+
+.app-left-panel .categories-menu .menu-item span.menu-item-count {
+    color: #666666;
+}
+
+.app-content-toolbar
+{
+    display: none;
+}
+
+.file-manager
+{
+    .fm-toolbar
+    {
+        & > div.dxsplLCC
+        {
+            padding-top: 2px;
+            padding-bottom: 2px;
+        }
+
+        .fm-tb-item
+        {
+            &.fm-tb-item-hover
+            {
+                background-color: $focusedRowColor;
+            }
+
+            img
+            {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        .dxm-popup
+        {
+            /*@include demoFont(12px);*/
+
+            .fm-tb-item img
+            {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+
+    .fm-context-menu
+    {
+        .fm-cm-item
+        {
+            &.fm-cm-item-hover
+            {
+                background-color: $focusedRowColor;
+            }
+        }
+    }
+
+    .dxsplHSeparator_#{$themePostfix}
+    {
+        background-color: transparent;
+    }
+
+    .fm-breadcrumbs
+    {
+        .dxsplLCC
+        {
+            padding-bottom: 12px;
+        }
+
+        .dxfm-bcContainer
+        {
+            padding-bottom: 19px;
+
+            &.dxfm-bcRoot .fm-breadcrumbs-item
+            {
+                font-family: 'Segoe UI Light', $fontFamily;
+                font-size: 28px;
+            }
+        }
+
+        .fm-breadcrumbs-item
+        {
+            @include demoFont(17px);
+            color: $fontCaptionColor;
+
+            &.dxfm-bcItemH
+            {
+                background-color: $focusedRowColor;
+                color: $fontCaptionColor;
+            }
+
+            &:not(.dxfm-bcButton) ~ .fm-breadcrumbs-item.dxfm-bcLastItem
+            {
+                color: $fontColor;
+            }
+        }
+    }
+
+    .dxfm-bcContainer
+        {
+        padding-bottom: 10px !important;
+
+    }
+
+    .fm-item-list
+    {
+        .dxsplLCC
+        {
+            overflow-x: hidden !important;
+        }
+
+        .dxgvHSDC,
+        .dxgvCSD
+        {
+            border-width: 0;
+        }
+
+        td.fm-header
+        {
+            @include demoFont(12px);
+            color: $fontColor;
+            border-right-width: 0;
+            padding: 8px 10px 7px;
+
+            &.fm-cmd-header
+            {
+                padding-left: 9px;
+
+                table > tbody > tr > td
+                {
+                    text-align: left;
+                }
+            }
+
+            &.fm-thumb-header
+            {
+                padding-top: 11px;
+                text-align: center;
+            }
+
+            .dxichSys
+            {
+                background-image: url("../../Content/Icons/documents/check.svg") !important;
+                visibility: hidden;
+                opacity: 0.5;
+            }
+        }
+
+        td.fm-header:hover
+        {
+            .dxichSys
+            {
+                visibility: visible !important;
+            }
+        }
+
+        .fm-item
+        {
+            color: $fontCaptionColor;
+
+            td.dxgv
+            {
+                border-width: 0 !important;
+                border-bottom-width: 1px !important;
+            }
+
+            .fm-check-col
+            {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .dxichSys
+            {
+                opacity: 0.5;
+                visibility: hidden;
+            }
+
+            &.fm-item-hovered,
+            &.fm-item-sel-act,
+            &.fm-item-sel-inact,
+            &.fm-item-focused
+            {
+                .dxichSys
+                {
+                    visibility: visible;
+                }
+            }
+
+            &.fm-item-sel-act,
+            &.fm-item-sel-inact,
+            &.fm-item-focused
+            {
+                .dxichSys
+                {
+                    opacity: 1;
+                }
+            }
+
+            &.fm-item-sel-act,
+            &.fm-item-sel-inact
+            {
+                background-color: $focusedRowColor;
+            }
+
+            &.fm-item-focused
+            {
+                color: $fontCaptionColor;
+                background-color: $focusedRowColor1;
+            }
+        }
+    }
+
+    .dxfm-filterViewImageCell
+    {
+        text-align: center;
+
+        img
+        {
+            width: 24px !important;
+            height: 24px !important;
+        }
+    }
+
+    .fm-location {
+        display: none;
+    }
+    &.filtered {
+        .dxfm-fileNameCell{
+            padding-top: 7px;
+        }
+        .fm-location {
+            font-size: 10px;
+            opacity: 0.5;
+            display: block;
+        }
+    }
+}
+
+.mobile-view .file-manager
+{
+    .fm-toolbar
+    {
+        .fm-tb-item
+        {
+            img
+            {
+                width: 0;
+                height: 0;
+                padding: 11px;
+            }
+
+            &.fm-create-btn img
+            {
+                background-image: url("../../Content/Icons/documents/new.svg");
+                margin: 2px;
+            }
+            &.fm-rename-btn img
+            {
+                background-image: url("../../Content/Icons/documents/rename.svg");
+                padding: 13px;
+            }
+            &.fm-move-btn img
+            {
+                background-image: url("../../Content/Icons/documents/move.svg");
+                padding: 13px;
+            }
+            &.fm-copy-btn img
+            {
+                background-image: url("../../Content/Icons/documents/copy.svg");
+                padding: 13px;
+            }
+            &.fm-delete-btn img
+            {
+                background-image: url("../../Content/Icons/documents/delete.svg");
+                padding: 13px;
+            }
+            &.fm-download-btn img
+            {
+                background-image: url("../../Content/Icons/documents/download.svg");
+                margin: 2px;
+            }
+            &.fm-upload-btn img
+            {
+                background-image: url("../../Content/Icons/documents/upload.svg");
+                margin: 2px;
+            }
+        }
+        
+        .dxm-popup .fm-tb-item img
+        {
+            width: 16px;
+            height: 16px;
+            padding: 0;
+        }
+    }
+}
+
+.file-manager {
+    tr.dxgvArm {
+        td:nth-child(1) { /* select checkbox */
+            width: 46px !important;
+        }
+        td:nth-child(2) { /* thumbnail */
+            width: 32px !important;
+        }
+        td:nth-child(3) { /* name */
+            @media (min-width: 1201px) {
+                width: 600px !important;
+            }
+            @media (min-width: 961px) and (max-width: 1200px) {
+                width: 95% !important;
+            }
+        }
+        td:nth-child(4) { /* modified */
+            width: 160px !important;
+            @media (min-width: 1px) and (max-width: 1200px) {
+                width: 120px !important;
+            }
+            @media (max-width: 420px) {
+                width: 0px !important;
+            }
+        }
+        td:nth-child(5) { /* size */
+            width: 80px !important;
+            @media (max-width: 600px) {
+                width: 0px !important;
+            }
+        }
+        td:nth-child(6) { /* empty column */
+            @media (min-width: 961px) and (max-width: 1200px) {
+                width: 5% !important;
+            }
+            @media (max-width: 960px) {
+                width: 0 !important;
+            }
+        }
+    }
+}
+
+.touch-ui .file-manager .fm-item-list
+{
+     td.fm-header .dxichSys,
+     .fm-item .dxichSys
+     {
+         visibility: visible;
+     }
+}
+
+@media (min-width: $minDesktopLayoutWidth)
+{
+    .app-content-wrapper
+    {
+        padding-top: 0;
+        margin-top: 0;
+    }
+}

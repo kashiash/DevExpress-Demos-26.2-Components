@@ -1,0 +1,20 @@
+Imports System
+Imports System.IO
+Imports DevExpress.Web.Demos
+Imports System.Web.UI.WebControls
+
+Namespace DevExpress.Web.Demos
+    Partial Public Class RichEditDemoFindAndReplace
+        Inherits OfficeDemoPage
+
+        Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs)
+            If Not IsPostBack Then
+                DemoRichEdit.Open(Path.Combine(DirectoryManagmentUtils.CurrentDataDirectory, "TextWithImages.rtf"))
+            End If
+        End Sub
+        Protected Sub Page_Init(ByVal sender As Object, ByVal e As EventArgs)
+            RichEditDemoUtils.HideFileTab(DemoRichEdit)
+            DemoHelper.Instance.ControlAreaMaxWidth = Unit.Percentage(100)
+        End Sub
+    End Class
+End Namespace

@@ -1,0 +1,44 @@
+﻿@page "/AI/Chat/AGUIIntegration"
+
+@using BlazorDemo.Pages.AI.Chat.AGUIWeatherComponents
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.Blazor.Internal
+
+<DemoPageSectionComponent Id="AIChat-AGUI-AGUIIntegration"
+                          ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <div class="chat-demo-container">
+            <DxAIChat ShowHeader="true"
+                      HeaderText="AG-UI Weather Agent"
+                      ChatResponseProviderServiceKey="@ChatClientKeys.AGUIWeather"
+                      CssClass="demo-chat"
+                      ResponseContentFormat="ResponseContentFormat.PlainText"
+                      SizeMode="Params.SizeMode"
+                      UseStreaming="false">
+                <EmptyMessageAreaTemplate>
+                    <div class="demo-chat-ui-description">
+                        <DxImage CssClass="demo-chat-ui-icon" IconUrl="@Icons.Sun.PaletteNeutral"/>
+                        <div class="demo-chat-ui-title">Ask about the weather in any city</div>
+                    </div>
+                </EmptyMessageAreaTemplate>
+                <PromptSuggestions>
+                    <DxAIChatPromptSuggestion Title="Weather in London"
+                                              Text="Check the weather in the UK capital"
+                                              PromptMessage="What's the weather in London?"
+                                              SendOnClick="true"/>
+                    <DxAIChatPromptSuggestion Title="Weather in Tokyo"
+                                              Text="Check the weather in Japan's capital"
+                                              PromptMessage="How's the weather looking in Tokyo?"
+                                              SendOnClick="true"/>
+                    <DxAIChatPromptSuggestion Title="Weather in New York"
+                                              Text="Check the weather in New York (the Big Apple)"
+                                              PromptMessage="Tell me about the weather in New York."
+                                              SendOnClick="true"/>
+                </PromptSuggestions>
+                <MessageContentTemplate>
+                    <MessageContentTemplate Message="@context"/>
+                </MessageContentTemplate>
+            </DxAIChat>
+        </div>
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

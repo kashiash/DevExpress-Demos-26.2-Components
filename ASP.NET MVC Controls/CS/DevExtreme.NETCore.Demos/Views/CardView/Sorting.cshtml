@@ -1,0 +1,37 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.CardView.Sorting.House>
+@(Html.DevExtreme().CardView()
+        .ID("cardView")
+        .DataSource(Model, "ID")
+        .CardsPerRow(Mode.Auto)
+        .CardMinWidth(350)
+        .WordWrapEnabled(true)
+        .CardCover(cc => {
+            cc
+                .ImageExpr(new JS("cardCoverImageExpr"))
+                .AltExpr(new JS("cardCoverAltExpr"));
+        })
+        .Columns(c =>
+        {
+            c.Add().DataField("Address");
+            c.Add()
+                .DataField("Price")
+                .Format(Format.Currency)
+                .SortOrder(SortOrder.Asc);
+            c.Add().DataField("HouseSize");
+            c.Add().DataField("Baths");
+            c.Add()
+                .DataField("Beds")
+                .SortOrder(SortOrder.Desc);
+        })
+        .Sorting(s => s.Mode(GridSortingMode.Multiple))
+)
+
+<script>
+    function cardCoverImageExpr({ ID }) {
+        return `@Url.Content("~/images/houses/")/${ ID }.jpg`;
+    }
+
+    function cardCoverAltExpr({ ID }) {
+        return 'Photo of the house';
+    }
+</script>

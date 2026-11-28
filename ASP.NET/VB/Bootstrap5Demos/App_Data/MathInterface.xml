@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<MathInterface>
+  <Panel TabText="Tools">
+    <Group Text="Graph">
+      <Item Text="X-Y Plot">
+      </Item>
+      <Item Text="Polar Plot">
+      </Item>
+      <Item Text="3D Plot">
+      </Item>
+      <Item Text="Gridlines" ItemType="CheckBox">
+      </Item>
+      <Item Text="Numbered" ItemType="CheckBox">
+      </Item>
+      <Item Text="Auto Scale" ItemType="CheckBox">
+      </Item>
+    </Group>
+    <Group Text="View">
+      <Item Text="Zoom in" ItemType="DropDownButton" Icon="fa fa-search-plus">
+      </Item>
+      <Item Text="Zoom out" ItemType="DropDownButton" Icon="fa fa-search-minus">
+      </Item>
+      <Item Text="Full Screen" ItemType="DropDownToggleButton" Icon="fa fa-arrows-alt">
+      </Item>
+    </Group>
+    <Group Text="Code">
+      <Item Text="Analyze" Size="Large" Icon="fa fa-code">
+      </Item>                   
+      <Item Text="Run" Size="Large" Icon="fa fa-caret-right">
+      </Item>                   
+      <Item Text="Clear" Size="Large" Icon="fa fa-broom">
+      </Item>
+    </Group>
+  </Panel>
+  <Panel TabText="Models" Category="Custom" CategoryCssClass="bg-info text-white">
+    <Group Text="Blocks">
+      <Item Text="Discrete" ItemType="DropDownButton" Icon="fa fa-chart-bar">
+        <SubItem Text="Difference" ItemType="DropDownButton">
+        </SubItem>
+        <SubItem Text="Discrete Derivative" ItemType="DropDownButton">
+        </SubItem>
+        <SubItem Text="Integere Delay" ItemType="DropDownButton">
+        </SubItem>
+        <SubItem Text="Discrete Filter" ItemType="DropDownButton">
+        </SubItem>
+        <SubItem Text="First-Order Hold" ItemType="DropDownButton">
+        </SubItem>
+        <SubItem Text="Zero-Order Hold" ItemType="DropDownButton">
+        </SubItem>
+      </Item>
+      <Item Text="Continuous" ItemType="DropDownButton" Icon="fa fa-chart-line">
+        <SubItem Text="Integrator" ItemType="DropDownButton">
+        </SubItem>
+        <SubItem Text="Derivative" ItemType="DropDownButton">
+        </SubItem>
+        <SubItem Text="State-Space" ItemType="DropDownButton">
+        </SubItem>
+        <SubItem Text="Transfer Fcn" ItemType="DropDownButton">
+        </SubItem>
+      </Item>
+      <Item Text="Search by name: " ItemType="TextBox">
+      </Item>
+    </Group>
+    <Group Text="Edit">
+      <Item Text="Cut" Icon="fa fa-cut">
+      </Item>
+      <Item Text="Copy" Icon="fa fa-copy">
+      </Item>
+      <Item Text="Paste" Icon="fa fa-paste">
+      </Item>
+      <Item Text="Undo" Icon="fa fa-undo">
+      </Item>
+      <Item Text="Redo" Icon="fa fa-redo">
+      </Item>
+    </Group>
+    <Group Text="View">
+      <Item Text="Fullscreen" ItemType="CheckBox">
+      </Item>
+      <Item Text="Large items" ItemType="CheckBox">
+      </Item>
+      <SubItem Text="Color" ItemType="ColorButton" Size="Large" Icon="fa fa-palette">
+      </SubItem>
+    </Group>
+  </Panel>
+</MathInterface>

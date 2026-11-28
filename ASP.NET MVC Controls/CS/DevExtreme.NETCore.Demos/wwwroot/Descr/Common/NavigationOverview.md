@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core Navigation UI components are a collection of jQuery-powered client-side components that provide navigation to an ASP.NET Core app. You can configure each component with Razor C\# syntax, and use them in MVC views and Razor Pages.
+<!--split-->

@@ -1,0 +1,327 @@
+@using DevExtreme.NETCore.Demos.Models
+@model IEnumerable<Vehicle>
+
+@section ExternalDependencies {
+    <script type="module">
+        import { AzureOpenAI } from "https://esm.sh/openai@4.73.1";
+        window.AzureOpenAI = AzureOpenAI;
+    </script>
+}
+
+<script>
+    const CLASS = {
+        categoryWrapper: 'category__wrapper',
+        promptEditor: 'prompt-editor',
+        chatSuggestions: 'dx-chat-suggestions',
+        responseEditor: 'response-editor',
+        outputInitialMessage: 'output-initial-message',
+        outputErrorMessage: 'output-error-message',
+    };
+</script>
+
+@(Html.DevExtreme().DataGrid<Vehicle>()
+    .ID("gridContainer")
+    .DataSource(Model, "ID")
+    .ShowBorders(true)
+    .Height(500)
+    .Paging(p => p.PageSize(10))
+    .Columns(columns => {
+        columns.Add()
+            .Type(GridCommandColumnType.DetailExpand)
+            .CellTemplate(@<text>
+                <div class="dx-icon-sparkle"></div>
+            </text>);
+
+        columns.Add()
+            .Caption("Model")
+            .CalculateCellValue("(data) => `${data.TrademarkName} ${data.Name}`");
+
+        columns.AddFor(m => m.Price)
+            .Alignment(HorizontalAlignment.Left)
+            .Format(Format.Currency);
+
+        columns.Add()
+            .Caption("Category")
+            .MinWidth(180)
+            .CellTemplate(@<text>
+                <div class="<%- CLASS.categoryWrapper %> category-<%- data.CategoryID %>__bg-color"><%- data.CategoryName %></div>
+            </text>);
+
+        columns.AddFor(m => m.Modification);
+
+        columns.AddFor(m => m.Horsepower);
+
+        columns.AddFor(m => m.BodyStyleName)
+            .Caption("Body Style");
+    })
+    .MasterDetail(md => {
+        md.Enabled(true);
+        md.Template(new TemplateName("aiAssistantDetail"));
+    })
+    .OnRowExpanding("gridRowExpanding")
+    .OnRowCollapsing("gridRowCollapsing")
+    .OnCellClick("gridCellClick")
+    .OnCellPrepared("gridCellPrepared")
+)
+
+@using (Html.DevExtreme().NamedTemplate("aiAssistantDetail")) {
+    <div class="input-container">
+        <div class="prompt-container">
+            @(Html.DevExtreme().TextBox()
+                .ID("promptEditor")
+                .Placeholder("Ask AI Assistant...")
+                .StylingMode(EditorStylingMode.Filled)
+                .ValueChangeEvent("input")
+                .ElementAttr("class", new JS("CLASS.promptEditor"))
+                .OnValueChanged("promptValueChanged")
+                .OnEnterKey("(e) => promptEnterKey(e, data)")
+            )
+            @(Html.DevExtreme().ButtonGroup()
+                .ID("suggestions")
+                .StylingMode(ButtonStylingMode.Outlined)
+                .SelectionMode(ButtonGroupSelectionMode.None)
+                .ElementAttr("class", new JS("CLASS.chatSuggestions"))
+                .Items(items => {
+                    items.Add()
+                        .Type(ButtonType.Default)
+                        .Text("✨ Summary")
+                        .Option("prompt", "Display general information about this vehicle and its features.");
+    
+                    items.Add()
+                        .Type(ButtonType.Default)
+                        .Text("⚡ Ideal Buyer")
+                        .Option("prompt", "Describe who this vehicle appeals to the most in a sentence.");
+    
+                    items.Add()
+                        .Type(ButtonType.Default)
+                        .Text("🏎️ Competitors")
+                        .Option("prompt", "List 2-3 models that directly compete with this vehicle.");
+                })
+                .OnItemClick("(e) => suggestionClick(e, data)")
+            )
+        </div>
+        <div class="submit-container">
+            @(Html.DevExtreme().Button()
+                .ID("submitButton")
+                .Icon("sparkle")
+                .Text("Submit")
+                .Type(ButtonType.Default)
+                .Disabled(true)
+                .OnClick("(e) => submitButtonClick(e, data)")
+            )
+        </div>
+    </div>
+    <div class="output-container">
+        @(Html.DevExtreme().LoadPanel()
+            .ID("loadPanel")
+            .Container(".output-container")
+            .Position(p => p.Of(".output-container"))
+            .ShowPane(false)
+            .Shading(true)
+            .Message("")
+            .Visible(false)
+        )
+        @(Html.DevExtreme().TextArea()
+            .ID("responseEditor")
+            .AutoResizeEnabled(true)
+            .Width("100%")
+            .MinHeight(new JS("getOutputAreaMinHeight()"))
+            .MaxHeight(new JS("getOutputAreaMaxHeight()"))
+            .ReadOnly(true)
+            .Disabled(true)
+            .StylingMode(EditorStylingMode.Outlined)
+            .HoverStateEnabled(false)
+            .FocusStateEnabled(false)
+            .ElementAttr("class", new JS("CLASS.responseEditor"))
+            .InputAttr("aria-label", "AI Response")
+        )
+        <div class="<%- CLASS.outputInitialMessage %>">AI Assistant is ready to answer your questions about this record.</div>
+    </div>
+}
+
+<script>
+    let aiService;
+    let activeAbortController = null;
+
+    const AzureOpenAIConfig = {
+        dangerouslyAllowBrowser: true,
+        deployment: "demo-mini",
+        apiVersion: "2024-02-01",
+        endpoint: "https://public-api.devexpress.com/demo-openai",
+        apiKey: "DEMO",
+    };
+
+    const SYSTEM_PROMPT = `
+        You are a helpful AI assistant that generates analysis for individual rows, based on a given user instruction and current row data.
+        Input: A user prompt that describes what should be generated.
+        A dataset in the format: { column1: value1, column2: value2, ...}.
+        Instructions: The output must be in plain text and should not exceed 2000 characters.
+        `;
+
+    async function getAIResponse(messages, signal) {
+        const params = {
+            messages,
+            model: AzureOpenAIConfig.deployment,
+            max_completion_tokens: 1000,
+            temperature: 0.7,
+        };
+
+        const response = await aiService.chat.completions.create(params, { signal });
+        const result = response.choices[0].message?.content;
+
+        return result ?? '';
+    }
+
+    function abortActiveRequest() {
+        activeAbortController?.abort();
+        activeAbortController = null;
+    }
+
+    function createErrorMessage() {
+        return $('<div>')
+            .addClass(CLASS.outputErrorMessage)
+            .append(
+                $('<span>').addClass('dx-icon-warning'),
+                'An unexpected error occurred. Please try again.',
+            );
+    }
+
+    function setMessage($newMessage) {
+        const $outputArea = $('.output-container');
+        $outputArea.find(`.${CLASS.outputInitialMessage}, .${CLASS.outputErrorMessage}`).remove();
+        if($newMessage) $outputArea.append($newMessage);
+    }
+
+    async function handleSubmit(event, rowData) {
+        const promptEditor = $("#promptEditor").dxTextBox("instance");
+        const userPrompt = promptEditor.option("value");
+        if(!userPrompt?.trim()) return;
+
+        const suggestions = $("#suggestions").dxButtonGroup("instance");
+        const submitButton = $("#submitButton").dxButton("instance");
+        const responseEditor = $("#responseEditor").dxTextArea("instance");
+        const loadPanel = $("#loadPanel").dxLoadPanel("instance");
+
+        function toggleLoadingState(isLoading) {
+            const responseText = responseEditor.option("value");
+            responseEditor.option("disabled", isLoading || !responseText);
+            promptEditor.option("disabled", isLoading);
+            suggestions.option("disabled", isLoading);
+            submitButton.option("disabled", isLoading);
+
+            if(isLoading) {
+                setMessage(null);
+                loadPanel.show();
+                event?.target?.blur();
+            } else {
+                loadPanel.hide();
+                event?.target?.focus();
+            }
+        }
+
+        const controller = new AbortController();
+        activeAbortController = controller;
+
+        const cellElement = promptEditor.element().closest("td.dx-master-detail-cell").get(0);
+        DevExpress.events.one(
+            cellElement,
+            "dxremove",
+            abortActiveRequest
+        );
+
+        toggleLoadingState(true);
+
+        try {
+            const messages = [
+                { role: "system", content: SYSTEM_PROMPT },
+                { role: "user", content: `User prompt: ${userPrompt}\nRow data: ${JSON.stringify(rowData)}` },
+            ];
+            const aiResponse = await getAIResponse(messages, controller.signal);
+
+            if(aiResponse === '') throw new Error('AI response is empty');
+            responseEditor.option("value", aiResponse);
+        } catch {
+            responseEditor.option("value", "");
+            setMessage(createErrorMessage());
+        } finally {
+            if(activeAbortController === controller) {
+                activeAbortController = null;
+            }
+            submitButton.option("text", "Resubmit");
+            toggleLoadingState(false);
+            DevExpress.events.off(
+                cellElement,
+                "dxremove",
+                abortActiveRequest
+            );
+        }
+    }
+
+    function promptValueChanged(e) {
+        $("#submitButton").dxButton("instance").option("disabled", !e.value?.trim());
+    }
+
+    function promptEnterKey(e, rowData) {
+        handleSubmit(e.event, rowData);
+    }
+
+    function suggestionClick(e, rowData) {
+        $("#promptEditor").dxTextBox("instance").option("value", e.itemData.prompt);
+        handleSubmit(e.event, rowData);
+    }
+
+    function submitButtonClick(e, rowData) {
+        handleSubmit(e.event, rowData);
+    }
+
+    function gridRowExpanding(e) {
+        e.component.collapseAll(-1);
+    }
+
+    function gridRowCollapsing(e) {
+        abortActiveRequest();
+    }
+
+    function gridCellClick(e) {
+        if (e.column.type === 'detailExpand' && e.rowType === 'data') {
+            if (e.row.isExpanded) {
+                e.component.collapseRow(e.key);
+            } else {
+                e.component.expandRow(e.key);
+            }
+        }
+    }
+
+    function gridCellPrepared(e) {
+        if (e.rowType === 'data' && e.column.type === 'detailExpand') {
+            const messageKey = e.row.isExpanded ? 'dxDataGrid-ariaCollapse' : 'dxDataGrid-ariaExpand';
+            e.cellElement.attr('aria-label', DevExpress.localization.formatMessage(messageKey));
+        }
+    }
+
+    function getTheme() {
+        const themeName = DevExpress.ui.themes.current();
+        return {
+            isCompact: themeName.endsWith('compact'),
+            isMaterial: themeName.startsWith('material'),
+            isGeneric: themeName.startsWith('generic'),
+        };
+    }
+
+    function getOutputAreaMinHeight() {
+        const { isCompact, isMaterial } = getTheme();
+        if (isMaterial) return isCompact ? 60 : 68;
+        return isCompact ? 42 : 56;
+    }
+
+    function getOutputAreaMaxHeight() {
+        const { isCompact, isMaterial, isGeneric } = getTheme();
+        if (isMaterial) return isCompact ? 200 : 244;
+        if (isGeneric) return isCompact ? 154 : 178;
+        return isCompact ? 154 : 196;
+    }
+
+    $(() => {
+        aiService = new AzureOpenAI(AzureOpenAIConfig);
+    });
+</script>

@@ -1,0 +1,41 @@
+﻿@(Html.DevExtreme().PieChart()
+    .ID("pie")
+    .Palette(VizPalette.Bright)
+    .Title("Olympic Medals in 2024")
+    .Legend(l => l
+        .Orientation(Orientation.Horizontal)
+        .ItemTextPosition(Position.Right)
+        .HorizontalAlignment(HorizontalAlignment.Center)
+        .VerticalAlignment(VerticalEdge.Bottom)
+        .ColumnCount(4)
+    )
+    .Export(e => e.Enabled(true))
+    .Series(s => s
+        .Add()
+        .ArgumentField("Country")
+        .ValueField("Medals")
+        .Label(l => l
+            .Visible(true)
+            .Font(f => f.Size(16))
+            .Connector(c => c
+                .Visible(true)
+                .Width(0.5)
+            )
+            .Position(PieChartLabelPosition.Columns)
+            .CustomizeText(@<text>
+                function(arg) {
+                    return arg.valueText + " (" + arg.percentText + ")";
+                }
+            </text>)
+        )
+    )
+    .DataSource(new[] {
+        new { Country = "USA", Medals = 126 },
+        new { Country = "Great Britain", Medals = 65 },
+        new { Country = "France", Medals = 64 },
+        new { Country = "Australia", Medals = 53 },
+        new { Country = "Japan", Medals = 45 },
+        new { Country = "Italy", Medals = 40 },
+        new { Country = "Germany", Medals = 33 }
+    })
+)

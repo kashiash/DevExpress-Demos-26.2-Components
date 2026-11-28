@@ -1,0 +1,39 @@
+The following open source libraries are used and included within these sample/demonstration projects:
+
+Parallax.js (MIT License)
+Copyright (c) 2016 PixelCog Inc.
+https://github.com/pixelcog/parallax.js/blob/master/LICENSE
+
+clipboard.js (MIT License)
+Copyright (C) 2017 Zeno Rocha
+https://zenorocha.mit-license.org/
+
+highlight.js (BSD License)
+Copyright (c) 2006, Ivan Sagalaev
+https://github.com/isagalaev/highlight.js/blob/master/LICENSE
+
+Malihu Custom Scrollbar Plugin (MIT License)
+Copyright (c) Manos Malihutsakis, http://manos.malihu.gr/
+https://github.com/malihu/malihu-custom-scrollbar-plugin/blob/master/LICENSE.txt
+
+Parallax.js (MIT License)
+Copyright (C) 2014 Matthew Wagerfield - @wagerfield
+https://github.com/wagerfield/parallax/blob/master/LICENSE
+
+jquery.qrcode.js (MIT License)
+Copyright (c) 2011 Jerome Etienne, http://jetienne.com
+https://github.com/jeromeetienne/jquery-qrcode/blob/master/MIT-LICENSE.txt
+
+URI.js (MIT License)
+Copyright (c) 2011 Rodney Rehm
+https://github.com/medialize/URI.js/blob/gh-pages/LICENSE.txt
+
+CodeMirror.js (MIT License)
+Copyright (C) 2017 by Marijn Haverbeke <marijnh@gmail.com> and others
+https://github.com/codemirror/CodeMirror/blob/master/LICENSE
+
+Popper.js (MIT License)
+Copyright (c) 2016 Federico Zivolo and contributors
+https://github.com/FezVrasta/popper.js/blob/master/LICENSE.md
+
+The open source libraries included in these sample/demonstration projects are done so pursuant to each individual open source library license and subject to the disclaimers and limitations on liability set forth in each open source library license.

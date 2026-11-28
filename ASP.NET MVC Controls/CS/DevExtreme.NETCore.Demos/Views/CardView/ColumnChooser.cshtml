@@ -1,0 +1,132 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.CardView.ColumnChooser.Employee>
+
+<div class="options">
+    <div class="caption">Options</div>
+    <div class="options-container">
+        <div class="option">
+            <span>Column Chooser Mode:</span>
+            @(Html.DevExtreme().SelectBox()
+                .ID("column-chooser-mode")
+                .DataSource(new object[] { "dragAndDrop", "select" })
+                .Value("select")
+                .InputAttr("aria-label", "Column Chooser Mode")
+                .OnValueChanged(@<text>
+                    function({ value }) {
+                        $('#card-view').dxCardView('instance').option('columnChooser.mode', value);
+                        $('#allow-select-all').dxCheckBox('instance').option('disabled', value !== 'select');
+                        $('#select-by-click').dxCheckBox('instance').option('disabled', value !== 'select');
+                    }
+                </text>)
+            )
+        </div>
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .ID("search-enabled")
+                .Text("Search Enabled")
+                .Value(true)
+                .OnValueChanged(@<text>
+                    function({ value }) {
+                        $('#card-view').dxCardView('instance').option('columnChooser.search.enabled', value);
+                    }
+                </text>)
+            )
+        </div>
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .ID("allow-select-all")
+                .Text("Allow Select All")
+                .Value(true)
+                .OnValueChanged(@<text>
+                    function({ value }) {
+                        $('#card-view').dxCardView('instance').option('columnChooser.selection.allowSelectAll', value);
+                    }
+                </text>)
+            )
+        </div>
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .ID("select-by-click")
+                .Text("Select By Click On Item")
+                .Value(true)
+                .OnValueChanged(@<text>
+                    function({ value }) {
+                        $('#card-view').dxCardView('instance').option('columnChooser.selection.selectByClick', value);
+                    }
+                </text>)
+            )
+        </div>
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .ID("allow-column-reordering")
+                .Text("Allow Column Reordering")
+                .Value(false)
+                .OnValueChanged(@<text>
+                    function({ value }) {
+                        $('#card-view').dxCardView('instance').option('allowColumnReordering', value);
+                    }
+                </text>)
+            )
+        </div>
+    </div>
+</div>
+@(Html.DevExtreme().CardView()
+    .ID("card-view")
+    .DataSource(Model, "ID")
+    .CardsPerRow(Mode.Auto)
+    .CardMinWidth(300)
+    .ColumnChooser(cc => {
+        cc
+            .Enabled(true)
+            .Mode(GridColumnChooserMode.Select)
+            .Height("340px")
+            .Search(s => s.Enabled(true))
+            .Selection(s => {
+                s
+                    .AllowSelectAll(true)
+                    .SelectByClick(true);
+            });
+    })
+    .SearchPanel(sp => sp.Visible(true))
+    .CardCover(cc => {
+        cc
+            .ImageExpr(new JS("cardCoverImageExpr"))
+            .AltExpr(new JS("cardCoverAltExpr"));
+    })
+    .Columns(c =>
+    {
+        c.Add()
+            .Caption("Full Name")
+            .CalculateFieldValue("calculateFullName")
+            .AllowHiding(false);
+        c.Add()
+            .DataField("Birth_Date")
+            .DataType(GridColumnDataType.Date);
+        c.Add()
+            .DataField("Hire_Date")
+            .DataType(GridColumnDataType.Date);
+        c.Add().DataField("Position");
+        c.Add().DataField("Department");
+        c.Add().DataField("State");
+        c.Add().DataField("City");
+        c.Add()
+            .DataField("Phone")
+            .AllowHiding(false);
+        c.Add()
+            .DataField("Email")
+            .Visible(false);
+    })
+)
+
+<script>
+    function cardCoverImageExpr({ First_Name, Last_Name }) {
+        return `@Url.Content("~/images/employees/new")/${First_Name} ${Last_Name}.jpg`;
+    }
+
+    function cardCoverAltExpr({ First_Name, Last_Name }) {
+        return `Photo of ${First_Name} ${Last_Name}`;
+    }
+
+    function calculateFullName(data) {
+        return `${data.First_Name} ${data.Last_Name}`;
+    }
+</script>

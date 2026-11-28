@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 26 26" style="enable-background:new 0 0 26 26;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#FFFFFF;}
+</style>
+<g>
+	<path class="st0" d="M13,0C5.8,0,0,5.8,0,13s5.8,13,13,13s13-5.8,13-13S20.2,0,13,0z M13,24C6.9,24,2,19.1,2,13S6.9,2,13,2
+		s11,4.9,11,11S19.1,24,13,24z"/>
+	<path class="st0" d="M14.5,9H12h-2l2-3l-2-1l-4,5l4,5l2-1l-2-3h2h2.5c1.9,0,3.5,1.6,3.5,3.5S16.4,18,14.5,18H12v2h2.5
+		c3,0,5.5-2.5,5.5-5.5S17.5,9,14.5,9z"/>
+</g>
+</svg>

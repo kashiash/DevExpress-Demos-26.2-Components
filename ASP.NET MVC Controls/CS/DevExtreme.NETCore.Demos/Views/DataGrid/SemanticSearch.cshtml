@@ -1,0 +1,84 @@
+﻿@using DevExtreme.NETCore.Demos.Models.DataGrid
+
+@(Html.DevExtreme().DataGrid<DictionaryItem>()
+    .ID("gridContainer")
+    .DataSource(d => d.Mvc()
+        .Controller("DataGridSemanticSearch")
+        .LoadAction("Get")
+        .Key("ID")
+        .LoadParams(new {
+            searchValue = new JS("getSearchValue"),
+            similarityFactor = new JS("getSimilarityFactor"),
+        })
+    )
+    .RemoteOperations(true)
+    .ShowBorders(true)
+    .Height(600)
+    .Scrolling(scrolling => scrolling.Mode(GridScrollingMode.Virtual))
+    .SearchPanel(searchPanel => searchPanel.Visible(true))
+    .OnEditorPreparing("onEditorPreparing")
+    .Columns(columns => {
+        columns.AddFor(m => m.ID).Width(50);
+        columns.AddFor(m => m.Name);
+        columns.AddFor(m => m.Description);
+    })
+    .Toolbar(toolbar => toolbar
+        .Items(items => {
+            items.Add()
+                .Location(ToolbarItemLocation.Before)
+                .Template(@<text>
+                    <div style="display: flex; align-items: center;">
+                        <span style="margin-right: 8px;">Similarity Factor:</span>
+                        @(Html.DevExtreme().NumberBox()
+                            .ID("similarityFactor")
+                            .InputAttr("aria-label", "Similarity Factor")
+                            .Value(0.31f)
+                            .Min(0)
+                            .Max(1)
+                            .Format("0.00")
+                            .Step(0.05f)
+                            .ShowSpinButtons(true)
+                            .OnValueChanged("onSimilarityFactorChanged")
+                        )
+                    </div>
+                </text>);
+
+            items.Add().Name("searchPanel");
+        })
+    )
+)
+
+<script>
+    let searchValue = "";
+
+    function onEditorPreparing(e) {
+        if (e.parentType === 'searchPanel') {
+            let searchTimeout;
+            e.editorOptions.onValueChanged = function(args) {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    searchValue = args.value;
+                    e.component.getDataSource().reload();
+                }, e.updateValueTimeout);
+
+            }
+            e.editorOptions.placeholder = 'Try: clothing';
+        }
+    }
+
+    function getSearchValue() {
+        return searchValue;
+    }
+
+    function getSimilarityFactor() {
+        const numberBox = $('#similarityFactor').dxNumberBox('instance');
+        return numberBox.option('value');
+    }
+
+    function onSimilarityFactorChanged(e) {
+        if (searchValue !== '') {
+            const grid = $('#gridContainer').dxDataGrid('instance');
+            grid.getDataSource().reload();
+        }
+    }
+</script>

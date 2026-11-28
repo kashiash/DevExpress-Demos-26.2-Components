@@ -1,0 +1,59 @@
+﻿@(Html.DevExtreme().Map()
+    .ID("map")
+    .Center("40.7061, -73.9969")
+    .Zoom(14)
+    .Height(400)
+    .Width("100%")
+    .Provider(GeoMapProvider.Azure)
+    .ApiKey(k => {
+        k.Azure("6N8zuPkBsnfwniNAJkldM3cUgm3lXg3y9gkIKy59benICnnepK4DJQQJ99AIACYeBjFllM6LAAAgAZMPGFXE");
+        k.Bing("Aq3LKP2BOmzWY47TZoT1YdieypN_rB6RY9FqBfx-MDCKjvvWBbT68R51xwbL-AqC");
+        k.Google("AIzaSyBIw1-l1otL9v1bY-OR4p9w21l1VLu9L2k");
+    })
+    .Type(GeoMapType.Roadmap)
+)
+
+<div class="options">
+    <div class="caption">Options</div>
+    <div class="option">
+        <span>Map Provider</span>
+        @(Html.DevExtreme().SelectBox()
+            .ID("choose-provider")
+            .InputAttr("aria-label", "Map Provider")
+            .DataSource(new[] {
+                new { key = GeoMapProvider.Azure, name = "Azure" },
+                new { key = GeoMapProvider.Google, name = "Google" },
+                new { key = GeoMapProvider.Bing, name = "Bing" }
+            })
+            .DisplayExpr("name")
+            .ValueExpr("key")
+            .Value(GeoMapProvider.Azure)
+            .OnValueChanged("selectBoxChooseProvider_onValueChanged")
+        )
+    </div>
+    <div class="option">
+        <span>Map Type</span>
+        @(Html.DevExtreme().SelectBox()
+            .ID("choose-type")
+            .InputAttr("aria-label", "Map Type")
+            .DataSource(new[] {
+                new { key = GeoMapType.Roadmap, name = "Road Map" },
+                new { key = GeoMapType.Satellite, name = "Satellite (Photographic) Map" },
+                new { key= GeoMapType.Hybrid, name= "Hybrid Map" }
+            })
+            .DisplayExpr("name")
+            .ValueExpr("key")
+            .Value(GeoMapType.Roadmap)
+            .OnValueChanged("selectBoxChooseType_onValueChanged")
+        )
+    </div>
+</div>
+
+<script>
+    function selectBoxChooseType_onValueChanged(data) {
+        $("#map").dxMap("instance").option("type", data.value);
+    }
+    function selectBoxChooseProvider_onValueChanged(data) {
+        $("#map").dxMap("instance").option("provider", data.value);
+    }
+</script>

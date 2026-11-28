@@ -1,0 +1,17 @@
+﻿@model ReportsDemoModel
+
+@section AdditionalResources {
+    <link rel="stylesheet" type="text/css" href="@this.GetUrlContentWithVersionSuffix("~/Content/RunDesignerButton.css")" />
+    <link rel="stylesheet" type="text/css" href="@this.GetUrlContentWithVersionSuffix("~/Content/ViewerSelector.css")" />
+}
+
+@section TopRightMenuRegion {
+    @Html.Partial("ReportControlToggleButtonPartial", Model)
+}
+
+@Html.DevExpress().WebDocumentViewer(settings =>
+{
+    settings.Name = "webDocumentViewer";
+    settings.ClientSideEvents.Init = "function(s, e) { s.previewModel.reportPreview.zoom = 0.65; s.previewModel.reportPreview.showMultipagePreview = true;}";
+}).Bind(Model.ReportID).GetHtml()
+

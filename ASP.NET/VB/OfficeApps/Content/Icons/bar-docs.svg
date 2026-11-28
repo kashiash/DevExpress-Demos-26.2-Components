@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 24 24" style="enable-background:new 0 0 24 24;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#999999;}
+</style>
+<g>
+	<path class="st0" d="M2,6v18h14V6H2z M14,20H4v-1h10V20z M14,18H4v-1h10V18z M14,16H4v-1h10V16z M14,14H4v-1h10V14z M14,12H4v-1h10
+		V12z M9,10H4V9h5V10z"/>
+	<polygon class="st0" points="8,0 8,2 20,2 20,18 22,18 22,0 	"/>
+	<polygon class="st0" points="5,3 5,5 17,5 17,21 19,21 19,20 19,18 19,3 	"/>
+</g>
+</svg>

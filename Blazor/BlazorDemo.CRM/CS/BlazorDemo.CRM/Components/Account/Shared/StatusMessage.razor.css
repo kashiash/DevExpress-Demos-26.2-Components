@@ -1,0 +1,19 @@
+.alert {
+    position: relative;
+    padding: .75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+}
+
+    .alert.alert-danger {
+        color: var(--dxds-color-content-danger);
+        background-color: var(--dxds-color-bg-danger-subtle);
+        border-color: var(--dxds-color-border-danger);
+    }
+
+    .alert.alert-success {
+        color: var(--dxds-color-content-success);
+        background-color: var(--dxds-color-bg-success-subtle);
+        border-color: var(--dxds-color-border-success);
+    }

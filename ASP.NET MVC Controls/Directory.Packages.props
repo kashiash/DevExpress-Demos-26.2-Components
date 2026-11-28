@@ -1,0 +1,41 @@
+<Project>
+  <PropertyGroup Condition="'$(DXDisableCentral)' != 'true'">
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NoWarn>NU1507;$(NoWarn)</NoWarn>
+    <WarningsNotAsErrors>CS0618;NU1901;NU1902;NU1903;NU1904;NU1604;NU1103;NU1510;DX1000;DX1001;DX1002;$(WarningsNotAsErrors)</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <!-- Common (.NET/.NET Framework) PackageReferences -->
+  <ItemGroup>
+    <PackageVersion Include="OpenAI" Version="2.12.0" />
+    <PackageVersion Include="BuildBundlerMinifier" Version="3.2.449" />
+    <PackageVersion Include="CommonMark.NET" Version="0.15.1" />
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="10.8.1" />
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="10.8.1" />
+  </ItemGroup>
+
+  <!-- .NET PackageReferences -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
+    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+  </ItemGroup>
+
+  <!-- .NET Framework PackageReferences -->
+  <ItemGroup Condition="'$(TargetFrameworkVersion)' == 'v4.7.2'">
+    <PackageVersion Include="EntityFramework" Version="6.5.1" />
+    <PackageVersion Include="jQuery" Version="3.7.1" />
+    <PackageVersion Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
+    <PackageVersion Include="Microsoft.AspNet.SignalR" Version="2.2.2" />
+    <PackageVersion Include="Microsoft.AspNet.SignalR.SqlServer" Version="2.4.0" />
+    <PackageVersion Include="Microsoft.AspNet.WebApi" Version="5.3.0" />
+    <PackageVersion Include="Microsoft.AspNet.WebApi.Cors" Version="5.3.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.9" />
+    <PackageVersion Include="Microsoft.Owin.Cors" Version="4.2.2" />
+    <PackageVersion Include="Microsoft.Owin.Host.SystemWeb" Version="4.2.2" />
+    <PackageVersion Include="Microsoft.Owin.Security" Version="4.2.2" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>

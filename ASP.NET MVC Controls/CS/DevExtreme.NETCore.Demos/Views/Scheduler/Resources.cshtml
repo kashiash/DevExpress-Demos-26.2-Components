@@ -1,0 +1,107 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.SchedulerResourcesViewModel
+@{
+    var resourcesList = new[] { "Assignee", "Room", "Priority" };
+}
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model.Appointments)
+    .TimeZone("America/Los_Angeles")
+    .Views(new[] { SchedulerViewType.WorkWeek })
+    .CurrentView(SchedulerViewType.WorkWeek)
+    .CurrentDate(new DateTime(2021, 4, 27))
+    .StartDayHour(9)
+    .EndDayHour(19)
+    .Resources(res => {
+        res.Add()
+            .FieldExpr("RoomId")
+            .ValueExpr("Id")
+            .ColorExpr("Color")
+            .Label("Room")
+            .Icon("conferenceroomoutline")
+            .DisplayExpr("Text")
+            .DataSource(Model.Rooms);
+
+        res.Add()
+            .FieldExpr("PriorityId")
+            .ValueExpr("Id")
+            .ColorExpr("Color")
+            .Label("Priority")
+            .Icon("tags")
+            .DisplayExpr("Text")
+            .DataSource(Model.Priorities);
+
+        res.Add()
+            .FieldExpr("AssigneeId")
+            .ValueExpr("Id")
+            .ColorExpr("Color")
+            .Label("Assignee")
+            .Icon("user")
+            .DisplayExpr("Text")
+            .AllowMultiple(true)
+            .DataSource(Model.Assignees);
+    })
+    .Height(600)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .AllDayExpr("AllDay")
+    .RecurrenceRuleExpr("RecurrenceRule")
+    .RecurrenceExceptionExpr("RecurrenceException")
+    .Editing(editing => {
+        editing.Form(f => f.Items(items => {
+            items.AddGroup()
+                .Name("mainGroup")
+                .Items(mainItems => {
+                    mainItems.AddGroup().Name("subjectGroup");
+                    mainItems.AddGroup().Name("dateGroup");
+                    mainItems.AddGroup().Name("repeatGroup");
+                    mainItems.AddGroup()
+                        .Name("resourcesGroup")
+                        .Items(resourcesItems => {
+                            resourcesItems.AddGroup()
+                                .Name("RoomIdGroup")
+                                .ColCount(3)
+                                .ColCountByScreen(colCountByScreen => colCountByScreen.Xs(3))
+                                .Items(roomItems => {
+                                    roomItems.AddSimple().Name("RoomIdIcon");
+                                    roomItems.AddSimple().Name("RoomIdEditor");
+                                    roomItems.AddSimple().Name("PriorityIdEditor");
+                                });
+                            resourcesItems.AddGroup()
+                                .Name("AssigneeIdGroup")
+                                .Items(assigneeItems => {
+                                    assigneeItems.AddSimple().Name("AssigneeIdIcon");
+                                    assigneeItems.AddSimple().Name("AssigneeIdEditor");
+                                });
+                        });
+                    mainItems.AddGroup().Name("descriptionGroup");
+                });
+            items.AddGroup().Name("recurrenceGroup");
+        }));
+    })
+)
+
+<div class="options">
+    <div class="caption">Use colors of:</div>
+    <div class="option">
+        @(Html.DevExtreme().RadioGroup()
+            .Items(resourcesList)
+            .Value(resourcesList[0])
+            .Layout(Orientation.Horizontal)
+            .OnValueChanged("resources_valueChanged")
+        )
+    </div>
+</div>
+
+<script>
+    function resources_valueChanged(e) {
+        var scheduler = $("#scheduler").dxScheduler("instance"),
+            resources = scheduler.option("resources");
+
+        scheduler.option('resources', resources.map((resource) => ({
+            ...resource,
+            useColorAsDefault: resource.label === e.value,
+        })));
+    }
+</script>

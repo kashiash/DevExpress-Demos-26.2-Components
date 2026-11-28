@@ -1,0 +1,9 @@
+﻿.button-container {
+    padding-bottom: 16px;
+}
+.custom-popover .dx-popup-content {
+    white-space: nowrap;
+}
+.custom-content {
+    overflow: auto;
+}

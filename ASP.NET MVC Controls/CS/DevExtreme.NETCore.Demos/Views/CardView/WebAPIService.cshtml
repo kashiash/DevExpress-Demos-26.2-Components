@@ -1,0 +1,50 @@
+@(Html.DevExtreme().CardView<DevExtreme.NETCore.Demos.Models.TreeList.EmployeeTask>()
+        .ID("cardView")
+        .DataSource(ds => ds.Mvc()
+            .Controller("TreeListTasks")
+            .LoadAction("Tasks")
+            .UpdateAction("UpdateTask")
+            .InsertAction("InsertTask")
+            .DeleteAction("DeleteTask")
+            .Key("Task_ID")
+        )
+        .RemoteOperations(true)
+        .CardsPerRow(Mode.Auto)
+        .CardMinWidth(280)
+        .WordWrapEnabled(true)
+        .Columns(c => {
+            c.AddFor(m => m.Task_Subject)
+                .Caption("Subject")
+                .ValidationRules(
+                    vr => vr.AddRequired()
+                );
+            c.AddFor(m => m.Task_Start_Date).Caption("Start Date");
+            c.AddFor(m => m.Task_Due_Date).Caption("Due Date");
+            c.AddFor(m => m.Task_Priority).DataType(GridColumnDataType.String).Caption("Priority");
+            c.AddFor(m => m.Task_Status).Caption("Status");
+        })
+        .HeaderFilter(hf => hf.Visible(true))
+        .SearchPanel(s => s.Visible(true))
+        .Editing(e => {
+            e
+                .AllowAdding(true)
+                .AllowUpdating(true)
+                .AllowDeleting(true)
+                .Popup(p => p
+                    .Width(700)
+                    .Height(400)
+                )
+                .Form(f => f.Items(items => {
+                    items.AddSimpleFor(m => m.Task_Subject);
+                    items.AddSimpleFor(m => m.Task_Start_Date);
+                    items.AddSimpleFor(m => m.Task_Due_Date);
+                    items
+                        .AddSimpleFor(m => m.Task_Priority)
+                        .Editor(editor => editor
+                            .SelectBox()
+                            .DataSource(new [] {"Low", "Normal", "High", "Urgent"})
+                        );
+                    items.AddSimple().DataField("Task_Status");
+                }));
+        })
+)

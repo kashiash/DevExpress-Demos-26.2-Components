@@ -1,0 +1,1 @@
+﻿<%@ Application Codebehind="Global.asax.vb" Inherits="DevExpress.Web.Demos.Global" Language="vb" %>

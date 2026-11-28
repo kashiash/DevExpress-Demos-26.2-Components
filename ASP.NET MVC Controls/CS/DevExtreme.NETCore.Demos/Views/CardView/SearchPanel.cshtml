@@ -1,0 +1,31 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.CardView.SearchPanel.Task>
+@(Html.DevExtreme().CardView()
+        .ID("cardView")
+        .DataSource(Model)
+        .KeyExpr("Task_ID")
+        .CardsPerRow(Mode.Auto)
+        .CardMinWidth(310)
+        .WordWrapEnabled(true)
+        .Columns(c =>
+        {
+            c.Add()
+                .DataField("Task_Subject")
+                .Caption("Subject");
+            c.Add()
+                .DataField("Task_Start_Date")
+                .DataType(GridColumnDataType.Date)
+                .Caption("Start Date");
+            c.Add()
+                .DataField("Task_Due_Date")
+                .DataType(GridColumnDataType.Date)
+                .Caption("Due Date");
+            c.Add()
+                .DataField("Task_Priority")
+                .Caption("Priority");
+            c.Add()
+                .DataField("Task_Status")
+                .Caption("Status");
+        })
+        .HeaderFilter(hf => hf.Visible(true))
+        .SearchPanel(sp => sp.Visible(true).Text("an"))
+)

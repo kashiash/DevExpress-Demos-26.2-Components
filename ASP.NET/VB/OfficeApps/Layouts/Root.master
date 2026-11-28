@@ -1,0 +1,42 @@
+﻿<%@ Master Language="vb" AutoEventWireup="true" Inherits="DevExpress.Web.Demos.Layout_Root" Codebehind="Root.master.vb" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title></title>
+    <meta name="viewport" content="user-scalable=0, width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <asp:PlaceHolder runat="server" ID="styleSheetManagerPlaceHolder" />
+    <link id="RootStyles" runat="server" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="RootStylesPlaceholder" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <asp:ContentPlaceHolder ID="RootScriptsPlaceHolder" runat="server">
+    </asp:ContentPlaceHolder>
+    <asp:PlaceHolder runat="server" ID="scriptManagerPlaceHolder" />
+    <form id="RootForm" runat="server">
+        <dx:ASPxGlobalEvents runat="server">
+            <ClientSideEvents ControlsInitialized="onControlsInitialized" />
+        </dx:ASPxGlobalEvents>
+        <dx:ASPxPanel runat="server" ID="RootTopPanel" ClientInstanceName="rootTopPanel" FixedPosition="WindowTop"
+            FixedPositionOverlap="true" CssClass="app-header-toolbar">
+            <PanelCollection>
+                <dx:PanelContent runat="server" SupportsDisabledAttribute="True">
+                    <div class="left">
+                        <asp:ContentPlaceHolder runat="server" ID="RootHeaderLeftContentPlaceHolder"></asp:ContentPlaceHolder>
+                    </div>
+                    <div class="right">
+                        <asp:ContentPlaceHolder runat="server" ID="RootHeaderRightContentPlaceHolder"></asp:ContentPlaceHolder>
+                    </div>
+                    <div class="title">
+                        <asp:ContentPlaceHolder runat="server" ID="RootHeaderTitlePlaceHolder"></asp:ContentPlaceHolder>
+                    </div>
+                </dx:PanelContent>
+            </PanelCollection>
+        </dx:ASPxPanel>
+        <div class="app-content">
+            <asp:ContentPlaceHolder ID="RootContentPlaceholder" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,2257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C94A41DA-ED9D-425F-A919-F167A538DC49}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace>
+    </RootNamespace>
+    <AssemblyName>Bootstrap5Demos</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Entity">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.ApplicationServices">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.EnterpriseServices">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.DataAccess.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.DataVisualization.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Drawing.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Office.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Drawing">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Export">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Sparkline.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.SpellChecker.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Spreadsheet.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.TreeMap.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxRichEdit.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxScheduler.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxSpellChecker.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxSpreadsheet.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.Bootstrap.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2.Web">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2.Web">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2.Web.WebForms">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core.Desktop">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core.Reporting">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.XtraTreeMap.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <ProjectReference Include="..\..\CS\Web.DemoData\Web.DemoData.csproj">
+      <Project>{B681C0F5-978D-45A0-A3B5-6D3860FD749D}</Project>
+      <Name>Web.DemoData</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Web" />
+    <Import Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\Data.mdf" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\TXT\Example.txt" />
+    <Content Include="App_Data\Expenses.xml" />
+    <Content Include="App_Data\HelpNav.xml" />
+    <Content Include="App_Data\Homes.xml" />
+    <Content Include="App_Data\LargeDatabase.mdf" />
+    <Content Include="App_Data\MathInterface.xml" />
+    <Content Include="App_Data\news.xml" />
+    <Content Include="App_Data\Platforms.xml" />
+    <Content Include="App_Data\resource_1.jpg" />
+    <Content Include="App_Data\resource_2.jpg" />
+    <Content Include="App_Data\resource_3.jpg" />
+    <Content Include="App_Data\resource_4.jpg" />
+    <Content Include="App_Data\resource_5.jpg" />
+    <Content Include="App_Data\resource_6.jpg" />
+    <Content Include="App_Data\ToolbarItems.xml" />
+    <Content Include="App_Data\xcrm.xml" />
+    <Content Include="CardView\Adaptivity.aspx" />
+    <Content Include="CardView\Adaptivity_AdaptiveCardLayout.ascx" />
+    <Content Include="CardView\Adaptivity_AdaptiveCardsLayout.ascx" />
+    <Content Include="CardView\Adaptivity_AdaptiveEditCardLayout.ascx" />
+    <Content Include="CardView\ColumnTypes.aspx" />
+    <Content Include="CardView\ConditionalFormatting.aspx" />
+    <Content Include="CardView\Default.aspx" />
+    <Content Include="CardView\Editing.aspx" />
+    <Content Include="CardView\Export.aspx" />
+    <Content Include="CardView\FilteringAndSorting.aspx" />
+    <Content Include="CardView\LargeDataBase.aspx" />
+    <Content Include="CardView\ScrollingAndPaging.aspx" />
+    <Content Include="CardView\Selection.aspx" />
+    <Content Include="CardView\Summary.aspx" />
+    <Content Include="CardView\Templates.aspx" />
+    <Content Include="CardView\ToolBar.aspx" />
+    <Content Include="Charts\AreaSeries.aspx" />
+    <Content Include="Charts\AxisFeatures.aspx" />
+    <Content Include="Charts\BarSeries.aspx" />
+    <Content Include="Charts\ClientSideEvents.aspx" />
+    <Content Include="Charts\Customization.aspx" />
+    <Content Include="Charts\DataBinding.aspx" />
+    <Content Include="Charts\Default.aspx" />
+    <Content Include="Charts\Export.aspx" />
+    <Content Include="Charts\FinancialSeries.aspx" />
+    <Content Include="Charts\LineSeries.aspx" />
+    <Content Include="Charts\PieSeries.aspx" />
+    <Content Include="Charts\PolarRadarCharts.aspx" />
+    <Content Include="Charts\RangeSeries.aspx" />
+    <Content Include="Charts\Selection.aspx" />
+    <Content Include="Content\160x30.svg" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\cerulean\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\cosmo\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\cyborg\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\darkly\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\flatly\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\journal\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\litera\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\lumen\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\lux\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\materia\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\minty\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\morph\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\pulse\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\quartz\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\sandstone\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\simplex\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\sketchy\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\slate\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\solar\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\spacelab\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\superhero\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\united\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\vapor\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\yeti\bootstrap.min.css" />
+    <Content Include="Content\bootswatch\zephyr\bootstrap.min.css" />
+    <Content Include="Content\bundle.*" Exclude="@(Content)" />
+    <Content Include="Content\common.css" />
+    <Content Include="Content\controls.css" />
+    <Content Include="Content\CustomAppointments\CustomBizTrip.png" />
+    <Content Include="Content\CustomAppointments\CustomException.png" />
+    <Content Include="Content\CustomAppointments\CustomHoliday.png" />
+    <Content Include="Content\CustomAppointments\CustomReccurence.png" />
+    <Content Include="Content\CustomAppointments\Warning.png" />
+    <Content Include="Content\demo-icons.css" />
+    <Content Include="Content\demo-viewer.css" />
+    <Content Include="Content\demos.css" />
+    <Content Include="Content\dx\blazing-berry\bootstrap.min.css" />
+    <Content Include="Content\dx\blazing-dark\bootstrap.min.css" />
+    <Content Include="Content\dx\office-white\bootstrap.min.css" />
+    <Content Include="Content\dx\purple\bootstrap.min.css" />
+    <Content Include="Content\FileManager\Documents\Images\Boy smiling and wearing headphones against a light gray background.jpg" />
+    <Content Include="Content\FileManager\Documents\Images\DevExpress.png" />
+    <Content Include="Content\FileManager\Documents\Images\Girl listening to music.jpg" />
+    <Content Include="Content\FileManager\Documents\Images\Portrait of young woman playing the guitar.jpg" />
+    <Content Include="Content\FileManager\Files\Description.txt" />
+    <Content Include="Content\FileManager\Files\Documents\About.xml" />
+    <Content Include="Content\FileManager\Files\Documents\Projects\Test project\ToDoList.txt" />
+    <Content Include="Content\FileManager\Files\Documents\Projects\Xml list\XMLFile.xml" />
+    <Content Include="Content\FileManager\Files\Documents\ToDo.txt" />
+    <Content Include="Content\FileManager\Files\Images\Employees\AndrewFuller.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\AnneDodsworth.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\HannaMoos.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\JanetLeverling.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\LauraCallahan.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\MargaretPeacock.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\MichaelSuyama.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\NancyDavolio.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\RobertKing.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\StevenBuchanan.jpg" />
+    <Content Include="Content\FileManager\Files\Images\Employees\ThomasHardy.jpg" />
+    <Content Include="Content\FileManager\Files\Images\logo.png" />
+    <Content Include="Content\FileManager\Files\Music\About.xml" />
+    <Content Include="Content\FileManager\Files\Music\Dean Martin - Sway.mp3" />
+    <Content Include="Content\FileManager\Files\Music\Frank Sinatra - Jingle Bells.mp3" />
+    <Content Include="Content\FileManager\Files\Music\Frank Sinatra - Let it snow.mp3" />
+    <Content Include="Content\FileManager\Files\Music\Frank Sinatra - Moon river.mp3" />
+    <Content Include="Content\FileManager\Files\Music\George Gershwin - Lady, Be Good.mp3" />
+    <Content Include="Content\FileManager\Files\Music\Joe Cocker - You Are So Beautiful.mp3" />
+    <Content Include="Content\FileManager\Files\Music\Joe Dassin - Guantanamera.mp3" />
+    <Content Include="Content\FileManager\Files\Music\Unknown Artist - Unknown Song.mp3" />
+    <Content Include="Content\FileManager\Files\System\Employees.txt" />
+    <Content Include="Content\FileManager\Files\System\PasswordList.txt" />
+    <Content Include="Content\FileManager\Files\Video\Christmas 2008.avi" />
+    <Content Include="Content\FileManager\Files\Video\New Year 2009.avi" />
+    <Content Include="Content\fontawesome.css" />
+    <Content Include="Content\header.jpg" />
+    <Content Include="Content\highlightjs.default.css" />
+    <Content Include="Content\iframe-document.css" />
+    <Content Include="Content\iframe-viewer.css" />
+    <Content Include="Content\jquery.mCustomScrollbar.min.css" />
+    <Content Include="Content\landing-b.png" />
+    <Content Include="Content\landing-bg.jpg" />
+    <Content Include="Content\landing-control-cardview.png" />
+    <Content Include="Content\landing-control-charts.png" />
+    <Content Include="Content\landing-control-editors.png" />
+    <Content Include="Content\landing-control-filemanager.png" />
+    <Content Include="Content\landing-control-grid.png" />
+    <Content Include="Content\landing-control-layout.png" />
+    <Content Include="Content\landing-control-nav.png" />
+    <Content Include="Content\landing-control-richedit.png" />
+    <Content Include="Content\landing-control-scheduler.png" />
+    <Content Include="Content\landing-control-spreadsheet.png" />
+    <Content Include="Content\landing-shapes.png" />
+    <Content Include="Content\landing-tablet.png" />
+    <Content Include="Content\landing.css" />
+    <Content Include="Content\lint.css" />
+    <Content Include="Content\logo.png" />
+    <Content Include="Content\mCSB_buttons.png" />
+    <Content Include="Content\pages.css" />
+    <Content Include="Content\qrcode-scan.svg" />
+    <Content Include="Content\themes.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="Editors\BinaryImage.aspx" />
+    <Content Include="Editors\Button.aspx" />
+    <Content Include="Editors\ButtonEdit.aspx" />
+    <Content Include="Editors\Calendar.aspx" />
+    <Content Include="Editors\CheckBox.aspx" />
+    <Content Include="Editors\CheckBoxList.aspx" />
+    <Content Include="Editors\ColorEdit.aspx" />
+    <Content Include="Editors\ComboBox.aspx" />
+    <Content Include="Editors\ComboBox_Adaptivity.ascx" />
+    <Content Include="Editors\DateEdit.aspx" />
+    <Content Include="Editors\DateEdit_Adaptivity.ascx" />
+    <Content Include="Editors\DateEdit_ScrollPicker.ascx" />
+    <Content Include="Editors\Default.aspx" />
+    <Content Include="Editors\ListBox.aspx" />
+    <Content Include="Editors\LoginForm.ascx" />
+    <Content Include="Editors\Memo.aspx" />
+    <Content Include="Editors\ProgressBar.aspx" />
+    <Content Include="Editors\RadioButton.aspx" />
+    <Content Include="Editors\RadioButtonList.aspx" />
+    <Content Include="Editors\RegisterForm.ascx" />
+    <Content Include="Editors\SpinEdit.aspx" />
+    <Content Include="Editors\TagBox.aspx" />
+    <Content Include="Editors\TextBox.aspx" />
+    <Content Include="Editors\TimeEdit.aspx" />
+    <Content Include="Editors\UploadControl.aspx" />
+    <Content Include="Editors\Validation.aspx" />
+    <Content Include="FileManager\AccessControl.aspx" />
+    <Content Include="FileManager\Adaptivity.aspx" />
+    <Content Include="FileManager\Adaptivity_ResponsiveLayout.ascx" />
+    <Content Include="FileManager\Customization.aspx" />
+    <Content Include="FileManager\Default.aspx" />
+    <Content Include="FileManager\FileSystemProviders.aspx" />
+    <Content Include="FileManager\ViewModes.aspx" />
+    <Content Include="fonts\demo-icons\demo-icons.svg" />
+    <Content Include="fonts\demo-icons\svg\1ic.svg" />
+    <Content Include="fonts\demo-icons\svg\2ic.svg" />
+    <Content Include="fonts\demo-icons\svg\3ic.svg" />
+    <Content Include="fonts\demo-icons\svg\4ic.svg" />
+    <Content Include="fonts\demo-icons\svg\5ic.svg" />
+    <Content Include="fonts\demo-icons\svg\6ic.svg" />
+    <Content Include="fonts\demo-icons\svg\buy.svg" />
+    <Content Include="fonts\demo-icons\svg\Cancel.svg" />
+    <Content Include="fonts\demo-icons\svg\card.svg" />
+    <Content Include="fonts\demo-icons\svg\chart.svg" />
+    <Content Include="fonts\demo-icons\svg\coll.svg" />
+    <Content Include="fonts\demo-icons\svg\day_v.svg" />
+    <Content Include="fonts\demo-icons\svg\Delete.svg" />
+    <Content Include="fonts\demo-icons\svg\download.svg" />
+    <Content Include="fonts\demo-icons\svg\Edit.svg" />
+    <Content Include="fonts\demo-icons\svg\editors.svg" />
+    <Content Include="fonts\demo-icons\svg\exp.svg" />
+    <Content Include="fonts\demo-icons\svg\filemanager.svg" />
+    <Content Include="fonts\demo-icons\svg\form.svg" />
+    <Content Include="fonts\demo-icons\svg\gettingstarted.svg" />
+    <Content Include="fonts\demo-icons\svg\grid.svg" />
+    <Content Include="fonts\demo-icons\svg\link.svg" />
+    <Content Include="fonts\demo-icons\svg\Logo.svg" />
+    <Content Include="fonts\demo-icons\svg\menu.svg" />
+    <Content Include="fonts\demo-icons\svg\mo_v.svg" />
+    <Content Include="fonts\demo-icons\svg\nav.svg" />
+    <Content Include="fonts\demo-icons\svg\rangeselector.svg" />
+    <Content Include="fonts\demo-icons\svg\richedit.svg" />
+    <Content Include="fonts\demo-icons\svg\right_arr.svg" />
+    <Content Include="fonts\demo-icons\svg\Save.svg" />
+    <Content Include="fonts\demo-icons\svg\scheduler.svg" />
+    <Content Include="fonts\demo-icons\svg\search.svg" />
+    <Content Include="fonts\demo-icons\svg\settings.svg" />
+    <Content Include="fonts\demo-icons\svg\sparkline.svg" />
+    <Content Include="fonts\demo-icons\svg\spreadsheet.svg" />
+    <Content Include="fonts\demo-icons\svg\week_v.svg" />
+    <Content Include="fonts\demo-icons\svg\x.svg" />
+    <Content Include="fonts\demo-icons\_IconsTemplate.css" />
+    <Content Include="fonts\OpenSansCondensed\OpenSans-CondBold-webfont.svg" />
+    <Content Include="fonts\OpenSansCondensed\OpenSans-CondLight-webfont.svg" />
+    <Content Include="GettingStarted.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="GridView\Adaptivity.aspx" />
+    <Content Include="GridView\Adaptivity_AdaptiveEditFormLayout.ascx" />
+    <Content Include="GridView\Adaptivity_AdaptiveLayout.ascx" />
+    <Content Include="GridView\Adaptivity_AdaptiveLayoutWithAdaptiveFormLayout.ascx" />
+    <Content Include="GridView\Adaptivity_AdaptiveLayoutWithFormLayout.ascx" />
+    <Content Include="GridView\Adaptivity_CssAdaptivity.ascx" />
+    <Content Include="GridView\Adaptivity_ResponsiveLayout.ascx" />
+    <Content Include="GridView\BarsAndDialogs.aspx" />
+    <Content Include="GridView\ColumnCustomization.aspx" />
+    <Content Include="GridView\ColumnTypes.aspx" />
+    <Content Include="GridView\ConditionalFormatting.aspx" />
+    <Content Include="GridView\Default.aspx" />
+    <Content Include="GridView\Editing.aspx" />
+    <Content Include="GridView\Export.aspx" />
+    <Content Include="GridView\Filtering.aspx" />
+    <Content Include="GridView\LargeDataBase.aspx" />
+    <Content Include="GridView\MasterDetail.aspx" />
+    <Content Include="GridView\RowCustomization.aspx" />
+    <Content Include="GridView\ScrollingAndPaging.aspx" />
+    <Content Include="GridView\Selection.aspx" />
+    <Content Include="GridView\SortingAndGrouping.aspx" />
+    <Content Include="GridView\Summary.aspx" />
+    <Content Include="GridView\Templates.aspx" />
+    <Content Include="images\flags\california.gif" />
+    <Content Include="images\flags\florida.gif" />
+    <Content Include="images\flags\georgia.gif" />
+    <Content Include="images\flags\illinois.gif" />
+    <Content Include="images\flags\michigan.gif" />
+    <Content Include="images\flags\newyork.gif" />
+    <Content Include="images\flags\northcarolina.gif" />
+    <Content Include="images\flags\ohio.gif" />
+    <Content Include="images\flags\pennsylvania.gif" />
+    <Content Include="images\flags\texas.gif" />
+    <Content Include="images\getting-started\custom-appearance.png" />
+    <Content Include="images\getting-started\drop-control.gif" />
+    <Content Include="images\getting-started\icons-embedded.png" />
+    <Content Include="images\getting-started\icons-fontawesome.png" />
+    <Content Include="images\getting-started\icons-glyphicons.png" />
+    <Content Include="images\getting-started\new-project.gif" />
+    <Content Include="images\getting-started\update-project.png" />
+    <Content Include="images\persons\Andrew_Fuller.jpg" />
+    <Content Include="images\persons\Anne_Dodsworth.jpg" />
+    <Content Include="images\persons\Margaret_Peackop.jpg" />
+    <Content Include="images\persons\Nancy_Davolio.jpg" />
+    <Content Include="images\persons\Robert_King.jpg" />
+    <Content Include="images\RangeImage.png" />
+    <Content Include="Layout\CallbackPanel.aspx" />
+    <Content Include="Layout\Default.aspx" />
+    <Content Include="Layout\FormLayout.aspx" />
+    <Content Include="Layout\PageControl.aspx" />
+    <Content Include="Layout\Popup.aspx" />
+    <Content Include="Layout\Popup_AdaptiveMode.ascx" />
+    <Content Include="Navigation\Accordion.aspx" />
+    <Content Include="Navigation\Ribbon_Adaptivity.ascx" />
+    <Content Include="Navigation\Toolbar_AdaptivitySettings.ascx" />
+    <Content Include="Navigation\Default.aspx" />
+    <Content Include="Navigation\FloatingActionButton.aspx" />
+    <Content Include="Navigation\Menu.aspx" />
+    <Content Include="Navigation\Menu_NavBarMode.ascx" />
+    <Content Include="Navigation\Pager.aspx" />
+    <Content Include="Navigation\Ribbon.aspx" />
+    <Content Include="Navigation\Tabs.aspx" />
+    <Content Include="Navigation\Toolbar.aspx" />
+    <Content Include="Navigation\TreeView.aspx" />
+    <Content Include="NOTICE.txt" />
+    <Content Include="RangeSelector\ClientSideEvents.aspx" />
+    <Content Include="RangeSelector\Customization.aspx" />
+    <Content Include="RangeSelector\DataBinding.aspx" />
+    <Content Include="RangeSelector\Default.aspx" />
+    <Content Include="RangeSelector\Scale.aspx" />
+    <Content Include="RichEdit\AutoCorrection.aspx" />
+    <Content Include="RichEdit\BulletsAndNumbering.aspx" />
+    <Content Include="RichEdit\CharacterFormatting.aspx" />
+    <Content Include="RichEdit\ContextMenuCustomization.aspx" />
+    <Content Include="RichEdit\Default.aspx" />
+    <Content Include="RichEdit\DocumentProtection.aspx" />
+    <Content Include="RichEdit\DocumentRestrictions.aspx" />
+    <Content Include="RichEdit\DocumentVariables.aspx" />
+    <Content Include="RichEdit\ExportToPDF.aspx" />
+    <Content Include="RichEdit\ExternalRibbon.aspx" />
+    <Content Include="RichEdit\Fields.aspx" />
+    <Content Include="RichEdit\FloatingObjects.aspx" />
+    <Content Include="RichEdit\HeadersAndFooters.aspx" />
+    <Content Include="RichEdit\HyperlinksAndBookmarks.aspx" />
+    <Content Include="RichEdit\MailMerging.aspx" />
+    <Content Include="RichEdit\MailMergingViaDocumentServer.aspx" />
+    <Content Include="RichEdit\ParagraphFormatting.aspx" />
+    <Content Include="RichEdit\Sections.aspx" />
+    <Content Include="RichEdit\SpellChecking.aspx" />
+    <Content Include="RichEdit\Styles.aspx" />
+    <Content Include="RichEdit\TableOfContents.aspx" />
+    <Content Include="RichEdit\Tables.aspx" />
+    <Content Include="RichEdit\TextWithImages.aspx" />
+    <Content Include="Scheduler\Adaptivity.aspx" />
+    <Content Include="Scheduler\Adaptivity_AdaptiveLayout.ascx" />
+    <Content Include="Scheduler\ClientSideAPI.aspx" />
+    <Content Include="Scheduler\Customization.aspx" />
+    <Content Include="Scheduler\DataBinding.aspx" />
+    <Content Include="Scheduler\Default.aspx" />
+    <Content Include="Scheduler\Exporting.aspx" />
+    <Content Include="Scheduler\Grouping.aspx" />
+    <Content Include="Scheduler\Miscellaneous.aspx" />
+    <Content Include="Scheduler\Reporting.aspx" />
+    <Content Include="Scheduler\StandAloneControls.aspx" />
+    <Content Include="Scheduler\Templates.aspx" />
+    <Content Include="Scheduler\UserControls\HorizontalAlldayAreaAppointment.ascx" />
+    <Content Include="Scheduler\UserControls\HorizontalAppointment.ascx" />
+    <Content Include="Scheduler\UserControls\HorizontalSameDayAppointment.ascx" />
+    <Content Include="Scheduler\UserControls\ReportPreview.ascx" />
+    <Content Include="Scheduler\UserControls\ResourceHeader.ascx" />
+    <Content Include="Scheduler\UserControls\VerticalAppointment.ascx" />
+    <Content Include="Scheduler\ViewTypes.aspx" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\clipboard.min.js" />
+    <Content Include="Scripts\common.js" />
+    <Content Include="Scripts\editor.mjs" />
+    <Content Include="Scripts\highlight.min.js" />
+    <Content Include="Scripts\codemirror.bundle.min.js" />
+    <Content Include="Scripts\iframe-document.js" />
+    <Content Include="Scripts\jquery.mCustomScrollbar.concat.min.js" />
+    <Content Include="Scripts\jquery.min.js" />
+    <Content Include="Scripts\jquery.parallax.min.js" />
+    <Content Include="Scripts\jquery.qrcode.min.js" />
+    <Content Include="Scripts\landing.js" />
+    <Content Include="Scripts\pages.js" />
+    <Content Include="Scripts\search.js" />
+    <Content Include="Scripts\URI.js" />
+    <Content Include="Scripts\bundle.*" Exclude="@(Content)" />
+    <Content Include="Shared\CodeSampleEditor.ascx" />
+    <Content Include="Shared\CreateDatabaseControl.ascx" />
+    <Content Include="Shared\DefaultDataSources.ascx" />
+    <Content Include="Shared\DemoViewer.aspx" />
+    <Content Include="Shared\Error404.aspx" />
+    <Content Include="Shared\Error500.aspx" />
+    <Content Include="Shared\EventMonitor.ascx" />
+    <Content Include="Shared\FullScreenViewerQRCode.aspx" />
+    <Content Include="Shared\IFrameDocument.aspx" />
+    <Content Include="Shared\IFrameViewer.ascx" />
+    <Content Include="Shared\Search.ascx" />
+    <Content Include="Shared\SideBar.ascx" />
+    <Content Include="Shared\UploadedFilesContainer.ascx" />
+    <Content Include="Sparkline\ClientSideAPI.aspx" />
+    <Content Include="Sparkline\Customization.aspx" />
+    <Content Include="Sparkline\DataBinding.aspx" />
+    <Content Include="Sparkline\DataBindingJSONP.aspx" />
+    <Content Include="Sparkline\Default.aspx" />
+    <Content Include="Sparkline\Types.aspx" />
+    <Content Include="Spreadsheet\Charting.aspx" />
+    <Content Include="Spreadsheet\Comments.aspx" />
+    <Content Include="Spreadsheet\ContextMenuCustomization.aspx" />
+    <Content Include="Spreadsheet\CustomDataMerging.aspx" />
+    <Content Include="Spreadsheet\DataValidation.aspx" />
+    <Content Include="Spreadsheet\Default.aspx" />
+    <Content Include="Spreadsheet\ExternalRibbon.aspx" />
+    <Content Include="Spreadsheet\Formulas.aspx" />
+    <Content Include="Spreadsheet\Images.aspx" />
+    <Content Include="Spreadsheet\MailMerging.aspx" />
+    <Content Include="Spreadsheet\SortingAndAutoFilter.aspx" />
+    <Content Include="Spreadsheet\WorksheetDisplayArea.aspx" />
+    <Content Include="Spreadsheet\WorksheetFreezePanes.aspx" />
+    <Content Include="Spreadsheet\WorksheetPrinting.aspx" />
+    <Content Include="Spreadsheet\WorksheetProtection.aspx" />
+    <Content Include="Web.config" />
+    <Content Include="webfonts\fa-brands-400.svg" />
+    <Content Include="webfonts\fa-regular-400.svg" />
+    <Content Include="webfonts\fa-solid-900.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bundleconfig.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CardView\Adaptivity.aspx.designer.vb">
+      <DependentUpon>Adaptivity.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Adaptivity_AdaptiveCardLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_AdaptiveCardLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Adaptivity_AdaptiveCardsLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_AdaptiveCardsLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Adaptivity_AdaptiveEditCardLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_AdaptiveEditCardLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\ColumnTypes.aspx.designer.vb">
+      <DependentUpon>ColumnTypes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\ConditionalFormatting.aspx.designer.vb">
+      <DependentUpon>ConditionalFormatting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Editing.aspx.designer.vb">
+      <DependentUpon>Editing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Export.aspx.designer.vb">
+      <DependentUpon>Export.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\FilteringAndSorting.aspx.designer.vb">
+      <DependentUpon>FilteringAndSorting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\LargeDataBase.aspx.designer.vb">
+      <DependentUpon>LargeDataBase.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\ScrollingAndPaging.aspx.designer.vb">
+      <DependentUpon>ScrollingAndPaging.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Selection.aspx.designer.vb">
+      <DependentUpon>Selection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Summary.aspx.designer.vb">
+      <DependentUpon>Summary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CardView\ToolBar.aspx.designer.vb">
+      <DependentUpon>ToolBar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\AreaSeries.aspx.designer.vb">
+      <DependentUpon>AreaSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\AxisFeatures.aspx.designer.vb">
+      <DependentUpon>AxisFeatures.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\BarSeries.aspx.designer.vb">
+      <DependentUpon>BarSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\ClientSideEvents.aspx.designer.vb">
+      <DependentUpon>ClientSideEvents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\Customization.aspx.designer.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\Export.aspx.designer.vb">
+      <DependentUpon>Export.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\FinancialSeries.aspx.designer.vb">
+      <DependentUpon>FinancialSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\LineSeries.aspx.designer.vb">
+      <DependentUpon>LineSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\PieSeries.aspx.designer.vb">
+      <DependentUpon>PieSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\PolarRadarCharts.aspx.designer.vb">
+      <DependentUpon>PolarRadarCharts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\RangeSeries.aspx.designer.vb">
+      <DependentUpon>RangeSeries.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Charts\Selection.aspx.designer.vb">
+      <DependentUpon>Selection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\BinaryImage.aspx.designer.vb">
+      <DependentUpon>BinaryImage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\Button.aspx.designer.vb">
+      <DependentUpon>Button.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\ButtonEdit.aspx.designer.vb">
+      <DependentUpon>ButtonEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\Calendar.aspx.designer.vb">
+      <DependentUpon>Calendar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\CheckBox.aspx.designer.vb">
+      <DependentUpon>CheckBox.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\CheckBoxList.aspx.designer.vb">
+      <DependentUpon>CheckBoxList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\ColorEdit.aspx.designer.vb">
+      <DependentUpon>ColorEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\ComboBox.aspx.designer.vb">
+      <DependentUpon>ComboBox.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\ComboBox_Adaptivity.ascx.designer.vb">
+      <DependentUpon>ComboBox_Adaptivity.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\DateEdit.aspx.designer.vb">
+      <DependentUpon>DateEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\DateEdit_Adaptivity.ascx.designer.vb">
+      <DependentUpon>DateEdit_Adaptivity.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\DateEdit_ScrollPicker.ascx.designer.vb">
+      <DependentUpon>DateEdit_ScrollPicker.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\ListBox.aspx.designer.vb">
+      <DependentUpon>ListBox.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\LoginForm.ascx.designer.vb">
+      <DependentUpon>LoginForm.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\Memo.aspx.designer.vb">
+      <DependentUpon>Memo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\ProgressBar.aspx.designer.vb">
+      <DependentUpon>ProgressBar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\RadioButton.aspx.designer.vb">
+      <DependentUpon>RadioButton.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\RadioButtonList.aspx.designer.vb">
+      <DependentUpon>RadioButtonList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\RegisterForm.ascx.designer.vb">
+      <DependentUpon>RegisterForm.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\SpinEdit.aspx.designer.vb">
+      <DependentUpon>SpinEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\TagBox.aspx.designer.vb">
+      <DependentUpon>TagBox.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\TextBox.aspx.designer.vb">
+      <DependentUpon>TextBox.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\TimeEdit.aspx.designer.vb">
+      <DependentUpon>TimeEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\UploadControl.aspx.designer.vb">
+      <DependentUpon>UploadControl.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Editors\Validation.aspx.designer.vb">
+      <DependentUpon>Validation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\AccessControl.aspx.designer.vb">
+      <DependentUpon>AccessControl.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\Adaptivity.aspx.designer.vb">
+      <DependentUpon>Adaptivity.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\Adaptivity_ResponsiveLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_ResponsiveLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\Customization.aspx.designer.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\FileSystemProviders.aspx.designer.vb">
+      <DependentUpon>FileSystemProviders.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FileManager\ViewModes.aspx.designer.vb">
+      <DependentUpon>ViewModes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GettingStarted.aspx.designer.vb">
+      <DependentUpon>GettingStarted.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Adaptivity.aspx.designer.vb">
+      <DependentUpon>Adaptivity.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_AdaptiveEditFormLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_AdaptiveEditFormLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_AdaptiveLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_AdaptiveLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_AdaptiveLayoutWithAdaptiveFormLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_AdaptiveLayoutWithAdaptiveFormLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_AdaptiveLayoutWithFormLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_AdaptiveLayoutWithFormLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_CssAdaptivity.ascx.designer.vb">
+      <DependentUpon>Adaptivity_CssAdaptivity.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_ResponsiveLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_ResponsiveLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\BarsAndDialogs.aspx.designer.vb">
+      <DependentUpon>BarsAndDialogs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\ColumnCustomization.aspx.designer.vb">
+      <DependentUpon>ColumnCustomization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\ColumnTypes.aspx.designer.vb">
+      <DependentUpon>ColumnTypes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\ConditionalFormatting.aspx.designer.vb">
+      <DependentUpon>ConditionalFormatting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Editing.aspx.designer.vb">
+      <DependentUpon>Editing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Export.aspx.designer.vb">
+      <DependentUpon>Export.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Filtering.aspx.designer.vb">
+      <DependentUpon>Filtering.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\LargeDataBase.aspx.designer.vb">
+      <DependentUpon>LargeDataBase.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\MasterDetail.aspx.designer.vb">
+      <DependentUpon>MasterDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\RowCustomization.aspx.designer.vb">
+      <DependentUpon>RowCustomization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\ScrollingAndPaging.aspx.designer.vb">
+      <DependentUpon>ScrollingAndPaging.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Selection.aspx.designer.vb">
+      <DependentUpon>Selection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\SortingAndGrouping.aspx.designer.vb">
+      <DependentUpon>SortingAndGrouping.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Summary.aspx.designer.vb">
+      <DependentUpon>Summary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="GridView\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Layout\CallbackPanel.aspx.designer.vb">
+      <DependentUpon>CallbackPanel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Layout\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Layout\FormLayout.aspx.designer.vb">
+      <DependentUpon>FormLayout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Layout\PageControl.aspx.designer.vb">
+      <DependentUpon>PageControl.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Layout\Popup.aspx.designer.vb">
+      <DependentUpon>Popup.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Layout\Popup_AdaptiveMode.ascx.designer.vb">
+      <DependentUpon>Popup_AdaptiveMode.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Accordion.aspx.designer.vb">
+      <DependentUpon>Accordion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Ribbon_Adaptivity.ascx.designer.vb">
+      <DependentUpon>Ribbon_Adaptivity.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Toolbar_AdaptivitySettings.ascx.designer.vb">
+      <DependentUpon>Toolbar_AdaptivitySettings.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\FloatingActionButton.aspx.designer.vb">
+      <DependentUpon>FloatingActionButton.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Menu.aspx.designer.vb">
+      <DependentUpon>Menu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Menu_NavBarMode.ascx.designer.vb">
+      <DependentUpon>Menu_NavBarMode.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Pager.aspx.designer.vb">
+      <DependentUpon>Pager.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Ribbon.aspx.designer.vb">
+      <DependentUpon>Ribbon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Tabs.aspx.designer.vb">
+      <DependentUpon>Tabs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\Toolbar.aspx.designer.vb">
+      <DependentUpon>Toolbar.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Navigation\TreeView.aspx.designer.vb">
+      <DependentUpon>TreeView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Code\CompanyEmployeeProvider.vb" />
+    <Compile Include="Code\CountryProvider.vb" />
+    <Compile Include="Code\DocumentsContext.vb" />
+    <Compile Include="Code\FileManager\DemoUtils.vb" />
+    <Compile Include="Code\FileManager\MetadataFileSystemProvider.vb" />
+    <Compile Include="Code\FileManager\SortingFileSystemProvider.vb" />
+    <Compile Include="Code\IssueListContext.vb" />
+    <Compile Include="Code\MeetingProvider.vb" />
+    <Compile Include="Code\PersonProvider.vb" />
+    <Compile Include="Code\Scheduler\CustomAppointmentEditDialogViewModel.vb" />
+    <Compile Include="Code\Scheduler\CustomAppointmentsHelper.vb" />
+    <Compile Include="Code\Scheduler\CustomEvents.vb" />
+    <Compile Include="Code\Scheduler\CustomMenuHelper.vb" />
+    <Compile Include="Code\Scheduler\CustomResources.vb" />
+    <Compile Include="Code\Scheduler\DataHelper.vb" />
+    <Compile Include="Code\Scheduler\DemoUtils.vb" />
+    <Compile Include="Code\Scheduler\Reports\DailyStyle.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Code\Scheduler\Reports\MonthlyStyle.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Code\Scheduler\Reports\WeeklyStyle.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Code\Spreadsheet\DemoUtils.vb" />
+    <Compile Include="Code\Utils.vb" />
+    <Compile Include="CardView\Adaptivity.aspx.vb">
+      <DependentUpon>Adaptivity.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Adaptivity_AdaptiveCardLayout.ascx.vb">
+      <DependentUpon>Adaptivity_AdaptiveCardLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Adaptivity_AdaptiveCardsLayout.ascx.vb">
+      <DependentUpon>Adaptivity_AdaptiveCardsLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Adaptivity_AdaptiveEditCardLayout.ascx.vb">
+      <DependentUpon>Adaptivity_AdaptiveEditCardLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\ColumnTypes.aspx.vb">
+      <DependentUpon>ColumnTypes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\ConditionalFormatting.aspx.vb">
+      <DependentUpon>ConditionalFormatting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Editing.aspx.vb">
+      <DependentUpon>Editing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Export.aspx.vb">
+      <DependentUpon>Export.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\FilteringAndSorting.aspx.vb">
+      <DependentUpon>FilteringAndSorting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\LargeDataBase.aspx.vb">
+      <DependentUpon>LargeDataBase.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\ScrollingAndPaging.aspx.vb">
+      <DependentUpon>ScrollingAndPaging.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Selection.aspx.vb">
+      <DependentUpon>Selection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Summary.aspx.vb">
+      <DependentUpon>Summary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CardView\ToolBar.aspx.vb">
+      <DependentUpon>ToolBar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\AreaSeries.aspx.vb">
+      <DependentUpon>AreaSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\AxisFeatures.aspx.vb">
+      <DependentUpon>AxisFeatures.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\BarSeries.aspx.vb">
+      <DependentUpon>BarSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\ClientSideEvents.aspx.vb">
+      <DependentUpon>ClientSideEvents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\Customization.aspx.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\Export.aspx.vb">
+      <DependentUpon>Export.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\FinancialSeries.aspx.vb">
+      <DependentUpon>FinancialSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\LineSeries.aspx.vb">
+      <DependentUpon>LineSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\PieSeries.aspx.vb">
+      <DependentUpon>PieSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\PolarRadarCharts.aspx.vb">
+      <DependentUpon>PolarRadarCharts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\RangeSeries.aspx.vb">
+      <DependentUpon>RangeSeries.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Charts\Selection.aspx.vb">
+      <DependentUpon>Selection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\BinaryImage.aspx.vb">
+      <DependentUpon>BinaryImage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\Button.aspx.vb">
+      <DependentUpon>Button.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\ButtonEdit.aspx.vb">
+      <DependentUpon>ButtonEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\Calendar.aspx.vb">
+      <DependentUpon>Calendar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\CheckBox.aspx.vb">
+      <DependentUpon>CheckBox.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\CheckBoxList.aspx.vb">
+      <DependentUpon>CheckBoxList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\ColorEdit.aspx.vb">
+      <DependentUpon>ColorEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\ComboBox.aspx.vb">
+      <DependentUpon>ComboBox.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\ComboBox_Adaptivity.ascx.vb">
+      <DependentUpon>ComboBox_Adaptivity.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\DateEdit.aspx.vb">
+      <DependentUpon>DateEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\DateEdit_Adaptivity.ascx.vb">
+      <DependentUpon>DateEdit_Adaptivity.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\DateEdit_ScrollPicker.ascx.vb">
+      <DependentUpon>DateEdit_ScrollPicker.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\ListBox.aspx.vb">
+      <DependentUpon>ListBox.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\LoginForm.ascx.vb">
+      <DependentUpon>LoginForm.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\Memo.aspx.vb">
+      <DependentUpon>Memo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\ProgressBar.aspx.vb">
+      <DependentUpon>ProgressBar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\RadioButton.aspx.vb">
+      <DependentUpon>RadioButton.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\RadioButtonList.aspx.vb">
+      <DependentUpon>RadioButtonList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\RegisterForm.ascx.vb">
+      <DependentUpon>RegisterForm.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\SpinEdit.aspx.vb">
+      <DependentUpon>SpinEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\TagBox.aspx.vb">
+      <DependentUpon>TagBox.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\TextBox.aspx.vb">
+      <DependentUpon>TextBox.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\TimeEdit.aspx.vb">
+      <DependentUpon>TimeEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\UploadControl.aspx.vb">
+      <DependentUpon>UploadControl.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Editors\Validation.aspx.vb">
+      <DependentUpon>Validation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FileManager\AccessControl.aspx.vb">
+      <DependentUpon>AccessControl.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FileManager\Adaptivity.aspx.vb">
+      <DependentUpon>Adaptivity.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FileManager\Adaptivity_ResponsiveLayout.ascx.vb">
+      <DependentUpon>Adaptivity_ResponsiveLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FileManager\Customization.aspx.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FileManager\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FileManager\FileSystemProviders.aspx.vb">
+      <DependentUpon>FileSystemProviders.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FileManager\ViewModes.aspx.vb">
+      <DependentUpon>ViewModes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GettingStarted.aspx.vb">
+      <DependentUpon>GettingStarted.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Adaptivity.aspx.vb">
+      <DependentUpon>Adaptivity.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_AdaptiveEditFormLayout.ascx.vb">
+      <DependentUpon>Adaptivity_AdaptiveEditFormLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_AdaptiveLayout.ascx.vb">
+      <DependentUpon>Adaptivity_AdaptiveLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_AdaptiveLayoutWithAdaptiveFormLayout.ascx.vb">
+      <DependentUpon>Adaptivity_AdaptiveLayoutWithAdaptiveFormLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_AdaptiveLayoutWithFormLayout.ascx.vb">
+      <DependentUpon>Adaptivity_AdaptiveLayoutWithFormLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_CssAdaptivity.ascx.vb">
+      <DependentUpon>Adaptivity_CssAdaptivity.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Adaptivity_ResponsiveLayout.ascx.vb">
+      <DependentUpon>Adaptivity_ResponsiveLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\BarsAndDialogs.aspx.vb">
+      <DependentUpon>BarsAndDialogs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\ColumnCustomization.aspx.vb">
+      <DependentUpon>ColumnCustomization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\ColumnTypes.aspx.vb">
+      <DependentUpon>ColumnTypes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\ConditionalFormatting.aspx.vb">
+      <DependentUpon>ConditionalFormatting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Editing.aspx.vb">
+      <DependentUpon>Editing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Export.aspx.vb">
+      <DependentUpon>Export.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Filtering.aspx.vb">
+      <DependentUpon>Filtering.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\LargeDataBase.aspx.vb">
+      <DependentUpon>LargeDataBase.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\MasterDetail.aspx.vb">
+      <DependentUpon>MasterDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\RowCustomization.aspx.vb">
+      <DependentUpon>RowCustomization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\ScrollingAndPaging.aspx.vb">
+      <DependentUpon>ScrollingAndPaging.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Selection.aspx.vb">
+      <DependentUpon>Selection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\SortingAndGrouping.aspx.vb">
+      <DependentUpon>SortingAndGrouping.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Summary.aspx.vb">
+      <DependentUpon>Summary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GridView\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Layout\CallbackPanel.aspx.vb">
+      <DependentUpon>CallbackPanel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Layout\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Layout\FormLayout.aspx.vb">
+      <DependentUpon>FormLayout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Layout\PageControl.aspx.vb">
+      <DependentUpon>PageControl.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Layout\Popup.aspx.vb">
+      <DependentUpon>Popup.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Layout\Popup_AdaptiveMode.ascx.vb">
+      <DependentUpon>Popup_AdaptiveMode.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Accordion.aspx.vb">
+      <DependentUpon>Accordion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Ribbon_Adaptivity.ascx.vb">
+      <DependentUpon>Ribbon_Adaptivity.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Toolbar_AdaptivitySettings.ascx.vb">
+      <DependentUpon>Toolbar_AdaptivitySettings.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\FloatingActionButton.aspx.vb">
+      <DependentUpon>FloatingActionButton.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Menu.aspx.vb">
+      <DependentUpon>Menu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Menu_NavBarMode.ascx.vb">
+      <DependentUpon>Menu_NavBarMode.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Pager.aspx.vb">
+      <DependentUpon>Pager.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Ribbon.aspx.vb">
+      <DependentUpon>Ribbon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Tabs.aspx.vb">
+      <DependentUpon>Tabs.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\Toolbar.aspx.vb">
+      <DependentUpon>Toolbar.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Navigation\TreeView.aspx.vb">
+      <DependentUpon>TreeView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="RangeSelector\ClientSideEvents.aspx.vb">
+      <DependentUpon>ClientSideEvents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeSelector\ClientSideEvents.aspx.designer.vb">
+      <DependentUpon>ClientSideEvents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RangeSelector\Customization.aspx.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeSelector\Customization.aspx.designer.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RangeSelector\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeSelector\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RangeSelector\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeSelector\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RangeSelector\Scale.aspx.vb">
+      <DependentUpon>Scale.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RangeSelector\Scale.aspx.designer.vb">
+      <DependentUpon>Scale.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\AutoCorrection.aspx.vb">
+      <DependentUpon>AutoCorrection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\AutoCorrection.aspx.designer.vb">
+      <DependentUpon>AutoCorrection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\BulletsAndNumbering.aspx.vb">
+      <DependentUpon>BulletsAndNumbering.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\BulletsAndNumbering.aspx.designer.vb">
+      <DependentUpon>BulletsAndNumbering.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\CharacterFormatting.aspx.vb">
+      <DependentUpon>CharacterFormatting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\CharacterFormatting.aspx.designer.vb">
+      <DependentUpon>CharacterFormatting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\ContextMenuCustomization.aspx.vb">
+      <DependentUpon>ContextMenuCustomization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\ContextMenuCustomization.aspx.designer.vb">
+      <DependentUpon>ContextMenuCustomization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\DocumentProtection.aspx.vb">
+      <DependentUpon>DocumentProtection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\DocumentProtection.aspx.designer.vb">
+      <DependentUpon>DocumentProtection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\DocumentRestrictions.aspx.vb">
+      <DependentUpon>DocumentRestrictions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\DocumentRestrictions.aspx.designer.vb">
+      <DependentUpon>DocumentRestrictions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\DocumentVariables.aspx.vb">
+      <DependentUpon>DocumentVariables.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\DocumentVariables.aspx.designer.vb">
+      <DependentUpon>DocumentVariables.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\ExportToPDF.aspx.vb">
+      <DependentUpon>ExportToPDF.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\ExportToPDF.aspx.designer.vb">
+      <DependentUpon>ExportToPDF.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\ExternalRibbon.aspx.vb">
+      <DependentUpon>ExternalRibbon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\ExternalRibbon.aspx.designer.vb">
+      <DependentUpon>ExternalRibbon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\Fields.aspx.vb">
+      <DependentUpon>Fields.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\Fields.aspx.designer.vb">
+      <DependentUpon>Fields.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\FloatingObjects.aspx.vb">
+      <DependentUpon>FloatingObjects.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\FloatingObjects.aspx.designer.vb">
+      <DependentUpon>FloatingObjects.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\HeadersAndFooters.aspx.vb">
+      <DependentUpon>HeadersAndFooters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\HeadersAndFooters.aspx.designer.vb">
+      <DependentUpon>HeadersAndFooters.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\HyperlinksAndBookmarks.aspx.vb">
+      <DependentUpon>HyperlinksAndBookmarks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\HyperlinksAndBookmarks.aspx.designer.vb">
+      <DependentUpon>HyperlinksAndBookmarks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\MailMerging.aspx.vb">
+      <DependentUpon>MailMerging.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\MailMerging.aspx.designer.vb">
+      <DependentUpon>MailMerging.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\MailMergingViaDocumentServer.aspx.vb">
+      <DependentUpon>MailMergingViaDocumentServer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\MailMergingViaDocumentServer.aspx.designer.vb">
+      <DependentUpon>MailMergingViaDocumentServer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\ParagraphFormatting.aspx.vb">
+      <DependentUpon>ParagraphFormatting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\ParagraphFormatting.aspx.designer.vb">
+      <DependentUpon>ParagraphFormatting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\Sections.aspx.vb">
+      <DependentUpon>Sections.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\Sections.aspx.designer.vb">
+      <DependentUpon>Sections.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\SpellChecking.aspx.vb">
+      <DependentUpon>SpellChecking.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\SpellChecking.aspx.designer.vb">
+      <DependentUpon>SpellChecking.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\Styles.aspx.vb">
+      <DependentUpon>Styles.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\Styles.aspx.designer.vb">
+      <DependentUpon>Styles.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\TableOfContents.aspx.vb">
+      <DependentUpon>TableOfContents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\TableOfContents.aspx.designer.vb">
+      <DependentUpon>TableOfContents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\Tables.aspx.vb">
+      <DependentUpon>Tables.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\Tables.aspx.designer.vb">
+      <DependentUpon>Tables.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichEdit\TextWithImages.aspx.vb">
+      <DependentUpon>TextWithImages.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RichEdit\TextWithImages.aspx.designer.vb">
+      <DependentUpon>TextWithImages.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Adaptivity.aspx.vb">
+      <DependentUpon>Adaptivity.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Adaptivity.aspx.designer.vb">
+      <DependentUpon>Adaptivity.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Adaptivity_AdaptiveLayout.ascx.vb">
+      <DependentUpon>Adaptivity_AdaptiveLayout.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Adaptivity_AdaptiveLayout.ascx.designer.vb">
+      <DependentUpon>Adaptivity_AdaptiveLayout.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\ClientSideAPI.aspx.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\ClientSideAPI.aspx.designer.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Customization.aspx.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Customization.aspx.designer.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Exporting.aspx.vb">
+      <DependentUpon>Exporting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Exporting.aspx.designer.vb">
+      <DependentUpon>Exporting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Grouping.aspx.vb">
+      <DependentUpon>Grouping.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Grouping.aspx.designer.vb">
+      <DependentUpon>Grouping.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Miscellaneous.aspx.vb">
+      <DependentUpon>Miscellaneous.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Miscellaneous.aspx.designer.vb">
+      <DependentUpon>Miscellaneous.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Reporting.aspx.vb">
+      <DependentUpon>Reporting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Reporting.aspx.designer.vb">
+      <DependentUpon>Reporting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\StandAloneControls.aspx.vb">
+      <DependentUpon>StandAloneControls.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\StandAloneControls.aspx.designer.vb">
+      <DependentUpon>StandAloneControls.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\Templates.aspx.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\Templates.aspx.designer.vb">
+      <DependentUpon>Templates.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\HorizontalAlldayAreaAppointment.ascx.vb">
+      <DependentUpon>HorizontalAlldayAreaAppointment.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\HorizontalAlldayAreaAppointment.ascx.designer.vb">
+      <DependentUpon>HorizontalAlldayAreaAppointment.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\HorizontalAppointment.ascx.vb">
+      <DependentUpon>HorizontalAppointment.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\HorizontalAppointment.ascx.designer.vb">
+      <DependentUpon>HorizontalAppointment.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\HorizontalSameDayAppointment.ascx.vb">
+      <DependentUpon>HorizontalSameDayAppointment.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\HorizontalSameDayAppointment.ascx.designer.vb">
+      <DependentUpon>HorizontalSameDayAppointment.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\ReportPreview.ascx.vb">
+      <DependentUpon>ReportPreview.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\ReportPreview.ascx.designer.vb">
+      <DependentUpon>ReportPreview.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\ResourceHeader.ascx.vb">
+      <DependentUpon>ResourceHeader.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\ResourceHeader.ascx.designer.vb">
+      <DependentUpon>ResourceHeader.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\VerticalAppointment.ascx.vb">
+      <DependentUpon>VerticalAppointment.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\UserControls\VerticalAppointment.ascx.designer.vb">
+      <DependentUpon>VerticalAppointment.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Scheduler\ViewTypes.aspx.vb">
+      <DependentUpon>ViewTypes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Scheduler\ViewTypes.aspx.designer.vb">
+      <DependentUpon>ViewTypes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\CodeSampleEditor.ascx.vb">
+      <DependentUpon>CodeSampleEditor.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\CodeSampleEditor.ascx.designer.vb">
+      <DependentUpon>CodeSampleEditor.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\CreateDatabaseControl.ascx.vb">
+      <DependentUpon>CreateDatabaseControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\CreateDatabaseControl.ascx.designer.vb">
+      <DependentUpon>CreateDatabaseControl.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\DefaultDataSources.ascx.vb">
+      <DependentUpon>DefaultDataSources.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\DefaultDataSources.ascx.designer.vb">
+      <DependentUpon>DefaultDataSources.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\DemoLayout.master.vb">
+      <DependentUpon>DemoLayout.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\DemoLayout.master.designer.vb">
+      <DependentUpon>DemoLayout.master</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\DemoViewer.aspx.vb">
+      <DependentUpon>DemoViewer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\DemoViewer.aspx.designer.vb">
+      <DependentUpon>DemoViewer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\EventMonitor.ascx.vb">
+      <DependentUpon>EventMonitor.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\EventMonitor.ascx.designer.vb">
+      <DependentUpon>EventMonitor.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\FullScreenViewerQRCode.aspx.vb">
+      <DependentUpon>FullScreenViewerQRCode.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\FullScreenViewerQRCode.aspx.designer.vb">
+      <DependentUpon>FullScreenViewerQRCode.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\IFrameDocument.aspx.vb">
+      <DependentUpon>IFrameDocument.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\IFrameDocument.aspx.designer.vb">
+      <DependentUpon>IFrameDocument.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\IFrameViewer.ascx.vb">
+      <DependentUpon>IFrameViewer.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\IFrameViewer.ascx.designer.vb">
+      <DependentUpon>IFrameViewer.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\Search.ascx.vb">
+      <DependentUpon>Search.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\Search.ascx.designer.vb">
+      <DependentUpon>Search.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\SideBar.ascx.vb">
+      <DependentUpon>SideBar.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\SideBar.ascx.designer.vb">
+      <DependentUpon>SideBar.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\UploadedFilesContainer.ascx.vb">
+      <DependentUpon>UploadedFilesContainer.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\UploadedFilesContainer.ascx.designer.vb">
+      <DependentUpon>UploadedFilesContainer.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Sparkline\ClientSideAPI.aspx.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Sparkline\ClientSideAPI.aspx.designer.vb">
+      <DependentUpon>ClientSideAPI.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Sparkline\Customization.aspx.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Sparkline\Customization.aspx.designer.vb">
+      <DependentUpon>Customization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Sparkline\DataBinding.aspx.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Sparkline\DataBinding.aspx.designer.vb">
+      <DependentUpon>DataBinding.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Sparkline\DataBindingJSONP.aspx.vb">
+      <DependentUpon>DataBindingJSONP.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Sparkline\DataBindingJSONP.aspx.designer.vb">
+      <DependentUpon>DataBindingJSONP.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Sparkline\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Sparkline\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Sparkline\Types.aspx.vb">
+      <DependentUpon>Types.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Sparkline\Types.aspx.designer.vb">
+      <DependentUpon>Types.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\Charting.aspx.vb">
+      <DependentUpon>Charting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\Charting.aspx.designer.vb">
+      <DependentUpon>Charting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\Comments.aspx.vb">
+      <DependentUpon>Comments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\Comments.aspx.designer.vb">
+      <DependentUpon>Comments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\ContextMenuCustomization.aspx.vb">
+      <DependentUpon>ContextMenuCustomization.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\ContextMenuCustomization.aspx.designer.vb">
+      <DependentUpon>ContextMenuCustomization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\CustomDataMerging.aspx.vb">
+      <DependentUpon>CustomDataMerging.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\CustomDataMerging.aspx.designer.vb">
+      <DependentUpon>CustomDataMerging.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\DataValidation.aspx.vb">
+      <DependentUpon>DataValidation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\DataValidation.aspx.designer.vb">
+      <DependentUpon>DataValidation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\ExternalRibbon.aspx.vb">
+      <DependentUpon>ExternalRibbon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\ExternalRibbon.aspx.designer.vb">
+      <DependentUpon>ExternalRibbon.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\Formulas.aspx.vb">
+      <DependentUpon>Formulas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\Formulas.aspx.designer.vb">
+      <DependentUpon>Formulas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\Images.aspx.vb">
+      <DependentUpon>Images.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\Images.aspx.designer.vb">
+      <DependentUpon>Images.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\MailMerging.aspx.vb">
+      <DependentUpon>MailMerging.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\MailMerging.aspx.designer.vb">
+      <DependentUpon>MailMerging.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\SortingAndAutoFilter.aspx.vb">
+      <DependentUpon>SortingAndAutoFilter.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\SortingAndAutoFilter.aspx.designer.vb">
+      <DependentUpon>SortingAndAutoFilter.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\WorksheetDisplayArea.aspx.vb">
+      <DependentUpon>WorksheetDisplayArea.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\WorksheetDisplayArea.aspx.designer.vb">
+      <DependentUpon>WorksheetDisplayArea.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\WorksheetFreezePanes.aspx.vb">
+      <DependentUpon>WorksheetFreezePanes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\WorksheetFreezePanes.aspx.designer.vb">
+      <DependentUpon>WorksheetFreezePanes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\WorksheetPrinting.aspx.vb">
+      <DependentUpon>WorksheetPrinting.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\WorksheetPrinting.aspx.designer.vb">
+      <DependentUpon>WorksheetPrinting.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Spreadsheet\WorksheetProtection.aspx.vb">
+      <DependentUpon>WorksheetProtection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Spreadsheet\WorksheetProtection.aspx.designer.vb">
+      <DependentUpon>WorksheetProtection.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\Dictionaries\american.xlg" />
+    <Content Include="App_Data\Dictionaries\english.aff" />
+    <Content Include="App_Data\Documents.db" />
+    <Content Include="App_Data\Documents\RichEdit\AlbertEinstein.docx" />
+    <Content Include="App_Data\Documents\RichEdit\AutoCorrect.docx" />
+    <Content Include="App_Data\Documents\RichEdit\BulletsAndNumbering.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\CharacterFormatting.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\ContextMenu.docx" />
+    <Content Include="App_Data\Documents\RichEdit\DocLoading.doc" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\DOCX\DocLoading.docx" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\DOCX\FloatingObjects.docx" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\DOCX\HeadersFooters.docx" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\DOCX\SpellChecking.docx" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\DOC\DocLoading.doc" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\Example.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\RTF\Sections.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentBrowsing\RTF\TextWithImages.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\DocumentProtection.docx" />
+    <Content Include="App_Data\Documents\RichEdit\Fields.docx" />
+    <Content Include="App_Data\Documents\RichEdit\FloatingObjects.docx" />
+    <Content Include="App_Data\Documents\RichEdit\HeadersFooters.docx" />
+    <Content Include="App_Data\Documents\RichEdit\Hyperlinks.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\MailMergeTemplate.docx" />
+    <Content Include="App_Data\Documents\RichEdit\Navigation.docx" />
+    <Content Include="App_Data\Documents\RichEdit\NORTHWIND.docx" />
+    <Content Include="App_Data\Documents\RichEdit\Overview.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\ParagraphFormatting.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\pdfExample.docx" />
+    <Content Include="App_Data\Documents\RichEdit\Sections.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\SpellChecking.docx" />
+    <Content Include="App_Data\Documents\RichEdit\Styles.rtf" />
+    <Content Include="App_Data\Documents\RichEdit\Tables.docx" />
+    <Content Include="App_Data\Documents\RichEdit\TextWithImages.rtf" />
+    <Content Include="App_Data\Documents\Spreadsheet\AddressBook.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\AutoFilter.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\Comments.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\ContextMenu.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\DataValidation.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\DietAndExersiseJournal.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\DocumentBrowsing\BreakevenAnalysis.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\DocumentBrowsing\CSV\Invoice.csv" />
+    <Content Include="App_Data\Documents\Spreadsheet\DocumentBrowsing\EmployeeInformation.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\DocumentBrowsing\ProfitAndLoss.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\DocumentBrowsing\XLSX\Analysis.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\DocumentBrowsing\XLSX\Schedule.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\DocumentBrowsing\XLS\Employee.xls" />
+    <Content Include="App_Data\Documents\Spreadsheet\EmployeeInformation.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\EmployeesHorizontalTemplate.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\ExpenseReport.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\HomeAccounting.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\InvestmentPortfolio.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\Protection.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\TrendlineAnalysis_template.xlsx" />
+    <Content Include="App_Data\Documents\Spreadsheet\WorksheetDisplayArea.xlsx" />
+    <Content Include="App_Data\issue-list.db" />
+    <Content Include="App_Data\MedicsScheduling.db" />
+    <Content Include="App_Data\nwind.db" />
+    <Content Include="App_Data\worldcities.db" />
+    <Content Include="Content\bootswatch\LICENSE" />
+    <Content Include="Content\FileManager\Documents\Article.rtf" />
+    <Content Include="Content\FileManager\Documents\Budget.xlsx" />
+    <Content Include="Content\FileManager\Documents\Character Formatting.rtf" />
+    <Content Include="Content\FileManager\Documents\Favorites\DevExpress.docx" />
+    <Content Include="Content\FileManager\Documents\Favorites\Fairy Tales.rtf" />
+    <Content Include="Content\FileManager\Documents\Favorites\The Seven Poor Travellers.rtf" />
+    <Content Include="Content\FileManager\Documents\Favorites\Top Trading Partners.xlsx" />
+    <Content Include="Content\FileManager\Documents\Paragraph Formatting.rtf" />
+    <Content Include="Content\FileManager\Documents\PDF\Form.pdf" />
+    <Content Include="Content\FileManager\Documents\Personal\Address Book.xlsx" />
+    <Content Include="Content\FileManager\Documents\Personal\Car Lease Vs Buy Calculator.xlsx" />
+    <Content Include="Content\FileManager\Documents\Personal\E-Commerce.doc" />
+    <Content Include="Content\FileManager\Documents\Personal\Home Accounting.xlsx" />
+    <Content Include="Content\FileManager\Documents\Personal\Invoice.xlsx" />
+    <Content Include="Content\FileManager\Documents\Personal\Trendline Analysis.xlsx" />
+    <Content Include="Content\FileManager\Documents\Sections.rtf" />
+    <Content Include="Content\FileManager\Documents\Work\Breakeven Analysis.xlsx" />
+    <Content Include="Content\FileManager\Documents\Work\Employee Information.xlsx" />
+    <Content Include="Content\FileManager\Documents\Work\Expense Report.xlsx" />
+    <Content Include="Content\FileManager\Documents\Work\Investment Portfolio.xlsx" />
+    <Content Include="Content\FileManager\Documents\Work\Loan Amortization Schedule.xlsx" />
+    <Content Include="Content\FileManager\Documents\Work\Profit And Loss.xlsx" />
+    <Content Include="Content\FileManager\Documents\Work\Schedule.xlsx" />
+    <Content Include="Content\FileManager\Files\Description.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Managers.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Projects\About.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Projects\Passwords.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\reports.zip" />
+    <Content Include="Content\FileManager\Files\Documents\Reports\April 2010.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Reports\August 2010.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Reports\July 2010.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Reports\June 2010.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Reports\May 2010.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Reports\October 2010.rtf" />
+    <Content Include="Content\FileManager\Files\Documents\Reports\September 2010.rtf" />
+    <Content Include="Editors\UploadImages\.gitkeep" />
+    <Content Include="fonts\demo-icons\demo-icons.eot" />
+    <Content Include="fonts\demo-icons\demo-icons.ttf" />
+    <Content Include="fonts\demo-icons\demo-icons.woff" />
+    <Content Include="fonts\demo-icons\demo-icons.woff2" />
+    <Content Include="fonts\OpenSansCondensed\OpenSans-CondBold-webfont.eot" />
+    <Content Include="fonts\OpenSansCondensed\OpenSans-CondBold-webfont.ttf" />
+    <Content Include="fonts\OpenSansCondensed\OpenSans-CondBold-webfont.woff" />
+    <Content Include="fonts\OpenSansCondensed\OpenSans-CondLight-webfont.eot" />
+    <Content Include="fonts\OpenSansCondensed\OpenSans-CondLight-webfont.ttf" />
+    <Content Include="fonts\OpenSansCondensed\OpenSans-CondLight-webfont.woff" />
+    <Content Include="fonts\Overpass\overpass-bold.eot" />
+    <Content Include="fonts\Overpass\overpass-bold.ttf" />
+    <Content Include="fonts\Overpass\overpass-bold.woff" />
+    <Content Include="fonts\Overpass\overpass-bold.woff2" />
+    <Content Include="fonts\Overpass\overpass-light.eot" />
+    <Content Include="fonts\Overpass\overpass-light.ttf" />
+    <Content Include="fonts\Overpass\overpass-light.woff" />
+    <Content Include="fonts\Overpass\overpass-light.woff2" />
+    <Content Include="fonts\Overpass\overpass-regular.eot" />
+    <Content Include="fonts\Overpass\overpass-regular.ttf" />
+    <Content Include="fonts\Overpass\overpass-regular.woff" />
+    <Content Include="fonts\Overpass\overpass-regular.woff2" />
+    <Content Include="fonts\Overpass\overpass-semibold.eot" />
+    <Content Include="fonts\Overpass\overpass-semibold.ttf" />
+    <Content Include="fonts\Overpass\overpass-semibold.woff" />
+    <Content Include="fonts\Overpass\overpass-semibold.woff2" />
+    <Content Include="jsondata\architecture.json" />
+    <Content Include="jsondata\ChartTypes\area.json" />
+    <Content Include="jsondata\ChartTypes\bubble.json" />
+    <Content Include="jsondata\ChartTypes\days.json" />
+    <Content Include="jsondata\ChartTypes\doughnut.json" />
+    <Content Include="jsondata\ChartTypes\financial.json" />
+    <Content Include="jsondata\ChartTypes\fullstackedbar.json" />
+    <Content Include="jsondata\ChartTypes\inverted.json" />
+    <Content Include="jsondata\ChartTypes\multiplepie.json" />
+    <Content Include="jsondata\ChartTypes\pereodic.json" />
+    <Content Include="jsondata\ChartTypes\pie.json" />
+    <Content Include="jsondata\ChartTypes\ragearea.json" />
+    <Content Include="jsondata\ChartTypes\ragebar.json" />
+    <Content Include="jsondata\ChartTypes\rose.json" />
+    <Content Include="jsondata\ChartTypes\scatter.json" />
+    <Content Include="jsondata\ChartTypes\sidebysidebar.json" />
+    <Content Include="jsondata\ChartTypes\sidebysidestackedbar.json" />
+    <Content Include="jsondata\ChartTypes\spider.json" />
+    <Content Include="jsondata\ChartTypes\spline.json" />
+    <Content Include="jsondata\ChartTypes\splinearea.json" />
+    <Content Include="jsondata\ChartTypes\stackedbar.json" />
+    <Content Include="jsondata\ChartTypes\steparea.json" />
+    <Content Include="jsondata\ChartTypes\stepline.json" />
+    <Content Include="jsondata\ChartTypes\temperature.json" />
+    <Content Include="jsondata\ChartTypes\wind.json" />
+    <Content Include="jsondata\dataWithGap.json" />
+    <Content Include="jsondata\engine.json" />
+    <Content Include="jsondata\export.json" />
+    <Content Include="jsondata\fruit.json" />
+    <Content Include="jsondata\icecreamsales.json" />
+    <Content Include="jsondata\ie.json" />
+    <Content Include="jsondata\medals.json" />
+    <Content Include="jsondata\oil.json" />
+    <Content Include="jsondata\profit.json" />
+    <Content Include="jsondata\RangeSelector\cpuusage.json" />
+    <Content Include="jsondata\RangeSelector\oil.json" />
+    <Content Include="jsondata\RangeSelector\productweight.json" />
+    <Content Include="jsondata\RangeSelector\semidiscrete.json" />
+    <Content Include="jsondata\sales.json" />
+    <Content Include="jsondata\simple.json" />
+    <Content Include="jsondata\solarsystem.json" />
+    <Content Include="jsondata\states.json" />
+    <Content Include="jsondata\stockprice.json" />
+    <Content Include="Shared\DemoLayout.master" />
+    <Content Include="Shared\ErrorLayout.master" />
+    <Content Include="webfonts\fa-brands-400.eot" />
+    <Content Include="webfonts\fa-brands-400.ttf" />
+    <Content Include="webfonts\fa-brands-400.woff" />
+    <Content Include="webfonts\fa-brands-400.woff2" />
+    <Content Include="webfonts\fa-regular-400.eot" />
+    <Content Include="webfonts\fa-regular-400.ttf" />
+    <Content Include="webfonts\fa-regular-400.woff" />
+    <Content Include="webfonts\fa-regular-400.woff2" />
+    <Content Include="webfonts\fa-solid-900.eot" />
+    <Content Include="webfonts\fa-solid-900.ttf" />
+    <Content Include="webfonts\fa-solid-900.woff" />
+    <Content Include="webfonts\fa-solid-900.woff2" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BuildBundlerMinifier" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
+    <PackageReference Include="Microsoft.AspNet.EntityDataSource" />
+    <PackageReference Include="EntityFramework" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="System.Security.AccessControl" />
+    <PackageReference Include="System.Data.SQLite.EF6" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61002/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="CopyNativeRuntimeAssemblies" AfterTargets="Build">
+    <ItemGroup>
+      <NativeDlls_x64 Include="$(OutDir)runtimes\win-x64\native\*.dll" />
+      <NativeDlls_x86 Include="$(OutDir)runtimes\win-x86\native\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(NativeDlls_x64)" DestinationFolder="$(OutDir)x64\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(NativeDlls_x86)" DestinationFolder="$(OutDir)x86\" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="IncludeBundlerOutputInContent" AfterTargets="BundleMinify" BeforeTargets="PipelineCollectFilesPhase;_CopyWebApplication;CopyAllFilesToSingleFolderForPackage">
+    <ItemGroup>
+      <Content Include="Content\bundle.*" Exclude="@(Content)" />
+      <Content Include="Scripts\bundle.*" Exclude="@(Content)" />
+    </ItemGroup>
+  </Target>
+</Project>

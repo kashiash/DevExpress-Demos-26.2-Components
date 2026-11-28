@@ -1,0 +1,53 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+
+@(Html.DevExtreme().Diagram()
+    .ID("diagram")
+    .Nodes(ns => ns
+        .DataSource(d => d.Mvc()
+            .Controller("DiagramEmployees")
+            .LoadAction("Employees")
+            .InsertAction("InsertEmployee")
+            .UpdateAction("UpdateEmployee")
+            .DeleteAction("DeleteEmployee")
+            .Key("ID")
+            .OnBeforeSend("onBeforeSend")
+            .OnInserting("onInserting")
+        )
+        .KeyExpr("ID")
+        .TextExpr("Title")
+        .ParentKeyExpr("HeadID")
+        .AutoLayout(al => al
+            .Type(DiagramDataLayoutType.Tree)
+        )
+    )
+    .ContextToolbox(ct => ct
+        .ShapeIconsPerRow(2)
+        .Width(100)
+        .Shapes(new[] { DiagramShapeType.Rectangle })
+    )
+    .Toolbox(t => t
+        .Groups(g => g
+            .Add().Title("Items").Shapes(new[] { DiagramShapeType.Rectangle })
+        )
+        .ShowSearch(false)
+        .ShapeIconsPerRow(2)
+    )
+)
+
+<script type="text/javascript">
+    function onBeforeSend(operation, ajaxSettings) {
+        ajaxSettings.headers = {
+            RequestVerificationToken: '@Xsrf.GetAndStoreTokens(ViewContext.HttpContext).RequestToken'
+        };
+    }
+
+    function onInserting(values) {
+        values["ID"] = 0;
+        values["Title"] = values["Title"] || "New Position";
+        values["Prefix"] = "Mr";
+        values["FullName"] = "New Employee";
+        values["City"] = "LA";
+        values["State"] = "CA";
+        values["HireDate"] = new Date();
+    }
+</script>

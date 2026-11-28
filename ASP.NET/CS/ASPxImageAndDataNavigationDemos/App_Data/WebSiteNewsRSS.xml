@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Developer Express News</title>
+    <link>https://www.devexpress.com</link>
+    <description>Latest news about Developer Express</description>
+    <language>en-US</language>
+    <webMaster>webmaster@devexpress.com</webMaster>
+    <lastBuildDate>Tue, 30 Jan 2007 04:57:00 PST</lastBuildDate>
+    <ttl>60</ttl>
+    <image>
+      <url>https://www.devexpress.com/i/rsslogo.gif</url>
+      <title>Developer Express News</title>
+      <link>https://www.devexpress.com</link>
+    </image>
+    <item>
+      <title>Developer Express Announces eXpressApp Framework Beta</title>
+      <link>https://www.devexpress.com/Home/Announces/XAFBeta1.xml</link>
+      <description>December 19, 2006 - Developer Express is proud to announce the immediate availability of eXpressApp Framework Beta 1. </description>
+      <category>News for Visual Studio Developers</category>
+      <pubDate>Tue, 19 Dec 2006 15:00:00 PST</pubDate>
+    </item>
+    <item>
+      <title>Announcing a New Executable Ribbon Notepad Demo built with the upcoming ExpressBars v6</title>
+      <link>https://www.devexpress.com/Home/Announces/ExpressBars6RibbonDemo.xml</link>
+      <description>December 1, 2006 - We are happy to announce the immediate availability of the executable Ribbon Notepad Demo built with the upcoming ExpressBars Suite v6 – the only comprehensive toolbar-menu &amp;amp; docking system for the VCL.</description>
+      <category>News for Delphi/C++Builder Developers</category>
+      <pubDate>Fri, 01 Dec 2006 15:00:00 PST</pubDate>
+    </item>
+    <item>
+      <title>Developer Express Announces DXperience 2006 vol 3</title>
+      <link>https://www.devexpress.com/Home/Announces/DXperience2006v3.xml</link>
+      <description>November 20, 2006 - Developer Express is proud to announce the immediate availability of DXperience v2006, vol 3. </description>
+      <category>News for Visual Studio Developers</category>
+      <pubDate>Mon, 20 Nov 2006 15:00:00 PST</pubDate>
+    </item>
+    <item>
+      <title>ExpressBars v6 Beta is Available to Subscribers</title>
+      <link>https://www.devexpress.com/Home/Announces/ExpressBars6Beta.xml</link>
+      <description>November 17, 2006 - We are happy to announce the immediate availability of the ExpressBars v6 Beta to our active VCL Subscribers. ExpressBars v6 represents the most significant upgrade to this product library since its initial release over 7 years ago. Among key features introduced in v6 is support for Microsoft's newest toolbar/menu system – the Ribbon.</description>
+      <category>News for Delphi/C++Builder Developers</category>
+      <pubDate>Fri, 17 Nov 2006 15:00:00 PST</pubDate>
+    </item>
+    <item>
+      <title>The ExpressQuantumGrid Suite v6 is Now Available</title>
+      <link>https://www.devexpress.com/Home/Announces/ExpressQuantumGrid6.xml</link>
+      <description>November 17, 2006 - We are happy to announce the immediate availability of the ExpressQuantumGrid Suite v6 – the most comprehensive and feature rich product library of its kind for the VCL. </description>
+      <category>News for Delphi/C++Builder Developers</category>
+      <pubDate>Fri, 17 Nov 2006 15:00:00 PST</pubDate>
+    </item>
+    <item>
+      <title>Developer Express Announces DXperience 2006 vol 2</title>
+      <link>https://www.devexpress.com/Home/Announces/DXperience2006v2.xml</link>
+      <description>August 24, 2006 - Developer Express is proud to announce the immediate availability of DXperience v2006, vol 2.</description>
+      <category>News for Visual Studio Developers</category>
+      <pubDate>Thu, 24 Aug 2006 15:00:00 PST</pubDate>
+    </item>
+  </channel>
+</rss>

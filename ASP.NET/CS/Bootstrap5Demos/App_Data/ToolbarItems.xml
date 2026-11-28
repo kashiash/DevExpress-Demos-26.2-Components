@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Toolbar>
+  <Item Name="Print" Icon="fa fa-print"></Item>
+  <Item Name="Undo" Icon="fa fa-undo"></Item>
+  <Item Name="Redo" Icon="fa fa-redo"></Item>
+  <Item Name="Plain Format" Icon="fa fa-paint-brush"></Item>
+  <Item Text="Zoom" Icon="fa fa-zoom" BeginGroup="true">
+    <Item Text="100%"></Item>
+    <Item Text="90%"></Item>
+    <Item Text="75%"></Item>
+    <Item Text="50%"></Item>
+  </Item>
+  <Item Name="Bold" Icon="fa fa-bold" BeginGroup="True"></Item>
+  <Item Name="Italic" Icon="fa fa-italic"></Item>
+  <Item Name="Underline" Icon="fa fa-underline"></Item>
+  <Item Name="LeftAlign" Icon="fa fa-align-left" BeginGroup="True"></Item>
+  <Item Name="CenterAlign" Icon="fa fa-align-center"></Item>
+  <Item Name="RightAlign" Icon="fa fa-align-right"></Item>
+  <Item Name="JustifyAlign" Icon="fa fa-align-justify"></Item>
+</Toolbar>

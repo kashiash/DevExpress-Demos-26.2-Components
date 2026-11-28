@@ -1,0 +1,58 @@
+﻿@using DevExtreme.NETCore.Demos.Models.TreeList
+
+@model IEnumerable<Employee>
+
+@(Html.DevExtreme().TreeList<Employee>()
+    .ID("employees")
+    .DataSource(Model)
+    .KeyExpr("ID")
+    .ParentIdExpr("HeadID")
+    .ColumnFixing(c => c.Enabled(true))
+    .ShowRowLines(true)
+    .ShowBorders(true)
+    .ColumnAutoWidth(true)
+    .AutoExpandAll(true)
+    .Columns(columns => {
+        columns.Add()
+            .Caption("Employee")
+            .Fixed(true)
+            .CalculateCellValue(@<text>
+                function(data) {
+                    return [data.Prefix,
+                        data.FirstName, data.LastName]
+                        .join(" ");
+                }
+            </text>);
+
+        columns.AddFor(m => m.Title)
+            .Alignment(HorizontalAlignment.Right);
+
+        columns.AddFor(m => m.Address)
+            .Fixed(true)
+            .FixedPosition(FixedPosition.Sticky);
+
+        columns.AddFor(m => m.City);
+
+        columns.AddFor(m => m.Zipcode);
+
+        columns.AddFor(m => m.State);
+
+        columns.AddFor(m => m.Department)
+            .Fixed(true)
+            .FixedPosition(FixedPosition.Right);
+
+        columns.AddFor(m => m.BirthDate)
+            .DataType(GridColumnDataType.Date);
+
+        columns.AddFor(m => m.HireDate)
+            .DataType(GridColumnDataType.Date);
+
+        columns.AddFor(m => m.HomePhone);
+
+        columns.AddFor(m => m.MobilePhone);
+
+        columns.AddFor(m => m.Email);
+
+        columns.AddFor(m => m.Skype);
+    })
+)

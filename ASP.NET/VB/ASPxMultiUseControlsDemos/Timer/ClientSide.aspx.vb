@@ -1,0 +1,14 @@
+Imports DevExpress.Web.Demos
+Imports System
+Imports System.Web.UI
+Imports System.Web.UI.WebControls
+
+Namespace DevExpress.Web.Demos
+    Partial Public Class Timer_ClientSide
+        Inherits Page
+
+        Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs)
+            DemoHelper.Instance.ControlAreaMaxWidth = Unit.Percentage(100)
+        End Sub
+    End Class
+End Namespace

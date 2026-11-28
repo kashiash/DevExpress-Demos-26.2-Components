@@ -1,0 +1,31 @@
+﻿@namespace BlazorDemo.CRM.Client.Components.Shared
+
+@if(!string.IsNullOrEmpty(Value)) {
+    <span class="@(string.Join(' ', "status", StatusClass, GetFocusedClass()))">@Value</span>
+}
+
+@code {
+    [Parameter]
+    public string? Value { get; set; }
+    [Parameter]
+    public bool IsFocused { get; set; }
+
+    string GetFocusedClass() => IsFocused ? "status-focused" : string.Empty;
+
+    string StatusClass => Value switch {
+        "Salaried" => "status-salaried",
+        "Commission" => "status-commission",
+        "Terminated" => "status-terminated",
+
+        "Completed" => "status-completed",
+        "Open" => "status-open",
+        "In Progress" => "status-inprogress",
+        "Deferred" => "status-deferred",
+
+        "High" => "priority-high",
+        "Normal" => "priority-normal",
+        "Low" => "priority-low",
+
+        _ => string.Empty
+    };
+}

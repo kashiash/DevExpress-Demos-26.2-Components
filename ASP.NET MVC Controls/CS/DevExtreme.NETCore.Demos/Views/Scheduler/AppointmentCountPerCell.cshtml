@@ -1,0 +1,39 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.LimitAppointmentCountPerCellModel
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model.Appointments)
+    .TimeZone("America/Los_Angeles")
+    .Views(views => {
+        views.Add()
+            .Name("Auto Mode")
+            .Type(SchedulerViewType.Month)
+            .MaxAppointmentsPerCell(MaxAppointmentsPerCell.Auto);
+
+        views.Add()
+            .Name("Unlimited Mode")
+            .Type(SchedulerViewType.Month)
+            .MaxAppointmentsPerCell(MaxAppointmentsPerCell.Unlimited);
+
+        views.Add()
+            .Name("Numeric Mode")
+            .Type(SchedulerViewType.Month)
+            .MaxAppointmentsPerCell(2);
+    })
+    .CurrentView("Auto Mode")
+    .CurrentDate(new DateTime(2021, 3, 25))
+    .Resources(res => {
+        res.Add()
+            .FieldExpr("RoomId")
+            .ValueExpr("Id")
+            .DisplayExpr("Text")
+            .ColorExpr("Color")
+            .Label("Room")
+            .Icon("conferenceroomoutline")
+            .DataSource(Model.Resources);
+    })
+    .Height(730)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+)

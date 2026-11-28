@@ -1,0 +1,14 @@
+﻿@inject IWebHostEnvironment env
+
+@{
+    var documentPath = System.IO.Path.Combine(
+        env.ContentRootPath,
+        DirectoryManagmentUtils.GetDocumentSampleFolderPath(Context), "InvestmentPortfolio.xlsx");
+}
+@(Html.DevExpress()
+    .Spreadsheet("spreadsheet")
+    .Height("500px")
+    .Width("100%")
+    .DocumentRequestHandlerUrl(Url.Action("DxDocumentRequest"))
+    .Open(documentPath)
+)

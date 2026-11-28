@@ -1,0 +1,3 @@
+Use DevExpress Blazor [Icon APIs](https://docs.devexpress.com/Blazor/DevExpress.Images.Blazor) to specify an icon set, palette, size, or any combination of these parameters. Current theme and size mode determine values for unspecified parameters. If the DevExpress Icon Library does not contain the specified icon, the component renders empty space.
+
+This demo uses full icon identifiers to display static icons within [DevExpress Blazor Button](https://docs.devexpress.com/Blazor/405052/components/utility-controls/button) components. Static icons, unlike adaptive icons, remain unchanged when you switch themes or modify UI settings.

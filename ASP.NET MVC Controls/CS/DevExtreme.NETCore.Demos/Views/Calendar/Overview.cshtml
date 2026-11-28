@@ -1,0 +1,169 @@
+﻿@{
+    var zoomLevels = new[] { "month", "year", "decade", "century" };
+    var weekNumberRules = new[] { "auto", "firstDay", "firstFourDays", "fullWeek" };
+    var weekDays = new[] {
+        new { Id = 0, Text = "Sunday" },
+        new { Id = 1, Text = "Monday" },
+        new { Id = 2, Text = "Tuesday" },
+        new { Id = 3, Text = "Wednesday" },
+        new { Id = 4, Text = "Thursday" },
+        new { Id = 5, Text = "Friday" },
+        new { Id = 6, Text = "Saturday" },
+    };
+}
+
+<div id="calendar-demo">
+    <div class="calendar-container">
+        @(Html.DevExtreme().Calendar()
+            .ID("calendar-container")
+            .Value(DateTime.Now)
+            .Disabled(false)
+            .FirstDayOfWeek(DayOfWeek.Sunday)
+            .ZoomLevel(CalendarZoomLevel.Month)
+            .OnValueChanged("calendar_valueChanged")
+            .OnOptionChanged("calendar_optionChanged")
+        )
+    </div>
+    <div class="options">
+        <div class="caption">Options</div>
+        <div class="option">
+            <span>Zoom level</span>
+            @(Html.DevExtreme().SelectBox()
+                .ID("zoom-level")
+                .InputAttr("aria-label", "Zoom Level")
+                .DataSource(zoomLevels)
+                .Value(zoomLevels[0])
+                .OnValueChanged("zoomLevel_changed")
+            )
+        </div>
+        <div class="option">
+            <span>Selected date</span>
+            @(Html.DevExtreme().DateBox()
+                .InputAttr("aria-label", "Date")
+                .ID("selected-date")
+                .Value(DateTime.Now)
+                .OnValueChanged("selectedDate_changed")
+            )
+        </div>
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .Text("Use custom cell template")
+                .Value(false)
+                .OnValueChanged("useCustomTemplate")
+            )
+        </div>
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .Text("Disable the calendar")
+                .OnValueChanged("disabledState_changed")
+            )
+        </div>
+        <div class="caption option">
+            <span>Week numeration</span>
+        </div>
+        <div class="option">
+            @(Html.DevExtreme().CheckBox()
+                .Text("Show week numbers")
+                .OnValueChanged("showWeekNumbers_changed")
+            )
+        </div>
+        <div class="option">
+            <span>First day of week</span>
+            @(Html.DevExtreme().SelectBox()
+                .DataSource(weekDays)
+                .Value(DayOfWeek.Sunday)
+                .InputAttr("aria-label", "First Day of Week")
+                .ValueExpr("Id")
+                .DisplayExpr("Text")
+                .OnValueChanged("firstDayOfWeek_changed")
+            )
+        </div>
+        <div class="option">
+            <span>Week number rule</span>
+            @(Html.DevExtreme().SelectBox()
+                .DataSource(weekNumberRules)
+                .Value(WeekNumberRule.Auto)
+                .InputAttr("aria-label", "Week Number Rule")
+                .OnValueChanged("weekNumberRule_changed")
+            )
+        </div>
+    </div>
+</div>
+
+<script>
+    var date = new Date().getTime();
+
+    function getCalendarInstance() {
+        return $("#calendar-container").dxCalendar("instance");
+    }
+
+    function getDateBoxInstance() {
+        return $("#selected-date").dxDateBox("instance");
+    }
+
+    function isWeekend(date) {
+        var day = date.getDay();
+
+        return day === 0 || day === 6;
+    }
+
+    function getCellTemplate(data) {
+        var cssClass = "";
+
+        if (data.view === 'month') {
+            if (!data.date) {
+                cssClass = "week-number";
+            } else {
+                if (isWeekend(data.date))
+                    cssClass = "weekend";
+
+                $.each([[1, 0], [4, 6], [25, 11]], function (_, item) {
+                    if(data.date.getDate() === item[0] && data.date.getMonth() === item[1]) {
+                        cssClass = "holiday";
+                        return false;
+                    }
+                });
+            }
+        }
+
+        return "<span class='" + cssClass + "'>" + data.text + "</span>";
+    }
+
+    function calendar_valueChanged(data) {
+        getDateBoxInstance().option("value", data.value);
+    }
+
+    function calendar_optionChanged(data) {
+        if (data.name === 'zoomLevel') {
+            $("#zoom-level").dxSelectBox("instance").option('value', data.value);
+        }
+    }
+
+    function firstDayOfWeek_changed(data) {
+        getCalendarInstance().option("firstDayOfWeek", data.value);
+    }
+
+    function weekNumberRule_changed(data) {
+        getCalendarInstance().option("weekNumberRule", data.value);
+    }
+
+    function showWeekNumbers_changed(data) {
+        getCalendarInstance().option("showWeekNumbers", data.value);
+    }
+
+    function useCustomTemplate(data) {
+        getCalendarInstance().option("cellTemplate", data.value ? getCellTemplate : "cell");
+    }
+
+    function disabledState_changed(data) {
+        getCalendarInstance().option("disabled", data.value);
+    }
+
+    function zoomLevel_changed(data) {
+        getCalendarInstance().option("zoomLevel", data.value);
+    }
+
+    function selectedDate_changed(data) {
+        getCalendarInstance().option("value", data.value);
+    }
+</script>

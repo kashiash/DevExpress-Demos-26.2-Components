@@ -1,0 +1,91 @@
+[
+  {
+    "outputFileName": "Scripts/bundle.scripts.js",
+    "inputFiles": [
+      "Scripts/jquery.min.js",
+      "Scripts/jquery.mCustomScrollbar.concat.min.js",
+      "Scripts/jquery.qrcode.min.js",
+      "Scripts/URI.js",
+      "Scripts/highlight.min.js",
+      "Scripts/clipboard.min.js",
+      "Scripts/codemirror.bundle.min.js",
+      "Scripts/common.js",
+      "Scripts/search.js",
+      "Scripts/pages.js"
+    ],
+    "minify": {
+      "enabled": false
+    }
+  },
+  {
+    "outputFileName": "Scripts/bundle.scripts-landing.js",
+    "inputFiles": [
+      "Scripts/jquery.min.js",
+      "Scripts/jquery.mCustomScrollbar.concat.min.js",
+      "Scripts/jquery.parallax.min.js",
+      "Scripts/common.js",
+      "Scripts/search.js",
+      "Scripts/landing.js"
+    ],
+    "minify": {
+      "enabled": false
+    }
+  },
+  {
+    "outputFileName": "Scripts/bundle.scripts-iframe-document.js",
+    "inputFiles": [
+      "Scripts/jquery.min.js",
+      "Scripts/jquery.mCustomScrollbar.concat.min.js",
+      "Scripts/iframe-document.js"
+    ],
+    "minify": {
+      "enabled": false
+    }
+  },
+  {
+    "outputFileName": "Content/bundle.styles.css",
+    "inputFiles": [
+      "Content/demo-icons.css",
+      "Content/jquery.mCustomScrollbar.min.css",
+      "Content/fontawesome.css",
+      "Content/highlightjs.default.css",
+      "Content/lint.css",
+      "Content/common.css",
+      "Content/themes.css",
+      "Content/pages.css",
+      "Content/controls.css",
+      "Content/iframe-viewer.css",
+      "Content/demos.css"
+    ],
+    "minify": {
+      "enabled": false
+    }
+  },
+  {
+    "outputFileName": "Content/bundle.styles-landing.css",
+    "inputFiles": [
+      "Content/demo-icons.css",
+      "Content/jquery.mCustomScrollbar.min.css",
+      "Content/fontawesome.css",
+      "Content/bootstrap.min.css",
+      "Content/common.css",
+      "Content/landing.css"
+    ],
+    "minify": {
+      "enabled": false
+    }
+  },
+  {
+    "outputFileName": "Content/bundle.styles-iframe-document.css",
+    "inputFiles": [
+      "Content/fontawesome.css",
+      "Content/jquery.mCustomScrollbar.min.css",
+      "Content/iframe-document.css",
+      "Content/controls.css",
+      "Content/themes.css"
+    ],
+    "minify": {
+      "enabled": false
+    }
+  }
+]

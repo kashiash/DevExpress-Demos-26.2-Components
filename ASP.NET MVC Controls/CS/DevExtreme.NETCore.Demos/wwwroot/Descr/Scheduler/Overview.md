@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core Scheduler is a jQuery-powered client-side component with features like multiple calendar views, time zone support, and current time indication. You can configure it with Razor C# syntax. You can use it in MVC views and Razor Pages.
+<!--split-->

@@ -1,0 +1,49 @@
+﻿@page "/Grid/Selection/FocusedRow"
+@layout DataProviderAccessArea<INwindDataProvider>
+
+<DemoPageSectionComponent Id="Grid-Selection-FocusedRow" ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        @inject NwindDataService NwindDataService
+
+        <div class="grid-container">
+
+            <DxGrid Data="Orders"
+                    FocusedRowEnabled="true"
+                    FocusedRowChanged="OnFocusedRowChanged"
+                    SizeMode="Params.SizeMode"
+                    VirtualScrollingEnabled="true"
+                    HighlightRowOnHover="true">
+                <Columns>
+                    <DxGridDataColumn FieldName="ShipName" Width="30%" />
+                    <DxGridDataColumn FieldName="Address" UnboundExpression="[ShipCity] + ' - ' + [ShipAddress]" UnboundType="GridUnboundColumnType.String" />
+                    <DxGridDataColumn Caption="Date" FieldName="RequiredDate" Width="100" />
+                </Columns>
+            </DxGrid>
+
+            <GridSelectionProductsPanel Caption="Products:"
+                                        AriaLabel="Products"
+                                        Data="@ProductsInOrder"
+                                        SizeMode="Params.SizeMode" />
+
+        </div>
+
+        @code {
+            IEnumerable<Order> Orders { get; set; }
+            ILookup<int, Product> OrderProducts { get; set; }
+
+            IEnumerable<Product> ProductsInOrder { get; set; } = Array.Empty<Product>();
+
+            protected override async Task OnInitializedAsync() {
+                var products = await NwindDataService.GetProductsAsync();
+                var orderDetails = await NwindDataService.GetOrderDetailsAsync();
+                OrderProducts = orderDetails.Join(products, d => d.ProductId, p => p.ProductId, (d, p) => (d.OrderId, Product: p))
+                    .ToLookup(x => x.OrderId, x => x.Product);
+                Orders = await NwindDataService.GetOrdersAsync();
+            }
+
+            void OnFocusedRowChanged(GridFocusedRowChangedEventArgs e) {
+                ProductsInOrder = e.DataItem is Order order ? OrderProducts[order.OrderId] : Array.Empty<Product>();
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

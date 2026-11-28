@@ -1,0 +1,33 @@
+#gridContainer {
+    height: 450px;
+}
+
+.dx-row img {
+    height: 100px;
+}
+
+#gridContainer tr.main-row td:not(:first-child) {
+    height: 21px;
+}
+
+#gridContainer tr.notes-row {
+    white-space: normal;
+    vertical-align: top;
+}
+
+#gridContainer tr.notes-row td {
+    height: 70px;
+    color: var(--dxds-color-content-subtler, #999);
+}
+
+#gridContainer tbody.dx-state-hover {
+    background-color: var(--dxds-color-bg-hovered, #ebebeb);
+}
+
+#gridContainer tbody.dx-state-hover tr.main-row td {
+    color: var(--dxds-color-content, #000);
+}
+
+#gridContainer tbody.dx-state-hover tr.notes-row td {
+    color: var(--dxds-color-content-subtler, #888);
+}

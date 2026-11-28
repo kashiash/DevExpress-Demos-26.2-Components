@@ -1,0 +1,21 @@
+﻿@using DevExpress.ExpressApp.Utils
+@using OutlookInspiredDemo.Blazor.Server
+
+<XafImage @attributes="Attributes" ImageName="@imageName" Size="@Size" Color="@Color" CssClass="@CssClass" Styles="@Styles" />
+
+
+@code {
+    [Parameter] public Type ObjectType { get; set; }
+    [Parameter] public string Styles { get; set; }
+    [Parameter] public string Color { get; set; }
+    [Parameter] public int Size { get; set; } = 16;
+    [Parameter] public string CssClass { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object> Attributes { get; set; }
+
+    private string imageName;
+
+    protected override void OnParametersSet() {
+        base.OnParametersSet();
+        imageName = CaptionHelper.ApplicationModel.BOModel.GetClass(ObjectType).ImageName;
+    }
+}

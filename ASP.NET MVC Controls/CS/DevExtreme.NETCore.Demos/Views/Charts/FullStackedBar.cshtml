@@ -1,0 +1,42 @@
+﻿@(Html.DevExtreme().Chart()
+    .ID("chart")
+    .CommonSeriesSettings(s => s
+        .ArgumentField("Country")
+        .Type(SeriesType.FullStackedBar)
+    )
+    .Series(s => {
+        s.Add().ValueField("Hydro").Name("Hydro-electric");
+        s.Add().ValueField("Oil").Name("Oil");
+        s.Add().ValueField("Gas").Name("Natural gas");
+        s.Add().ValueField("Coal").Name("Coal");
+        s.Add().ValueField("Nuclear").Name("Nuclear");
+    })
+    .Legend(l => l
+        .VerticalAlignment(VerticalEdge.Top)
+        .HorizontalAlignment(HorizontalAlignment.Center)
+        .ItemTextPosition(Position.Right)
+    )
+    .Title(t => t
+        .Text("Energy Consumption in 2024")
+        .Subtitle(s => s.Text("(Millions of Tons, Oil Equivalent)"))
+    )
+    .Export(e => e.Enabled(true))
+    .Tooltip(t => t
+        .Enabled(true)
+        .CustomizeTooltip(@<text>
+            function(arg) {
+                return {
+                    text: arg.percentText + " - " + arg.valueText
+                };
+            }
+        </text>)
+    )
+    .DataSource(new[] {
+        new { Country = "USA", Hydro = 60, Oil = 940, Gas = 910, Coal = 210, Nuclear = 230 },
+        new { Country = "Japan", Hydro = 22, Oil = 170, Gas = 85, Coal = 120, Nuclear = 35 },
+        new { Country = "India", Hydro = 40, Oil = 260, Gas = 60, Coal = 620, Nuclear = 10 },
+        new { Country = "Germany", Hydro = 7, Oil = 110, Gas = 85, Coal = 35, Nuclear = 5 },
+        new { Country = "Canada", Hydro = 90, Oil = 110, Gas = 120, Coal = 5, Nuclear = 20 },
+        new { Country = "Brazil", Hydro = 110, Oil = 150, Gas = 50, Coal = 15, Nuclear = 5 },
+    })
+)

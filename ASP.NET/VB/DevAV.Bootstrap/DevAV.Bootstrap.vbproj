@@ -1,0 +1,476 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{36D139A3-7365-4CF7-A2E6-97EA78B27B78}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace></RootNamespace>
+    <AssemblyName>DevAV.Bootstrap</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp"><Private>False</Private></Reference>
+    <Reference Include="System.Web.DynamicData"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Entity"><Private>False</Private></Reference>
+    <Reference Include="System.Web.ApplicationServices"><Private>False</Private></Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations"><Private>False</Private></Reference>
+    <Reference Include="System"><Private>False</Private></Reference>
+    <Reference Include="System.Data"><Private>False</Private></Reference>
+    <Reference Include="System.Core"><Private>False</Private></Reference>
+    <Reference Include="System.Data.DataSetExtensions"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Extensions"><Private>False</Private></Reference>
+    <Reference Include="System.Xml.Linq"><Private>False</Private></Reference>
+    <Reference Include="System.Drawing"><Private>False</Private></Reference>
+    <Reference Include="System.Web"><Private>False</Private></Reference>
+    <Reference Include="System.Xml"><Private>False</Private></Reference>
+    <Reference Include="System.Configuration"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Services"><Private>False</Private></Reference>
+    <Reference Include="System.EnterpriseServices"><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.Bootstrap.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2.Web">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2.Web.WebForms">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraReports.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.DevAV.v26.2.Reports">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.DevAV.v26.2.Data">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Images.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Mvvm.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Office.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Web" />
+    <Import Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\DevAV.mdf" />
+    <Content Include="App_Data\Menu.xml" />
+    <Content Include="App_Data\States.xml" />
+    <Content Include="App_Data\Themes.xml" />
+    <Content Include="Content\delete.svg" />
+    <Content Include="Content\edit.svg" />
+    <Content Include="Content\fontawesome\css\all.css" />
+    <Content Include="Content\fontawesome\css\brands.css" />
+    <Content Include="Content\fontawesome\css\fontawesome.css" />
+    <Content Include="Content\fontawesome\css\regular.css" />
+    <Content Include="Content\fontawesome\css\solid.css" />
+    <Content Include="Content\fontawesome\css\svg-with-js.css" />
+    <Content Include="Content\fontawesome\css\v4-shims.css" />
+    <Content Include="Content\fontawesome\css\v4-shims.min.css" />
+    <Content Include="Content\fontawesome\webfonts\fa-brands-400.svg" />
+    <Content Include="Content\fontawesome\webfonts\fa-regular-400.svg" />
+    <Content Include="Content\fontawesome\webfonts\fa-solid-900.svg" />
+    <Content Include="Content\Images\DefaultEmployee.png" />
+    <Content Include="Content\Images\FooterLogo.png" />
+    <Content Include="Content\Images\MainLogo.svg" />
+    <Content Include="Content\Images\Priority\Priority1.png" />
+    <Content Include="Content\Images\Priority\Priority2.png" />
+    <Content Include="Content\Images\Priority\Priority3.png" />
+    <Content Include="Content\Images\Priority\Priority4.png" />
+    <Content Include="Content\Images\ReportLogo.png" />
+    <Content Include="Content\site.css" />
+    <Content Include="Content\themes\default\bootstrap.min.css" />
+    <Content Include="Content\themes\materia\bootstrap.min.css" />
+    <Content Include="Content\themes\office-white\bootstrap.min.css" />
+    <Content Include="Content\themes\purple\bootstrap.min.css" />
+    <Content Include="Customers.aspx" />
+    <Content Include="Dashboard.aspx" />
+    <Content Include="Default.aspx" />
+    <Content Include="DocumentViewer.aspx" />
+    <Content Include="Employees.aspx" />
+    <Content Include="Fonts\demo.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Products.aspx" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\jquery.min.js" />
+    <Content Include="Scripts\popper.js" />
+    <Content Include="Scripts\site.js" />
+    <Content Include="Tasks.aspx" />
+    <Content Include="UserControls\Charts\ProductSalesOpportunitiesChart.ascx" />
+    <Content Include="UserControls\Charts\ProductsOpportunitiesChart.ascx" />
+    <Content Include="UserControls\Charts\ProductsRevenueAnalysisChart.ascx" />
+    <Content Include="UserControls\Charts\ProductsRevenueChart.ascx" />
+    <Content Include="UserControls\EditForms\CustomerEmployeeEditForm.ascx" />
+    <Content Include="UserControls\EditForms\EmployeeEditForm.ascx" />
+    <Content Include="UserControls\EditForms\EvaluationEditForm.ascx" />
+    <Content Include="UserControls\EditForms\TaskEditForm.ascx" />
+    <Content Include="UserControls\PageViewerPopup.ascx" />
+    <Content Include="UserControls\RevenueAnalysisPopup.ascx" />
+    <Content Include="UserControls\ViewControls\ContactsImageSlider.ascx" />
+    <Content Include="UserControls\ViewControls\Customers_Master.ascx" />
+    <Content Include="UserControls\ViewControls\EmployeesCardView_Detail.ascx" />
+    <Content Include="UserControls\ViewControls\EmployeesCardView_Master.ascx" />
+    <Content Include="UserControls\ViewControls\EmployeesGridView_Detail.ascx" />
+    <Content Include="UserControls\ViewControls\EmployeesGridView_Master.ascx" />
+    <Content Include="UserControls\ViewControls\Products_Detail.ascx" />
+    <Content Include="UserControls\ViewControls\Products_Master.ascx" />
+    <Content Include="UserControls\ViewControls\StoresImageSlider.ascx" />
+    <Content Include="UserControls\ViewControls\TasksCardView.ascx" />
+    <Content Include="UserControls\ViewControls\TasksGridView.ascx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Customers.aspx.designer.vb">
+      <DependentUpon>Customers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard.aspx.designer.vb">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DocumentViewer.aspx.designer.vb">
+      <DependentUpon>DocumentViewer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Employees.aspx.designer.vb">
+      <DependentUpon>Employees.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Code\BasePage.vb" />
+    <Compile Include="Code\DataProvider.vb" />
+    <Compile Include="Code\DemoUtils.vb" />
+    <Compile Include="Code\Themes.vb" />
+    <Compile Include="Code\UnsupportedBrowserHttpModule.vb" />
+    <Compile Include="Customers.aspx.vb">
+      <DependentUpon>Customers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Dashboard.aspx.vb">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DocumentViewer.aspx.vb">
+      <DependentUpon>DocumentViewer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Employees.aspx.vb">
+      <DependentUpon>Employees.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Products.aspx.vb">
+      <DependentUpon>Products.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Products.aspx.designer.vb">
+      <DependentUpon>Products.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="Root.Master.vb">
+      <DependentUpon>Root.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Root.Master.designer.vb">
+      <DependentUpon>Root.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.master.vb">
+      <DependentUpon>Site.master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.master.designer.vb">
+      <DependentUpon>Site.master</DependentUpon>
+    </Compile>
+    <Compile Include="Tasks.aspx.vb">
+      <DependentUpon>Tasks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tasks.aspx.designer.vb">
+      <DependentUpon>Tasks.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Charts\ProductSalesOpportunitiesChart.ascx.vb">
+      <DependentUpon>ProductSalesOpportunitiesChart.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\Charts\ProductSalesOpportunitiesChart.ascx.designer.vb">
+      <DependentUpon>ProductSalesOpportunitiesChart.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Charts\ProductsOpportunitiesChart.ascx.vb">
+      <DependentUpon>ProductsOpportunitiesChart.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\Charts\ProductsOpportunitiesChart.ascx.designer.vb">
+      <DependentUpon>ProductsOpportunitiesChart.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Charts\ProductsRevenueAnalysisChart.ascx.vb">
+      <DependentUpon>ProductsRevenueAnalysisChart.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\Charts\ProductsRevenueAnalysisChart.ascx.designer.vb">
+      <DependentUpon>ProductsRevenueAnalysisChart.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Charts\ProductsRevenueChart.ascx.vb">
+      <DependentUpon>ProductsRevenueChart.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\Charts\ProductsRevenueChart.ascx.designer.vb">
+      <DependentUpon>ProductsRevenueChart.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\EditForms\CustomerEmployeeEditForm.ascx.vb">
+      <DependentUpon>CustomerEmployeeEditForm.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\EditForms\CustomerEmployeeEditForm.ascx.designer.vb">
+      <DependentUpon>CustomerEmployeeEditForm.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\EditForms\EmployeeEditForm.ascx.vb">
+      <DependentUpon>EmployeeEditForm.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\EditForms\EmployeeEditForm.ascx.designer.vb">
+      <DependentUpon>EmployeeEditForm.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\EditForms\EvaluationEditForm.ascx.vb">
+      <DependentUpon>EvaluationEditForm.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\EditForms\EvaluationEditForm.ascx.designer.vb">
+      <DependentUpon>EvaluationEditForm.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\EditForms\TaskEditForm.ascx.vb">
+      <DependentUpon>TaskEditForm.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\EditForms\TaskEditForm.ascx.designer.vb">
+      <DependentUpon>TaskEditForm.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\PageViewerPopup.ascx.vb">
+      <DependentUpon>PageViewerPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\PageViewerPopup.ascx.designer.vb">
+      <DependentUpon>PageViewerPopup.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\RevenueAnalysisPopup.ascx.vb">
+      <DependentUpon>RevenueAnalysisPopup.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\RevenueAnalysisPopup.ascx.designer.vb">
+      <DependentUpon>RevenueAnalysisPopup.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\ContactsImageSlider.ascx.vb">
+      <DependentUpon>ContactsImageSlider.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\ContactsImageSlider.ascx.designer.vb">
+      <DependentUpon>ContactsImageSlider.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\Customers_Master.ascx.vb">
+      <DependentUpon>Customers_Master.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\Customers_Master.ascx.designer.vb">
+      <DependentUpon>Customers_Master.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\EmployeesCardView_Detail.ascx.vb">
+      <DependentUpon>EmployeesCardView_Detail.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\EmployeesCardView_Detail.ascx.designer.vb">
+      <DependentUpon>EmployeesCardView_Detail.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\EmployeesCardView_Master.ascx.vb">
+      <DependentUpon>EmployeesCardView_Master.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\EmployeesCardView_Master.ascx.designer.vb">
+      <DependentUpon>EmployeesCardView_Master.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\EmployeesGridView_Detail.ascx.vb">
+      <DependentUpon>EmployeesGridView_Detail.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\EmployeesGridView_Detail.ascx.designer.vb">
+      <DependentUpon>EmployeesGridView_Detail.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\EmployeesGridView_Master.ascx.vb">
+      <DependentUpon>EmployeesGridView_Master.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\EmployeesGridView_Master.ascx.designer.vb">
+      <DependentUpon>EmployeesGridView_Master.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\Products_Detail.ascx.vb">
+      <DependentUpon>Products_Detail.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\Products_Detail.ascx.designer.vb">
+      <DependentUpon>Products_Detail.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\Products_Master.ascx.vb">
+      <DependentUpon>Products_Master.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\Products_Master.ascx.designer.vb">
+      <DependentUpon>Products_Master.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\StoresImageSlider.ascx.vb">
+      <DependentUpon>StoresImageSlider.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\StoresImageSlider.ascx.designer.vb">
+      <DependentUpon>StoresImageSlider.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\TasksCardView.ascx.vb">
+      <DependentUpon>TasksCardView.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\TasksCardView.ascx.designer.vb">
+      <DependentUpon>TasksCardView.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\TasksGridView.ascx.vb">
+      <DependentUpon>TasksGridView.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ViewControls\TasksGridView.ascx.designer.vb">
+      <DependentUpon>TasksGridView.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\fontawesome\webfonts\fa-brands-400.eot" />
+    <Content Include="Content\fontawesome\webfonts\fa-brands-400.ttf" />
+    <Content Include="Content\fontawesome\webfonts\fa-brands-400.woff" />
+    <Content Include="Content\fontawesome\webfonts\fa-brands-400.woff2" />
+    <Content Include="Content\fontawesome\webfonts\fa-regular-400.eot" />
+    <Content Include="Content\fontawesome\webfonts\fa-regular-400.ttf" />
+    <Content Include="Content\fontawesome\webfonts\fa-regular-400.woff" />
+    <Content Include="Content\fontawesome\webfonts\fa-regular-400.woff2" />
+    <Content Include="Content\fontawesome\webfonts\fa-solid-900.eot" />
+    <Content Include="Content\fontawesome\webfonts\fa-solid-900.ttf" />
+    <Content Include="Content\fontawesome\webfonts\fa-solid-900.woff" />
+    <Content Include="Content\fontawesome\webfonts\fa-solid-900.woff2" />
+    <Content Include="Fonts\demo.eot" />
+    <Content Include="Fonts\demo.ttf" />
+    <Content Include="Fonts\demo.woff" />
+    <Content Include="Fonts\demo.woff2" />
+    <Content Include="Root.Master" />
+    <Content Include="Site.master" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
+    <PackageReference Include="EntityFramework" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="System.Security.AccessControl" />
+    <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61002/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

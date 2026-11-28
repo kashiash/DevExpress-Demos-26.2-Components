@@ -1,0 +1,86 @@
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+
+@(Html.DevExtreme().DataGrid<DevExtreme.NETCore.Demos.Models.Northwind.Order>()
+    .ID("gridContainer")
+    .DataSource(d => d.WebApi()
+        .Controller("DataGridBatchUpdateWebApi")
+        .LoadAction("Orders")
+        .Key("OrderID")
+    )
+    .ShowBorders(true)
+    .RemoteOperations(true)
+    .RepaintChangesOnly(true)
+    .Editing(e => e
+        .Mode(GridEditMode.Batch)
+        .AllowAdding(true)
+        .AllowDeleting(true)
+        .AllowUpdating(true)
+    )
+    .Pager(p => p.Visible(true))
+    .Columns(columns =>
+        {
+        columns.AddFor(m => m.OrderID).AllowEditing(false);
+        columns.AddFor(m => m.ShipName);
+        columns.AddFor(m => m.ShipCountry);
+        columns.AddFor(m => m.ShipCity);
+        columns.AddFor(m => m.ShipAddress);
+        columns.AddFor(m => m.OrderDate).DataType(GridColumnDataType.Date);
+        columns.AddFor(m => m.Freight);
+    })
+    .OnSaving("onSaving")
+)
+<script>
+    function onSaving(e) {
+        e.cancel = true;
+
+        if (e.changes.length) {
+            const changes = normalizeChanges(e.changes);
+            e.promise = sendBatchRequest('@Url.RouteUrl(new { controller = "DataGridBatchUpdateWebApi", action = "Batch" })', changes,
+                { RequestVerificationToken: '@Xsrf.GetAndStoreTokens(ViewContext.HttpContext).RequestToken' }).done(() => {
+                e.component.refresh(true).done(() => {
+                    e.component.cancelEditData();
+                });
+            });
+        }
+    }
+
+    function normalizeChanges(changes) {
+        return changes.map(c => {
+            switch (c.type) {
+                case 'insert':
+                    return {
+                        type: c.type,
+                        data: c.data,
+                    };
+                case 'update':
+                    return {
+                        type: c.type,
+                        key: c.key,
+                        data: c.data,
+                    };
+                case 'remove':
+                    return {
+                        type: c.type,
+                        key: c.key,
+                    };
+            }
+        });
+    }
+
+    function sendBatchRequest(url, changes, headers) {
+        var d = $.Deferred();
+
+        $.ajax(url, {
+            method: "POST",
+            data: JSON.stringify(changes),
+            headers,
+            xhrFields: { withCredentials: true },
+            cache: false,
+            contentType: 'application/json'
+        }).done(d.resolve).fail(function (xhr) {
+            d.reject(xhr.responseJSON ? xhr.responseJSON.Message : xhr.statusText);
+        });
+
+        return d.promise();
+    }
+</script>

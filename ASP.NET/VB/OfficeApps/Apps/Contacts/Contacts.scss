@@ -1,0 +1,473 @@
+﻿@import "../../Content/Styles/_common.scss";
+
+/*$mobileSidePanelsDesktopMaxWidth: 260px;*/
+$rightPanelWidth: 280px;
+$mobileCardHeight: 70px;
+$tableCardHeight: 100px;
+$cardHeight: 100px;
+
+.app-left-panel .categories-menu .menu-item span.menu-item-count
+{
+    color: #666666;
+}
+
+.app-right-panel
+{
+    margin-top: 0;
+    max-width: 100%;
+    width: 100%;
+
+    > div
+    {
+        height: 100%;
+    }
+}
+
+.app-content-toolbar
+{
+    display: none;
+}
+
+@media (min-width: $minDesktopLayoutWidth)
+{
+    .app-right-panel
+    {
+        width: $rightPanelWidth;
+    }
+
+    .app-right-panel-active
+    {
+        padding-right: $rightPanelWidth !important;
+    }
+
+    .app-content-toolbar
+    {
+        display: block;
+    }
+}
+
+.contacts-container
+{
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow-y: hidden;
+
+    @media (min-width: $minDesktopLayoutWidth)
+    {
+        padding-left: 1em;
+        /*padding-right: 1.1em;*/
+    }
+
+    .current-group-info-wrapper
+    {
+        height: 72px;
+        display: none;
+
+        .group-name
+        {
+            padding-top: 5px;
+            display: block;
+            @include demoFont(20px);
+            color: #444;
+        }
+
+        .group-count
+        {
+            display: block;
+            @include demoFont(14px);
+            letter-spacing: 0.4px;
+            color: #999999;
+        }
+
+        @media (min-width: 1100px)
+        {
+            display: block;
+        }
+    }
+
+    .contacts-wrapper
+    {
+        box-sizing: border-box;
+        width: 100%;
+        border-bottom: 1px solid #f0f0f0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch; /* smooth scrolling for iOS */
+        .card-view-contacts
+        {
+            border-top: 1px solid #f0f0f0;
+
+            .group
+            {
+                padding: 0;
+                table-layout: fixed;
+                // TODO: remove; fix for iOS
+                tr:nth-child(3n)
+                {
+                    display: none;
+                }
+            }
+
+            .contacts-table
+            {
+                padding: 0;
+                border: none;
+            }
+
+            .selected
+            {
+                background-color: $focusedRowColor;
+            }
+
+            .contact
+            {
+                margin: 0;
+                padding: 0;
+                height: $mobileCardHeight;
+                border: none;
+                border-bottom: 1px solid #f0f0f0;
+
+                @media (min-width: $minDesktopLayoutWidth)
+                {
+                    height: $tableCardHeight;
+                }
+
+                .contact-avatar-wrapper
+                {
+                    width: $mobileCardHeight;
+                    height: $mobileCardHeight;
+                    vertical-align: middle;
+                    font-size: 0;
+                    padding: 0;
+
+                    @media (min-width: $minDesktopLayoutWidth)
+                    {
+                        width: $tableCardHeight;
+                        height: $tableCardHeight;
+                    }
+
+                    .contact-avatar img
+                    {
+                        max-width: $mobileCardHeight;
+                        max-height: $mobileCardHeight;
+
+                        @media (min-width: $minDesktopLayoutWidth)
+                        {
+                            margin-left: -11px;
+                            max-width: $tableCardHeight;
+                            max-height: $tableCardHeight;
+                        }
+                    }
+
+                    .item
+                    {
+                        text-align: center;
+                        padding: 0;
+                    }
+                }
+
+                .contact-full-name-wrapper
+                {
+                    height: 55px;
+                }
+
+                .contact-full-name
+                {
+                    font-size: 17px;
+                    font-weight: 600;
+                    color: rgba(0, 0, 0, 0.87);
+                    position: relative;
+                    top: 3px;
+
+                    @media (min-width: $minDesktopLayoutWidth)
+                    {
+                        top: -11px;
+                    }
+                }
+
+                .contact-email
+                {
+                    color: $baseColor;
+                    position: relative;
+                    bottom: 12px;
+                    font-size: 13px;
+                    font-weight: normal;
+
+                    @media (min-width: $minDesktopLayoutWidth)
+                    {
+                        bottom: 35px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.inactive-form
+{
+    display: none;
+}
+
+.contact-form-wrapper
+{
+    height: 100%;
+    width: 100%;
+    overflow: hidden !important;
+    overflow-y: auto !important;
+}
+
+.contact-edit-form
+{
+    padding: 0;
+    overflow: hidden;
+
+    .form-cell
+    {
+        padding: 0;
+    }
+
+    .form-item
+    {
+        padding: 8px 14px;
+
+        &.contact-avatar-wrapper
+        {
+            padding: 0;
+
+            .contact-avatar
+            {
+                border: none;
+                border-bottom: 1px solid #f0f0f0;
+                height: 180px;
+            }
+
+            .button-panel
+            {
+                text-align: left;
+                padding-bottom: 14px;
+
+                > div
+                {
+                    padding: 0 14px;
+                    background: none;
+                }
+            }
+
+            .button
+            {
+                text-align: center;
+                margin: 0 3px;
+                display: inline-block;
+                line-height: 32px;
+                width: 32px;
+                height: 32px;
+                background-color: rgba(0, 0, 0, 0.5);
+                border-radius: 50%;
+            }
+        }
+
+        &.action-buttons
+        {
+            padding-top: 16px;
+
+            @media (max-width: $minDesktopLayoutWidth - 1)
+            {
+                display: none;
+            }
+        }
+    }
+
+    .form-group
+    {
+        padding: 0;
+    }
+}
+
+.contact-action-popup-menu
+{
+    width: 100px;
+}
+
+.contact-view-form
+{
+    padding: 0;
+    overflow: hidden;
+
+    .form-cell
+    {
+        padding: 0;
+    }
+
+    .form-item
+    {
+        padding: 8px 14px;
+    }
+
+    .form-group
+    {
+        padding: 0;
+
+        .contact-main-info
+        {
+            width: 100%;
+            display: table;
+            table-layout: fixed;
+            height: 100px;
+            background-color: #f87c1d;
+            padding: 0;
+            white-space: nowrap;
+
+            .form-item
+            {
+                padding: 0;
+            }
+
+            .contact-avatar-wrapper
+            {
+                width: 100px;
+                height: 100px;
+                background-color: #fff;
+                text-align: center;
+                display: table-cell;
+                vertical-align: middle;
+                font-size: 0;
+            }
+
+            .contact-info-wrapper
+            {
+                display: table-cell;
+                vertical-align: top;
+                width: 100%;
+                padding: 10px 20px 10px 14px;
+
+                .contact-name, .contact-group-name
+                {
+                    font-size: 17px;
+                    font-weight: 600;
+                    color: #fff;
+                    display: block !important;
+                }
+
+                .contact-group-name
+                {
+                    line-height: 1;
+                }
+
+                .send-mail-button
+                {
+                    margin-top: 16px;
+                    font-size: 12px;
+                    font-weight: normal;
+                    color: #fff;
+                }
+
+                .close-button
+                {
+                    position: relative;
+                    bottom: 51px;
+                    left: 50px;
+                    width: 14px;
+
+                    > div
+                    {
+                        padding: 0;
+                        border: 0;
+                    }
+
+                    @media (max-width: $minDesktopLayoutWidth - 1)
+                    {
+                        display: none;
+                    }
+                }
+            }
+
+            .contact-avatar
+            {
+                max-height: 100px;
+                max-width: 100px;
+            }
+        }
+
+        .action-form-item
+        {
+            padding-bottom: 0;
+            padding-top: 14px;
+
+            .action-label
+            {
+                @include demoFont(18px);
+                font-weight: 600;
+                letter-spacing: 0.2px;
+                color: #444444;
+            }
+
+            .action-buttons
+            {
+                display: inline-block;
+                position: relative;
+                bottom: 5px;
+                left: 100px;
+                margin: -6px 6px;
+                font-size: 0;
+
+                .button
+                {
+                    background-color: #fff;
+                    margin-left: 10px;
+                    width: 20px;
+
+                    > div
+                    {
+                        padding: 0;
+                    }
+                }
+
+                @media (max-width: $minDesktopLayoutWidth - 1)
+                {
+                    display: none;
+                }
+            }
+        }
+
+        .contact-advanced-info
+        {
+            .form-item-caption
+            {
+                color: #444;
+                font-size: 14px;
+                letter-spacing: 0.1px;
+            }
+
+            .form-item-caption-cell
+            {
+                padding: 0;
+                font-size: 15px;
+                font-weight: 600;
+                letter-spacing: 0.2px;
+                color: #444444;
+            }
+
+            .form-item
+            {
+                table-layout: fixed;
+
+                span
+                {
+                    color: #666;
+                }
+            }
+        }
+    }
+}
+
+/*.app-right-panel
+{ //TODO: override
+    box-shadow: 0px 2px 24px 0 rgba(0, 0, 0, 0.14);
+}*/
+
+#contactEditPopupButton
+{
+    display: inline;
+    height: 13px;
+    vertical-align: middle;
+}

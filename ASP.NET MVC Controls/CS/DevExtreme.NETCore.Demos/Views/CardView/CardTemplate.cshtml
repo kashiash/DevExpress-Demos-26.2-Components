@@ -1,0 +1,115 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.Vehicle>
+
+@(Html.DevExtreme().CardView()
+    .DataSource(Model)
+    .Height(1120)
+    .DataSource(Model, "ID")
+    .CardsPerRow(Mode.Auto)
+    .CardMinWidth(240)
+    .Paging(p => p.PageSize(12))
+    .SearchPanel(sp => sp.Visible(true))
+    .HeaderFilter(hf => hf.Visible(true))
+    .Columns(c => {
+        c.Add()
+            .DataField("TrademarkName")
+            .Caption("Trademark");
+        c.Add()
+            .DataField("Name")
+            .Caption("Model");
+        c.Add().DataField("Price")
+            .Format("currency")
+            .HeaderFilter(hf => {
+                hf.GroupInterval(20000);
+            });
+        c.Add()
+            .DataField("CategoryName")
+            .Caption("Category");
+        c.Add().DataField("Modification");
+        c.Add()
+            .DataField("BodyStyleName")
+            .Caption("Body Style");
+        c.Add().DataField("Horsepower");
+    })
+    .CardTemplate(@<text>
+    <div class="vehicle__card">
+        <div class="vehicle__img-wrapper">
+            <img class="vehicle__img"
+                src="@Url.Content("~/images/vehicles/image_")<%- card.data.ID %>.png"
+                alt="<%- card.data.TrademarkName %> <%- card.data.Name %>" />
+        </div>
+        <div class="vehicle__info">
+            <div class="vehicle__name" title="<%- card.data.TrademarkName %> <%- card.data.Name %>">
+                <%- card.data.TrademarkName %> <%- card.data.Name %>
+            </div>
+            <div class="vehicle__price">
+                <%- card.fields.find(f => f?.column?.dataField === 'Price').text %>
+            </div>
+            <div class="vehicle__type-container">
+                <div class="vehicle__type">
+                    <%- card.data.CategoryName %>
+                </div>
+            </div>
+            <div class="vehicle__spec-container">
+                <div class="vehicle__modification">
+                    <%- card.data.Modification %>
+                </div>
+                <div class="vehicle__modification">
+                    <%- card.data.BodyStyleName %>
+                </div>
+                <div class="vehicle__modification">
+                    <%- card.data.Horsepower %> h.p.
+                </div>
+            </div>
+            <div class="vehicle__footer-container">
+                @(Html.DevExtreme().Button()
+                .Text("Image Info")
+                .Type(ButtonType.Default)
+                .Width("100%")
+                .OnClick("(e) => { button_onClick(e, card.data); }")
+                )
+            </div>
+        </div>
+    </div>
+</text>)
+)
+@(Html.DevExtreme().Popup()
+    .ID("vehiclePopup")
+    .Width(360)
+    .Height(260)
+    .Title("Image Info")
+    .HideOnOutsideClick(true)
+    .Visible(false)
+    .DragEnabled(false)
+)
+
+<script>
+    const popupContentTemplate = function(vehicle) {
+        const sourceLink = `https://${vehicle.Source}`;
+        return $('<div>').append(
+            $('<p>')
+                .append($('<b>').text('Image licensed under: '))
+                .append($('<span>').text(vehicle.LicenseName)),
+            $('<p>')
+                .append($('<b>').text('Author: '))
+                .append($('<span>').text(vehicle.Author)),
+            $('<p>')
+                .append($('<b>').text('Source link: '))
+                .append(
+                    $('<a>', {
+                        href: sourceLink,
+                        target: '_blank',
+                    })
+                        .text(sourceLink),
+                ),
+            $('<p>')
+                .append($('<b>').text('Edits: '))
+                .append($('<span>').text(vehicle.Edits)),
+        );
+    };
+
+    function button_onClick(e, vehicle) {
+        const popup = $("#vehiclePopup").dxPopup("instance");
+        popup.option('contentTemplate', popupContentTemplate(vehicle));
+        popup.show();
+    }
+</script>

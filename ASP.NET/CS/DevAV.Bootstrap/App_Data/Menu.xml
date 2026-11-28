@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Pages>
+  <Dashboard>
+    <Item Name="Print" ToolTip="Print report" IconCssClass="fa fa-print" BeginGroup="True" DropDownMode="True" ReportName="SalesOrdersSummary" />
+    <Item Name="RevenueAnalysis" ToolTip="Toggle Revenue Analysis panel visibility" IconCssClass="fa fa-chart-bar" BeginGroup="True" GroupName="PivotGrid" Checked="True" />
+    <Item Name="RevenueSnapshot" ToolTip="Toggle Revenue Snapshot panel visibility" IconCssClass="fa fa-chart-area" GroupName="RevenueChart" Checked="True" />
+    <Item Name="OpportunitiesSnapshot" ToolTip="Toggle Opportunities Snapshot panel visibility" IconCssClass="fa fa-chart-pie" GroupName="OpportunitiesChart" Checked="True" />
+  </Dashboard>
+  <Customers>
+    <Item Name="New" Text="New" ToolTip="New customer" IconCssClass="fa fa-plus d-sm-none mr-0" TextCssClass="d-none d-sm-inline" />
+    <Item Name="Delete" Text="Delete" ToolTip="Delete customer" IconCssClass="fa fa-trash-alt d-sm-none mr-0" TextCssClass="d-none d-sm-inline" />
+    <Item Name="Print" ToolTip="Print report" IconCssClass="fa fa-print" BeginGroup="True" DropDownMode="True" ReportName="CustomerProfile">
+      <Item Name="FirstReport" Text="Profile Report" ReportName="CustomerProfile" />
+      <Item Name="SecondReport" Text="Contact Directory Report" ReportName="CustomerContactsDirectory" />
+      <Item Name="ThidrReport" Text="Sales Summary Report" ReportName="CustomerSalesSummary" />
+      <Item Name="FourthReport" Text="Sales Detail Report" ReportName="CustomerSalesDetail" />
+    </Item>
+    <Item Name="ShowRevenueAnalysis" Text="Revenue Analysis" ToolTip="Show Revenue Analysis" IconCssClass="fa fa-chart-bar d-sm-none mr-0" TextCssClass="d-none d-sm-inline" BeginGroup="True" />
+  </Customers>
+  <Employees>
+    <Item Name="New" Text="New" ToolTip="New employee" IconCssClass="fa fa-plus d-md-none mr-0" TextCssClass="d-none d-md-inline" />
+    <Item Name="Delete" Text="Delete" ToolTip="Delete employee" IconCssClass="fa fa-trash-alt d-md-none mr-0" TextCssClass="d-none d-md-inline" />
+    <Item Name="Print" ToolTip="Print report" IconCssClass="fa fa-print" BeginGroup="True" DropDownMode="True" ReportName="EmployeeDirectory">
+      <Item Name="FirstReport" Text="Directory Report" ReportName="EmployeeDirectory" />
+      <Item Name="SecondReport" Text="List Report" ReportName="EmployeeSummary" />
+      <Item Name="ThidrReport" Text="Detail Report" ReportName="EmployeeProfile" />
+      <Item Name="FourthReport" Text="Task Report" ReportName="EmployeeTaskList" />
+    </Item>
+    <Item Name="Meeting" Text="Meeting" ToolTip="Plan Meeting" BeginGroup="True" IconCssClass="fa fa-comments d-md-none mr-0" TextCssClass="d-none d-md-inline" />
+    <Item Name="Task" Text="Task" ToolTip="New task" IconCssClass="fa fa-tasks d-md-none mr-0" TextCssClass="d-none d-md-inline" />
+    <Item Name="GridView" ToolTip="GridView mode" IconCssClass="fa fa-table" GroupName="View" />
+    <Item Name="CardsView" ToolTip="CardsView mode" IconCssClass="fa fa-th-large" GroupName="View" />
+  </Employees>
+  <Tasks>
+    <Item Name="New" Text="New" ToolTip="New task" IconCssClass="fa fa-plus d-md-none mr-0" TextCssClass="d-none d-md-inline" />
+    <Item Name="Print" ToolTip="Print report" IconCssClass="fa fa-print" BeginGroup="True" DropDownMode="True" ReportName="TaskList" />
+    <Item Name="GridView" ToolTip="GridView mode" IconCssClass="fa fa-table" BeginGroup="True" GroupName="View" />
+    <Item Name="CardsView" ToolTip="CardsView mode" IconCssClass="fa fa-th-large" GroupName="View" />
+  </Tasks>
+  <Products>
+    <Item Name="New" Text="New" ToolTip="New product" IconCssClass="fa fa-plus d-md-none mr-0" TextCssClass="d-none d-md-inline" />
+    <Item Name="Delete" Text="Delete" ToolTip="Delete product" IconCssClass="fa fa-trash-alt d-md-none mr-0" TextCssClass="d-none d-md-inline" />
+    <Item Name="Print" ToolTip="Print report" IconCssClass="fa fa-print" BeginGroup="True" DropDownMode="True" ReportName="ProductOrders">
+      <Item Name="FirstReport" Text="Order Details Report" ReportName="ProductOrders" />
+      <Item Name="SecondReport" Text="Sales Summary Report" ReportName="ProductSalesSummary" />
+      <Item Name="ThidrReport" Text="Specification Summary Report" ReportName="ProductProfile" />
+    </Item>
+    <Item Name="ShowRevenueAnalysis" Text="Revenue Analysis" ToolTip="Show Revenue Analysis" IconCssClass="fa fa-chart-bar d-sm-none mr-0" TextCssClass="d-none d-sm-inline" BeginGroup="True" />
+  </Products>
+</Pages>

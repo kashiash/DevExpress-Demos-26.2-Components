@@ -1,0 +1,23 @@
+@model IEnumerable<DevExtreme.NETCore.Demos.Models.CardView.ColumnReordering.Order>
+@(Html.DevExtreme().CardView()
+        .ID("cardView")
+        .DataSource(Model, "ID")
+        .AllowColumnReordering(true)
+        .CardsPerRow(Mode.Auto)
+        .CardMinWidth(300)
+        .Columns(c =>
+        {
+            c.Add()
+                .DataField("OrderNumber")
+                .AllowReordering(false);
+            c.Add().DataField("SaleAmount");
+            c.Add().DataField("Customer");
+            c.Add().DataField("Location");
+            c.Add()
+                .DataField("OrderDate")
+                .DataType(GridColumnDataType.Date);
+            c.Add()
+                .DataField("DeliveryDate")
+                .DataType(GridColumnDataType.Date);
+        })
+)

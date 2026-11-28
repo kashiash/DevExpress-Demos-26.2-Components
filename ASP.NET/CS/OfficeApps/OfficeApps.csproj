@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project ToolsVersion="18.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{16B0B192-B386-4549-BB2F-0A4260DA516C}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DevExpress.Web.Demos</RootNamespace>
+    <AssemblyName>OfficeApps</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <Use64BitIISExpress />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp"><Private>False</Private></Reference>
+    <Reference Include="System.Web.DynamicData"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Entity"><Private>False</Private></Reference>
+    <Reference Include="System.Web.ApplicationServices"><Private>False</Private></Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations"><Private>False</Private></Reference>
+    <Reference Include="System"><Private>False</Private></Reference>
+    <Reference Include="System.Data"><Private>False</Private></Reference>
+    <Reference Include="System.Data.Linq"><Private>False</Private></Reference>
+    <Reference Include="System.Core"><Private>False</Private></Reference>
+    <Reference Include="System.Data.DataSetExtensions"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Extensions"><Private>False</Private></Reference>
+    <Reference Include="System.Xml.Linq"><Private>False</Private></Reference>
+    <Reference Include="System.Drawing"><Private>False</Private></Reference>
+    <Reference Include="System.Web"><Private>False</Private></Reference>
+    <Reference Include="System.Xml"><Private>False</Private></Reference>
+    <Reference Include="System.Configuration"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Services"><Private>False</Private></Reference>
+    <Reference Include="System.EnterpriseServices"><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.DataAccess.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.DataVisualization.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Office.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Sparkline.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Spreadsheet.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.TreeMap.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxRichEdit.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxScheduler.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxHtmlEditor.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxSpreadsheet.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxThemes.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2.Web">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraScheduler.v26.2.Core.Desktop">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraTreeMap.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Apps\Calendar\calendar.css" />
+    <Content Include="Apps\Calendar\Calendar.js" />
+    <Content Include="Apps\Calendar\Default.aspx" />
+    <Content Include="Apps\Contacts\Contacts.css" />
+    <Content Include="Apps\Contacts\Contacts.js" />
+    <Content Include="Apps\Contacts\Default.aspx" />
+    <Content Include="Apps\Default.aspx" />
+    <Content Include="Apps\Documents\Default.aspx" />
+    <Content Include="Apps\Documents\Document.aspx" />
+    <Content Include="Apps\Documents\Document.css" />
+    <Content Include="Apps\Documents\DocumentErrorPage.aspx" />
+    <Content Include="Apps\Documents\Documents.css" />
+    <Content Include="Apps\Documents\Documents.js" />
+    <Content Include="Apps\Documents\RichEdit.aspx" />
+    <Content Include="Apps\Documents\SpreadSheet.aspx" />
+    <Content Include="Apps\Mail\Default.aspx" />
+    <Content Include="Apps\Mail\HtmlEditor.css" />
+    <Content Include="Apps\Mail\Mail.css" />
+    <Content Include="Apps\Mail\mail.js" />
+    <Content Include="App_Data\Documents\Files\Images\Boy smiling and wearing headphones against a light gray background.jpg" />
+    <Content Include="App_Data\Documents\Files\Images\DevExpress.png" />
+    <Content Include="App_Data\Documents\Files\Images\Girl listening to music.jpg" />
+    <Content Include="App_Data\Documents\Files\Images\Portrait of young beautiful woman playing the guitar.jpg" />
+    <Content Include="App_Data\MailViewMenuItems.xml" />
+    <Content Include="Content\HtmlEditorImages\boardDesign.jpg" />
+    <Content Include="Content\HtmlEditorImages\cabl.jpg" />
+    <Content Include="Content\HtmlEditorImages\dx1200.jpg" />
+    <Content Include="Content\HtmlEditorImages\hdcp.jpg" />
+    <Content Include="Content\HtmlEditorImages\hdmi.jpg" />
+    <Content Include="Content\HtmlEditorImages\hdPlayer.jpg" />
+    <Content Include="Content\HtmlEditorImages\icons.jpg" />
+    <Content Include="Content\HtmlEditorImages\network.jpg" />
+    <Content Include="Content\HtmlEditorImages\wiki.jpg" />
+    <Content Include="Content\Icons\back-button.svg" />
+    <Content Include="Content\Icons\bar-calendar-hottracked.svg" />
+    <Content Include="Content\Icons\bar-calendar-selected.svg" />
+    <Content Include="Content\Icons\bar-calendar.svg" />
+    <Content Include="Content\Icons\bar-contacts-hottracked.svg" />
+    <Content Include="Content\Icons\bar-contacts-selected.svg" />
+    <Content Include="Content\Icons\bar-contacts.svg" />
+    <Content Include="Content\Icons\bar-docs-hottracked.svg" />
+    <Content Include="Content\Icons\bar-docs-selected.svg" />
+    <Content Include="Content\Icons\bar-docs.svg" />
+    <Content Include="Content\Icons\bar-mail-hottracked.svg" />
+    <Content Include="Content\Icons\bar-mail-selected.svg" />
+    <Content Include="Content\Icons\bar-mail.svg" />
+    <Content Include="Content\Icons\burger-menu.svg" />
+    <Content Include="Content\Icons\buy_menu.svg" />
+    <Content Include="Content\Icons\calendar\edit-serries.svg" />
+    <Content Include="Content\Icons\calendar\new.svg" />
+    <Content Include="Content\Icons\calendar\open-appointment.svg" />
+    <Content Include="Content\Icons\calendar\search.svg" />
+    <Content Include="Content\Icons\calendar_menu.svg" />
+    <Content Include="Content\Icons\cancel.svg" />
+    <Content Include="Content\Icons\check-box-checked.svg" />
+    <Content Include="Content\Icons\collapse_chain.svg" />
+    <Content Include="Content\Icons\contacts_menu.svg" />
+    <Content Include="Content\Icons\del-gray.svg" />
+    <Content Include="Content\Icons\del-menu.svg" />
+    <Content Include="Content\Icons\del.svg" />
+    <Content Include="Content\Icons\docs_menu.svg" />
+    <Content Include="Content\Icons\documents\breadcrumbs-separator.svg" />
+    <Content Include="Content\Icons\documents\check-unchecked.svg" />
+    <Content Include="Content\Icons\documents\check.svg" />
+    <Content Include="Content\Icons\documents\copy-button.svg" />
+    <Content Include="Content\Icons\documents\copy.svg" />
+    <Content Include="Content\Icons\documents\create-button.svg" />
+    <Content Include="Content\Icons\documents\create-folder.svg" />
+    <Content Include="Content\Icons\documents\delete-button.svg" />
+    <Content Include="Content\Icons\documents\delete.svg" />
+    <Content Include="Content\Icons\documents\document.svg" />
+    <Content Include="Content\Icons\documents\download-button.svg" />
+    <Content Include="Content\Icons\documents\download.svg" />
+    <Content Include="Content\Icons\documents\excel-large.svg" />
+    <Content Include="Content\Icons\documents\excel.svg" />
+    <Content Include="Content\Icons\documents\folder.svg" />
+    <Content Include="Content\Icons\documents\move-button.svg" />
+    <Content Include="Content\Icons\documents\move.svg" />
+    <Content Include="Content\Icons\documents\new.svg" />
+    <Content Include="Content\Icons\documents\pdf-doc.svg" />
+    <Content Include="Content\Icons\documents\pdf-large.svg" />
+    <Content Include="Content\Icons\documents\pdf.svg" />
+    <Content Include="Content\Icons\documents\refresh-button.svg" />
+    <Content Include="Content\Icons\documents\rename-button.svg" />
+    <Content Include="Content\Icons\documents\rename.svg" />
+    <Content Include="Content\Icons\documents\richtext.svg" />
+    <Content Include="Content\Icons\documents\sort.svg" />
+    <Content Include="Content\Icons\documents\spreadsheet.svg" />
+    <Content Include="Content\Icons\documents\upload-button.svg" />
+    <Content Include="Content\Icons\documents\upload.svg" />
+    <Content Include="Content\Icons\documents\word-large.svg" />
+    <Content Include="Content\Icons\documents\word.svg" />
+    <Content Include="Content\Icons\download_menu.svg" />
+    <Content Include="Content\Icons\edit-gray.svg" />
+    <Content Include="Content\Icons\edit.svg" />
+    <Content Include="Content\Icons\expand_chain.svg" />
+    <Content Include="Content\Icons\gridFocusedRow-checkbox-unchecked.svg" />
+    <Content Include="Content\Icons\home-selected.svg" />
+    <Content Include="Content\Icons\home.svg" />
+    <Content Include="Content\Icons\inbox.svg" />
+    <Content Include="Content\Icons\mail-filled.svg" />
+    <Content Include="Content\Icons\mail-send.svg" />
+    <Content Include="Content\Icons\mail\attach.svg" />
+    <Content Include="Content\Icons\mail\cal.svg" />
+    <Content Include="Content\Icons\mail\del.svg" />
+    <Content Include="Content\Icons\mail\delete.svg" />
+    <Content Include="Content\Icons\mail\down.svg" />
+    <Content Include="Content\Icons\mail\empty-mail.svg" />
+    <Content Include="Content\Icons\mail\flag.svg" />
+    <Content Include="Content\Icons\mail\mail.svg" />
+    <Content Include="Content\Icons\mail\mark.svg" />
+    <Content Include="Content\Icons\mail\markAs.svg" />
+    <Content Include="Content\Icons\mail\mess.svg" />
+    <Content Include="Content\Icons\mail\message-reply.svg" />
+    <Content Include="Content\Icons\mail\message-right-menu.svg" />
+    <Content Include="Content\Icons\mail\more.svg" />
+    <Content Include="Content\Icons\mail\more2.svg" />
+    <Content Include="Content\Icons\mail\move.svg" />
+    <Content Include="Content\Icons\mail\new.svg" />
+    <Content Include="Content\Icons\mail\opt.svg" />
+    <Content Include="Content\Icons\mail\people.svg" />
+    <Content Include="Content\Icons\mail\print.svg" />
+    <Content Include="Content\Icons\mail\quest.svg" />
+    <Content Include="Content\Icons\mail\read.svg" />
+    <Content Include="Content\Icons\mail\reply.svg" />
+    <Content Include="Content\Icons\mail\restore.svg" />
+    <Content Include="Content\Icons\mail\search.svg" />
+    <Content Include="Content\Icons\mail\select_all.svg" />
+    <Content Include="Content\Icons\mail\send.svg" />
+    <Content Include="Content\Icons\mail\toolbar-delete-hottracked.svg" />
+    <Content Include="Content\Icons\mail\toolbar-delete.svg" />
+    <Content Include="Content\Icons\mail\toolbar-read-hottracked.svg" />
+    <Content Include="Content\Icons\mail\toolbar-read.svg" />
+    <Content Include="Content\Icons\mail\toolbar-unread-hottracked.svg" />
+    <Content Include="Content\Icons\mail\toolbar-unread.svg" />
+    <Content Include="Content\Icons\mail\unread.svg" />
+    <Content Include="Content\Icons\mail\up.svg" />
+    <Content Include="Content\Icons\mail_menu.svg" />
+    <Content Include="Content\Icons\menu-calendar.svg" />
+    <Content Include="Content\Icons\more-contacts.svg" />
+    <Content Include="Content\Icons\move-contacts.svg" />
+    <Content Include="Content\Icons\move.svg" />
+    <Content Include="Content\Icons\new-menu.svg" />
+    <Content Include="Content\Icons\new.svg" />
+    <Content Include="Content\Icons\office-apps.svg" />
+    <Content Include="Content\Icons\ok.svg" />
+    <Content Include="Content\Icons\print.svg" />
+    <Content Include="Content\Icons\rich_menu.svg" />
+    <Content Include="Content\Icons\rich_menu_orange.svg" />
+    <Content Include="Content\Icons\search-gray.svg" />
+    <Content Include="Content\Icons\search-home.svg" />
+    <Content Include="Content\Icons\search-mobile.svg" />
+    <Content Include="Content\Icons\search.svg" />
+    <Content Include="Content\Icons\select_all.svg" />
+    <Content Include="Content\Icons\show-more.svg" />
+    <Content Include="Content\Icons\today.svg" />
+    <Content Include="Content\Icons\worksheet_menu.svg" />
+    <Content Include="Content\Icons\worksheet_menu_orange.svg" />
+    <Content Include="Content\Photo\Alberto_Alonso.jpg" />
+    <Content Include="Content\Photo\Alfredo_Gomez.jpg" />
+    <Content Include="Content\Photo\Andrew_Lee.jpg" />
+    <Content Include="Content\Photo\Angela_Murphy.jpg" />
+    <Content Include="Content\Photo\Clarence_Nath.jpg" />
+    <Content Include="Content\Photo\Colin_He.jpg" />
+    <Content Include="Content\Photo\Connor_Jenkins.jpg" />
+    <Content Include="Content\Photo\Connor_Lopez.jpg" />
+    <Content Include="Content\Photo\Destiny_Clark.jpg" />
+    <Content Include="Content\Photo\Diana_Martin.jpg" />
+    <Content Include="Content\Photo\Gary_Rubio.jpg" />
+    <Content Include="Content\Photo\Heidi_Lopez.jpg" />
+    <Content Include="Content\Photo\Jesse_Gonzalez.jpg" />
+    <Content Include="Content\Photo\Jessie_She.jpg" />
+    <Content Include="Content\Photo\Julia_Bell.jpg" />
+    <Content Include="Content\Photo\Julia_Evans.jpg" />
+    <Content Include="Content\Photo\Katelyn_Lopez.jpg" />
+    <Content Include="Content\Photo\Kevin_Collins.jpg" />
+    <Content Include="Content\Photo\Logan_Hernandez.jpg" />
+    <Content Include="Content\Photo\Maria_Hernandez.jpg" />
+    <Content Include="Content\Photo\Martha_Gao.jpg" />
+    <Content Include="Content\Photo\Megan_Sanchez.jpg" />
+    <Content Include="Content\Photo\Miguel_Jones.jpg" />
+    <Content Include="Content\Photo\Naomi_Moreno.jpg" />
+    <Content Include="Content\Photo\Nathan_Bryant.jpg" />
+    <Content Include="Content\Photo\Rafael_Raje.jpg" />
+    <Content Include="Content\Photo\Rebekah_Raman.jpg" />
+    <Content Include="Content\Photo\Shannon_Sanz.jpg" />
+    <Content Include="Content\Photo\User.png" />
+    <Content Include="Content\Photo\Xavier_Richardson.jpg" />
+    <Content Include="Content\Scripts\Forms.js" />
+    <Content Include="Content\Scripts\Scripts.js" />
+    <Content Include="Content\Styles\home.css" />
+    <Content Include="Content\Styles\styles.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Gulpfile.js" />
+    <Content Include="TabletViewer\DemoShell.css" />
+    <Content Include="TabletViewer\Images\icons\desktop.png" />
+    <Content Include="TabletViewer\Images\icons\generic.png" />
+    <Content Include="TabletViewer\Images\icons\ipad.png" />
+    <Content Include="TabletViewer\Images\icons\rotate.png" />
+    <Content Include="TabletViewer\Images\ipad-mini-l.png" />
+    <Content Include="TabletViewer\Images\ipad-mini-p.png" />
+    <Content Include="TabletViewer\Images\iphone5-l.png" />
+    <Content Include="TabletViewer\Images\iphone5-p.png" />
+    <Content Include="TabletViewer\jquery.min.js" />
+    <Content Include="TabletViewer\Simulator.css" />
+    <Content Include="TabletViewer\Simulator.js" />
+    <Content Include="TabletViewer\switcher.js" />
+    <Content Include="TabletViewer\Viewer.aspx" />
+    <Content Include="UserControls\LoadingContainer.ascx" />
+    <Content Include="UserControls\ToolbarControl.ascx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Apps\Calendar\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Apps\Calendar\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Apps\Contacts\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Apps\Contacts\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Apps\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Apps\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Apps\Documents\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Apps\Documents\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Apps\Documents\Document.aspx.cs">
+      <DependentUpon>Document.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Apps\Documents\Document.aspx.designer.cs">
+      <DependentUpon>Document.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Apps\Documents\RichEdit.aspx.cs">
+      <DependentUpon>RichEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Apps\Documents\RichEdit.aspx.designer.cs">
+      <DependentUpon>RichEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Apps\Documents\SpreadSheet.aspx.cs">
+      <DependentUpon>SpreadSheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Apps\Documents\SpreadSheet.aspx.designer.cs">
+      <DependentUpon>SpreadSheet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Apps\Mail\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Apps\Mail\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Layouts\App.master.designer.cs">
+      <DependentUpon>App.master</DependentUpon>
+    </Compile>
+    <Compile Include="Layouts\Document.master.designer.cs">
+      <DependentUpon>Document.master</DependentUpon>
+    </Compile>
+    <Compile Include="Layouts\Root.master.designer.cs">
+      <DependentUpon>Root.master</DependentUpon>
+    </Compile>
+    <Compile Include="Code\DatabaseFileSystemProvider.cs" />
+    <Compile Include="Code\DataHelper.cs" />
+    <Compile Include="Code\DataProvider.cs" />
+    <Compile Include="Code\DBContext.cs" />
+    <Compile Include="Code\DocumentsProviderConfiguration.cs" />
+    <Compile Include="Code\SchedulerCustomCommands.cs" />
+    <Compile Include="Code\SchedulerHelper.cs" />
+    <Compile Include="Code\SiteModeDataProvider.cs" />
+    <Compile Include="Code\UnsupportedBrowserHttpModule.cs" />
+    <Compile Include="Code\Utils.cs" />
+    <Compile Include="Layouts\App.master.cs">
+      <DependentUpon>App.master</DependentUpon>
+    </Compile>
+    <Compile Include="Layouts\Document.master.cs">
+      <DependentUpon>Document.master</DependentUpon>
+    </Compile>
+    <Compile Include="Layouts\Root.master.cs">
+      <DependentUpon>Root.master</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserControls\LoadingContainer.ascx.cs">
+      <DependentUpon>LoadingContainer.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\LoadingContainer.ascx.designer.cs">
+      <DependentUpon>LoadingContainer.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\ToolbarControl.ascx.cs">
+      <DependentUpon>ToolbarControl.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControls\ToolbarControl.ascx.designer.cs">
+      <DependentUpon>ToolbarControl.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Apps\Calendar\calendar.scss" />
+    <Content Include="Apps\Contacts\Contacts.scss" />
+    <Content Include="Apps\Documents\Document.scss" />
+    <Content Include="Apps\Documents\Documents.scss" />
+    <Content Include="Apps\Mail\HtmlEditor.scss" />
+    <Content Include="Apps\Mail\Mail.scss" />
+    <Content Include="App_Data\data.db" />
+    <Content Include="App_Data\Documents\Documents.db" />
+    <Content Include="App_Data\Documents\Files\Article.rtf" />
+    <Content Include="App_Data\Documents\Files\Budget.xlsx" />
+    <Content Include="App_Data\Documents\Files\Character Formatting.rtf" />
+    <Content Include="App_Data\Documents\Files\Favorites\DevExpress.docx" />
+    <Content Include="App_Data\Documents\Files\Favorites\Fairy Tales.rtf" />
+    <Content Include="App_Data\Documents\Files\Favorites\The Seven Poor Travellers.rtf" />
+    <Content Include="App_Data\Documents\Files\Favorites\Top Trading Partners.xlsx" />
+    <Content Include="App_Data\Documents\Files\Paragraph Formatting.rtf" />
+    <Content Include="App_Data\Documents\Files\PDF\Form.pdf" />
+    <Content Include="App_Data\Documents\Files\Personal\Address Book.xlsx" />
+    <Content Include="App_Data\Documents\Files\Personal\Car Lease Vs Buy Calculator.xlsx" />
+    <Content Include="App_Data\Documents\Files\Personal\E-Commerce.doc" />
+    <Content Include="App_Data\Documents\Files\Personal\Home Accounting.xlsx" />
+    <Content Include="App_Data\Documents\Files\Personal\Invoice.xlsx" />
+    <Content Include="App_Data\Documents\Files\Personal\Trendline Analysis.xlsx" />
+    <Content Include="App_Data\Documents\Files\Sections.rtf" />
+    <Content Include="App_Data\Documents\Files\Work\Breakeven Analysis.xlsx" />
+    <Content Include="App_Data\Documents\Files\Work\Employee Information.xlsx" />
+    <Content Include="App_Data\Documents\Files\Work\Expense Report.xlsx" />
+    <Content Include="App_Data\Documents\Files\Work\Investment Portfolio.xlsx" />
+    <Content Include="App_Data\Documents\Files\Work\Loan Amortization Schedule.xlsx" />
+    <Content Include="App_Data\Documents\Files\Work\Profit And Loss.xlsx" />
+    <Content Include="App_Data\Documents\Files\Work\Schedule.xlsx" />
+    <Content Include="App_Data\Documents\Templates\template.rtf" />
+    <Content Include="App_Data\Documents\Templates\template.xlsx" />
+    <Content Include="Content\SiteModeTemp\etalon\Contacts\Photo\dirinfo" />
+    <Content Include="Content\SiteModeTemp\etalon\Documents\BinaryDocuments\dirinfo" />
+    <Content Include="Content\SiteModeTemp\etalon\Documents\Thumbnail\dirinfo" />
+    <Content Include="Content\Styles\home.scss" />
+    <Content Include="Content\Styles\styles.scss" />
+    <Content Include="Content\Styles\_common.scss" />
+    <Content Include="Layouts\App.master" />
+    <Content Include="Layouts\Document.master" />
+    <Content Include="Layouts\Root.master" />
+    <Content Include="package.json" />
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
+    <PackageReference Include="Microsoft.AspNet.EntityDataSource" />
+    <PackageReference Include="EntityFramework" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="System.Security.AccessControl" />
+    <PackageReference Include="System.Data.SQLite.EF6" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\Documents\Temp\" />
+    <Folder Include="App_Data\UploadTemp\" />
+    <Folder Include="Content\SiteModeTemp\f21qfbe10vyhrv5lr51ck513\Contacts\Photo\" />
+    <Folder Include="Content\SiteModeTemp\f21qfbe10vyhrv5lr51ck513\Documents\BinaryDocuments\" />
+    <Folder Include="Content\SiteModeTemp\f21qfbe10vyhrv5lr51ck513\Documents\Thumbnail\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61002/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+    
+  </PropertyGroup>
+  <Target Name="CopyNativeRuntimeAssemblies" AfterTargets="Build">
+    <ItemGroup>
+      <NativeDlls_x64 Include="$(OutDir)runtimes\win-x64\native\*.dll" />
+      <NativeDlls_x86 Include="$(OutDir)runtimes\win-x86\native\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(NativeDlls_x64)" DestinationFolder="$(OutDir)x64\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(NativeDlls_x86)" DestinationFolder="$(OutDir)x86\" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

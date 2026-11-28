@@ -1,0 +1,254 @@
+﻿$minWindowWidth: 320px;
+$themePostfix: Office365;
+$dxPanelPrefix: '.dxpnlControl_#{$themePostfix}';
+$dxPanelShadowWidth: 2px;
+$baseColor: #F87C1D;
+$borderColor: #f0f0f0;
+$border: 1px solid $borderColor;
+$borderColor: #f0f0f0;
+$cancelButtonColor: #c0c0c0;
+$fontColor: #999999;
+$fontCaptionColor: #666666;
+$focusedRowColor1: rgba(192,192,192,0.08);
+$mailViewSelectedBodyColor: rgba(192,192,192,0.11);
+$focusedRowColor: rgba(248,124,29,0.1);
+$fontFamily: 'Segoe UI', Helvetica, "Droid Sans", Tahoma, Geneva, sans-serif;
+$fontFamilySemibold: 'Segoe UI Semibold';
+$fontSemibold: 500;
+$mailViewItemCaptionHeight: 32px;
+$validateColor: #F67F29;
+$mailEditorBackgrounColor: #f4f4f4;
+
+$headerColor: #4a4a4a;
+$navigationToolbarColor: #f3f3f3;
+$backgroundColor: #FFF;
+$appContentToolbarColor: $backgroundColor;
+$menuSeparatorColor: rgba(255, 255, 255, 0.2);
+$panelMenuItemColor: #818181;
+$panelMenuEmptyItemColor: #AAA;
+
+$toolbarHeight: 42px;
+$appContentToolbarHeight: 41px;
+$toolbarPanelHeight: 34px;
+$minDesktopLayoutWidth: 601px;
+
+$leftPanelWidth: 150px;
+$leftPanelColor: $backgroundColor;
+
+$sidePanelsDesktopWidth: 230px;
+$mobileSidePanelsDesktopMaxWidth: 260px;
+
+$webkitScroll_width: 8px;
+$webkitScroll_backgroundColor: #F0F0F0;
+$webkitScroll_ThumbBackgroundColor: #C0C0C0;
+
+@mixin webkitScroll()
+{
+    &::-webkit-scrollbar
+    {
+        width: $webkitScroll_width;
+        height: $webkitScroll_width;
+        background: $webkitScroll_backgroundColor;
+    }
+
+    &::-webkit-scrollbar-thumb
+    {
+        background: $webkitScroll_ThumbBackgroundColor;
+    }
+}
+
+@mixin iconUrl($icon-url, $color)
+{
+    background: url(#{$icon-url});
+    background-color: $color;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+@mixin icon($size: 26px, $containerSize: $toolbarHeight)
+{
+    padding: (($containerSize - $size) / 2) !important;
+    font-size: 0;
+    min-height: 0;
+
+    img
+    {
+        width: $size;
+        height: $size;
+    }
+}
+
+@mixin leftShadow($inset: false)
+{
+    @include shadow($inset);
+}
+
+@mixin rightShadow($inset: false)
+{
+    @include shadow($inset, 14px, 14px);
+}
+
+@mixin shadow($inset: false, $xOffset: -18px, $stretch: -14px)
+{
+    $shadowParams: $xOffset 0 20px $stretch rgba(0, 0, 0, 0.05);
+
+    @if $inset
+    {
+        box-shadow: inset $shadowParams;
+    }
+    @else
+    {
+        $stretch: $stretch * -1;
+        box-shadow: $shadowParams;
+    }
+}
+
+@mixin demoFont($size, $lineHeight: 24px, $semibold: false)
+{
+    @if $semibold
+    {
+        font: $size $fontFamilySemibold;
+    }
+    @else
+    {
+        font: $size $fontFamily;
+    }
+
+    @if $lineHeight != 0
+    {
+        line-height: $lineHeight;
+    }
+}
+
+@mixin absoluteVHAlign()
+{
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    transform: translateX(50%) translateY(-50%);
+}
+
+@mixin rightAlignMenu($color, $height, $hasSeperator: false)
+{
+    position: absolute;
+    width: 100%;
+    height: $height;
+    bottom: 0;
+    background-color: $color;
+    padding: 0;
+
+    .menu-item
+    {
+        height: $height;
+        background-color: $color;
+    }
+
+    @if $hasSeperator == true
+    {
+        .menu-separator
+        {
+            display: none;
+        }
+    }
+}
+
+@mixin toolbarMenu()
+{
+    padding: 0 !important;
+
+    .menu-item
+    {
+        margin: 0 !important;
+
+        .dxm-content
+        {
+            padding: 0.49em 0.43em !important;
+        }
+
+        &.burger
+        {
+            .dxm-content
+            {
+                padding: 0.684em 0.66em !important
+            }
+        }
+    }
+
+    .dxm-separator b
+    {
+        padding: 0 !important;
+    }
+}
+
+@mixin categoriesMenu($paddingTop: 0, $paddingLeft: 0)
+{
+    .categories-menu
+    {
+        padding-top: $paddingTop;
+        padding-left: $paddingLeft;
+        width: 100%;
+        border: none;
+        background-color: transparent;
+
+        .menu-item
+        {
+            padding: 0 4px;
+
+            .dxm-content
+            {
+                padding-top: 4px !important;
+                padding-bottom: 4px !important;
+            }
+
+            &.menu-item-selected,
+            &.menu-item-hover
+            {
+                background-color: $focusedRowColor !important;
+                color: $panelMenuItemColor;
+
+                .menu-item-text
+                {
+                    color: $panelMenuItemColor;
+                }
+            }
+
+            .menu-item-text
+            {
+                display: table-cell;
+                width: 100%;
+                max-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                @include demoFont(14px);
+                letter-spacing: 0.4px;
+                color: $fontColor;
+            }
+
+            .menu-item-count
+            {
+                @include demoFont(14px);
+                display: table-cell;
+                color: $baseColor;
+                font-weight: 600;
+            }
+        }
+
+        .menu-separator
+        {
+            display: none;
+        }
+    }
+}
+
+@mixin title-item()
+{
+    text-decoration: none;
+    color: white;
+    padding: 0 8px;
+    @include demoFont(18px, $appContentToolbarHeight);
+
+    @media (min-width: $minDesktopLayoutWidth)
+    {
+        padding: 0 16px;
+    }
+}

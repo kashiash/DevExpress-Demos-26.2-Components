@@ -1,0 +1,1 @@
+﻿<%@ Page Language="vb" MasterPageFile="~/DeviceViewer.master" CodeBehind="~/Adaptivity/ResponsiveLayout.aspx.vb" Inherits="DevExpress.Web.Demos.Adaptivity_ResponsiveLayout" AutoEventWireup="True" %>

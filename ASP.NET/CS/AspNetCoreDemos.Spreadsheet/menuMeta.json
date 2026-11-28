@@ -1,0 +1,96 @@
+﻿[
+  {
+    "Name": "Spreadsheet",
+    "Groups": [
+      {
+        "Name": "Overview",
+        "Demos": [
+          {
+            "Title": "Overview",
+            "Controller": "Spreadsheet",
+            "Action": "Overview",
+            "DocUrl": "https://docs.devexpress.com/AspNetCore/400375/spreadsheet/overview"
+          }
+        ]
+      },
+      {
+        "Name": "Open a Document",
+        "Demos": [
+          {
+            "Title": "Open a File",
+            "Controller": "Spreadsheet",
+            "Action": "FromFile"
+          },
+          {
+            "Title": "Open a Byte Array",
+            "Controller": "Spreadsheet",
+            "Action": "FromBytes",
+            "MvcAdditionalFiles": [
+              "/ViewModels/SpreadsheetDocumentContentFromBytes.cs",
+              "/Utils/DocumentDB.cs",
+              "/Utils/DocumentSamples.cs"
+            ]
+          },
+          {
+            "Title": "Open a Stream",
+            "Controller": "Spreadsheet",
+            "Action": "FromStream",
+            "MvcAdditionalFiles": [
+              "/ViewModels/SpreadsheetDocumentContentFromStream.cs",
+              "/Utils/DocumentDB.cs",
+              "/Utils/DocumentSamples.cs"
+            ]
+          }
+        ]
+      },
+      {
+        "Name": "Export And Printing",
+        "Demos": [
+          {
+            "Title": "Export And Printing",
+            "Controller": "Spreadsheet",
+            "Action": "Export"
+          }
+        ]
+      },
+      {
+        "Name": "Features",
+        "Demos": [
+          {
+            "Title": "Charts 3D",
+            "Controller": "Spreadsheet",
+            "Action": "Charts3D"
+          },
+          {
+            "Title": "Sorting and AutoFilter",
+            "Controller": "Spreadsheet",
+            "Action": "Tables"
+          },
+          {
+            "Title": "Data Validation",
+            "Controller": "Spreadsheet",
+            "Action": "DataValidation"
+          }
+        ]
+      },
+      {
+        "Name": "UI Customization",
+        "Demos": [
+          {
+            "Title": "Ribbon",
+            "Controller": "Spreadsheet",
+            "Action": "RibbonCustomization"
+          },
+          {
+            "Title": "Context Menu",
+            "Controller": "Spreadsheet",
+            "Action": "ContextMenuCustomization",
+            "MvcAdditionalFiles": [
+              "/wwwroot/DemosScripts/ContextMenuCustomization.js"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

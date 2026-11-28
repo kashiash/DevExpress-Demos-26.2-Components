@@ -1,0 +1,163 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.RecurringAppointmentsViewModel
+
+@using DevExtreme.NETCore.Demos.Models;
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model.Appointments)
+    .TimeZone("America/Los_Angeles")
+    .Views(new[] { SchedulerViewType.Day, SchedulerViewType.Month })
+    .CurrentView(SchedulerViewType.Month)
+    .CurrentDate(new DateTime(2020, 11, 25))
+    .RecurrenceEditMode(SchedulerRecurrenceEditMode.Series)
+    .StartDayHour(9)
+    .Groups(new JS("[]"))
+    .Resources(res => { res.Add()
+        .FieldExpr("RoomId")
+        .ValueExpr("Id")
+        .ColorExpr("Color")
+        .DisplayExpr("Text")
+        .Label("Room")
+        .Icon("conferenceroomoutline")
+        .DataSource(Model.Resources);
+    })
+    .OnCellContextMenu("onCellContextMenu")
+    .OnAppointmentContextMenu("onAppointmentContextMenu")
+    .Height(730)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .RecurrenceRuleExpr("RecurrenceRule")
+    .RecurrenceExceptionExpr("RecurrenceException")
+)
+
+@(Html.DevExtreme().ContextMenu()
+    .ID("context-menu")
+    .Target("#scheduler")
+    .Width(200)
+    .DataSource(new JS("[]"))
+    .ItemTemplate(new JS("contextMenuItemTemplate"))
+    .OnItemClick("onContextMenuItemClick")
+    .OnHiding("onContextMenuHiding")
+)
+
+<script>
+    const resourcesData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Resources.Select(r => new { id = r.Id, text = r.Text, color = r.Color })));
+
+    function onAppointmentContextMenu(e) {
+        const items = getAppointmentContextMenuItems(e);
+        const contextMenuInstance = $("#context-menu").dxContextMenu("instance");
+        contextMenuInstance.option("dataSource", items);
+    }
+
+    function onCellContextMenu(e) {
+        const items = getCellContextMenuItems(e);
+        const contextMenuInstance = $("#context-menu").dxContextMenu("instance");
+        contextMenuInstance.option("dataSource", items);
+    }
+
+    function onContextMenuItemClick(e) {
+        e.itemData.onItemClick(e);
+    }
+
+    function onContextMenuHiding(e) {
+        e.component.option("dataSource", []);
+    }
+
+    function contextMenuItemTemplate(itemData) {
+        const template = $('<div></div>');
+
+        if (itemData.color) {
+            $('<div>')
+                .addClass('item-badge')
+                .css('background-color', itemData.color)
+                .appendTo(template);
+        }
+        template.append(itemData.text);
+        return template;
+    }
+
+    function getAppointmentContextMenuItems(e) {
+        const scheduler = e.component;
+        const appointment = e.appointmentData;
+        const targetedAppointment = e.targetedAppointmentData;
+
+        return [
+            {
+                text: 'Open',
+                onItemClick: function() { scheduler.showAppointmentPopup(appointment); }
+            },
+            {
+                text: 'Delete',
+                onItemClick: function() { scheduler.deleteAppointment(appointment); }
+            },
+            {
+                text: 'Repeat Weekly',
+                beginGroup: true,
+                onItemClick: function() {
+                    scheduler.updateAppointment(appointment, $.extend(appointment, {
+                        StartDate: targetedAppointment.StartDate,
+                        RecurrenceRule: 'FREQ=WEEKLY'
+                    }));
+                }
+            },
+            {
+                text: 'Set Room',
+                beginGroup: true,
+                disabled: true
+            }
+        ].concat(
+            resourcesData.map(function(item) {
+                return {
+                    ...item,
+                    onItemClick: function(clickEvent) {
+                        scheduler.updateAppointment(appointment, $.extend(appointment, {
+                            RoomId: [clickEvent.itemData.id]
+                        }));
+                    }
+                };
+            })
+        );
+    }
+
+    function getCellContextMenuItems(e) {
+        const scheduler = e.component;
+
+        return [
+            {
+                text: 'New Appointment',
+                onItemClick: function() {
+                    scheduler.showAppointmentPopup({
+                        StartDate: e.cellData.startDate
+                    }, true);
+                }
+            },
+            {
+                text: 'New Recurring Appointment',
+                onItemClick: function() {
+                    scheduler.showAppointmentPopup({
+                        StartDate: e.cellData.startDate,
+                        RecurrenceRule: 'FREQ=DAILY'
+                    }, true);
+                }
+            },
+            {
+                text: 'Group by Room/Ungroup',
+                beginGroup: true,
+                onItemClick: function() {
+                    if (scheduler.option('groups').length) {
+                        scheduler.option({ crossScrollingEnabled: false, groups: [] });
+                    } else {
+                        scheduler.option({ crossScrollingEnabled: true, groups: ['RoomId'] });
+                    }
+                }
+            },
+            {
+                text: 'Go to Today',
+                onItemClick: function() {
+                    scheduler.option('currentDate', new Date());
+                }
+            }
+        ];
+    }
+</script>

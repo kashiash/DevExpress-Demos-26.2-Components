@@ -1,0 +1,37 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.SchedulerResourcesViewModel
+
+@(Html.DevExtreme().Scheduler()
+    .ID("scheduler")
+    .DataSource(Model.Appointments, "AppointmentId")
+    .TimeZone("America/Los_Angeles")
+    .Views(new[] { SchedulerViewType.Agenda })
+    .CurrentView(SchedulerViewType.Agenda)
+    .CurrentDate(new DateTime(2021, 5, 11))
+    .Resources(res => {
+        res.Add()
+            .FieldExpr("AssigneeId")
+            .ValueExpr("Id")
+            .ColorExpr("Color")
+            .Label("Assignee")
+            .Icon("user")
+            .DisplayExpr("Text")
+            .AllowMultiple(true)
+            .UseColorAsDefault(true)
+            .DataSource(Model.Assignees);
+
+        res.Add()
+            .FieldExpr("PriorityId")
+            .ValueExpr("Id")
+            .ColorExpr("Color")
+            .Label("Priority")
+            .Icon("tags")
+            .DisplayExpr("Text")
+            .DataSource(Model.Priorities);
+    })
+    .StartDayHour(9)
+    .Height(600)
+    .TextExpr("Text")
+    .StartDateExpr("StartDate")
+    .EndDateExpr("EndDate")
+    .RecurrenceRuleExpr("RecurrenceRule")
+)

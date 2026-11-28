@@ -1,0 +1,59 @@
+.status {
+    font-size: 0.9em;
+    margin-left: 1em;
+}
+
+.status::before {
+    content: " ";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.3rem;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.status-salaried {
+    color: var(--dxds-color-content-success);
+}
+
+.status-commission {
+    color: var(--dxds-color-content-info);
+}
+
+.status-terminated {
+    color: var(--dxds-color-content-danger);
+}
+
+.status-completed {
+    color: var(--dxds-color-content-green);
+}
+
+.status-open {
+    color: var(--dxds-color-content-blue);
+}
+
+.status-inprogress {
+    color: var(--dxds-color-content-purple);
+}
+
+.status-deferred {
+    color: var(--dxds-color-content-gray);
+}
+
+.priority-high {
+    color: var(--dxds-color-content-red);
+}
+
+.priority-normal {
+    color: var(--dxds-color-content-orange);
+}
+
+.priority-low {
+    color: var(--dxds-color-content-cyan);
+}
+
+
+.status.status-focused {
+    color: inherit !important;
+}

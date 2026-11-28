@@ -1,0 +1,55 @@
+﻿@using DevExtreme.NETCore.Demos.Models.DataGrid
+
+@model IEnumerable<Employee>
+
+@(Html.DevExtreme().DataGrid<Employee>()
+    .ID("gridContainer")
+    .DataSource(Model, "ID")
+    .ColumnAutoWidth(true)
+    .ShowBorders(true)
+    .ColumnFixing(c => c.Enabled(true))
+    .Columns(columns => {
+        columns.Add()
+            .Caption("Employee")
+            .Fixed(true)
+            .CalculateCellValue(@<text>
+                function(data) {
+                    return [data.Prefix,
+                        data.FirstName, data.LastName]
+                        .join(" ");
+                }
+            </text>);
+
+        columns.AddFor(m => m.Position)
+            .Alignment(HorizontalAlignment.Right);
+
+        columns.AddFor(m => m.Address)
+            .Fixed(true)
+            .FixedPosition(FixedPosition.Sticky);
+
+        columns.AddFor(m => m.City);
+
+        columns.AddFor(m => m.Zipcode);
+
+        columns.AddFor(m => m.State);
+        
+        columns.AddFor(m => m.Department)
+            .Fixed(true)
+            .FixedPosition(FixedPosition.Right);
+
+        columns.AddFor(m => m.BirthDate)
+            .DataType(GridColumnDataType.Date);
+
+        columns.AddFor(m => m.HireDate)
+            .DataType(GridColumnDataType.Date);
+
+        columns.AddFor(m => m.HomePhone);
+
+        columns.AddFor(m => m.Phone)
+            .Caption("Mobile Phone");
+
+        columns.AddFor(m => m.Email);
+
+        columns.AddFor(m => m.Skype);
+    })
+)

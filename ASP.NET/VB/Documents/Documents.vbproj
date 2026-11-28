@@ -1,0 +1,349 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="18.0" DefaultTargets="Build">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{82439077-6F36-43FD-9355-F1EBAC7C42A9}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{F184B08F-C81C-45F6-A57F-5ABD9991F28F}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <RootNamespace></RootNamespace>
+    <AssemblyName>Documents</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44306</IISExpressSSLPort>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionCompare>Binary</OptionCompare>
+    <OptionStrict>Off</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp"><Private>False</Private></Reference>
+    <Reference Include="System.Web.DynamicData"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Entity"><Private>False</Private></Reference>
+    <Reference Include="System.Web.ApplicationServices"><Private>False</Private></Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations"><Private>False</Private></Reference>
+    <Reference Include="System"><Private>False</Private></Reference>
+    <Reference Include="System.Data"><Private>False</Private></Reference>
+    <Reference Include="System.Core"><Private>False</Private></Reference>
+    <Reference Include="System.Data.DataSetExtensions"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Extensions"><Private>False</Private></Reference>
+    <Reference Include="System.Xml.Linq"><Private>False</Private></Reference>
+    <Reference Include="System.Drawing"><Private>False</Private></Reference>
+    <Reference Include="System.Web"><Private>False</Private></Reference>
+    <Reference Include="System.Xml"><Private>False</Private></Reference>
+    <Reference Include="System.Configuration"><Private>False</Private></Reference>
+    <Reference Include="System.Web.Services"><Private>False</Private></Reference>
+    <Reference Include="System.EnterpriseServices"><Private>False</Private></Reference>
+    <Reference Include="DevExpress.Charts.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Drawing.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Data.Desktop.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.DataAccess.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.DataVisualization.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Docs.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Images.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Office.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Sparkline.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.SpellChecker.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Spreadsheet.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.TreeMap.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxRichEdit.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxSpellChecker.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxSpreadsheet.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.Web.ASPxThemes.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraCharts.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+    <Reference Include="DevExpress.XtraTreeMap.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath></HintPath>
+    <Private>False</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Web" />
+    <Import Include="System" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\Documents.mdf" />
+    <Content Include="App_Data\SampleData\Users\Ben Stevenson.jpg" />
+    <Content Include="App_Data\SampleData\Users\Gabriel Santiago.jpg" />
+    <Content Include="App_Data\SampleData\Users\Maria Hernandez.jpg" />
+    <Content Include="Content\Images\Icons\.dxWeb_fmBreadCrumbsSeparatorArrow_Mulberry.png" />
+    <Content Include="Content\Images\Icons\172x35.svg" />
+    <Content Include="Content\Images\Icons\307x46.svg" />
+    <Content Include="Content\Images\Icons\Details\Audio.png" />
+    <Content Include="Content\Images\Icons\Details\Folder.png" />
+    <Content Include="Content\Images\Icons\Details\Generic.png" />
+    <Content Include="Content\Images\Icons\Details\RTF.png" />
+    <Content Include="Content\Images\Icons\Details\Spreadsheet.png" />
+    <Content Include="Content\Images\Icons\Details\Text.png" />
+    <Content Include="Content\Images\Icons\Details\Video.png" />
+    <Content Include="Content\Images\Icons\Details_off.png" />
+    <Content Include="Content\Images\Icons\Details_on.png" />
+    <Content Include="Content\Images\Icons\DXLogo.png" />
+    <Content Include="Content\Images\Icons\Edit.png" />
+    <Content Include="Content\Images\Icons\gradient.png" />
+    <Content Include="Content\Images\Icons\gridViewHeaderBorder.png" />
+    <Content Include="Content\Images\Icons\loading.gif" />
+    <Content Include="Content\Images\Icons\Lock.png" />
+    <Content Include="Content\Images\Icons\panelArrowDown.png" />
+    <Content Include="Content\Images\Icons\panelArrowUp.png" />
+    <Content Include="Content\Images\Icons\RTF.png" />
+    <Content Include="Content\Images\Icons\Spreadsheet.png" />
+    <Content Include="Content\Images\Icons\Thumbnails_off.png" />
+    <Content Include="Content\Images\Icons\Thumbnails_on.png" />
+    <Content Include="Content\Images\Logon\Login.png" />
+    <Content Include="Content\Images\Logon\Password.png" />
+    <Content Include="Content\Images\MenuIcons\Copy.png" />
+    <Content Include="Content\Images\MenuIcons\Delete.png" />
+    <Content Include="Content\Images\MenuIcons\Download.png" />
+    <Content Include="Content\Images\MenuIcons\Move.png" />
+    <Content Include="Content\Images\MenuIcons\New.png" />
+    <Content Include="Content\Images\MenuIcons\Refresh.png" />
+    <Content Include="Content\Images\MenuIcons\Rename.png" />
+    <Content Include="Content\Images\MenuIcons\Upload.png" />
+    <Content Include="Content\Images\Predefined\Audio.png" />
+    <Content Include="Content\Images\Predefined\Folder.png" />
+    <Content Include="Content\Images\Predefined\Generic.png" />
+    <Content Include="Content\Images\Predefined\RTF.png" />
+    <Content Include="Content\Images\Predefined\Spreadsheet.png" />
+    <Content Include="Content\Images\Predefined\Text.png" />
+    <Content Include="Content\Images\Predefined\Video.png" />
+    <Content Include="Content\styles.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="Document.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="LogOn.aspx" />
+    <Content Include="RichTextEdit.aspx" />
+    <Content Include="Scripts\Site.js" />
+    <Content Include="SpreadsheetEdit.aspx" />
+    <Content Include="UserControls\DocumentBrowser.ascx" />
+    <Content Include="UserControls\SaveAsDocumentDialog.ascx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Default.aspx.designer.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Document.aspx.designer.vb">
+      <DependentUpon>Document.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DocumentEditor.master.designer.vb">
+      <DependentUpon>DocumentEditor.master</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.vb">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="LogOn.aspx.designer.vb">
+      <DependentUpon>LogOn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Code\DataService.vb" />
+    <Compile Include="Code\DemoUtils.vb" />
+    <Compile Include="Code\DocumentsApp.vb" />
+    <Compile Include="Code\DocumentService.vb" />
+    <Compile Include="Code\DomainModel.vb" />
+    <Compile Include="Code\FileSystemService.vb" />
+    <Compile Include="Code\ImageService.vb" />
+    <Compile Include="Code\Security.vb" />
+    <Compile Include="Code\UnsupportedBrowserHttpModule.vb" />
+    <Compile Include="Code\UserService.vb" />
+    <Compile Include="Code\Utils.vb" />
+    <Compile Include="Default.aspx.vb">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Document.aspx.vb">
+      <DependentUpon>Document.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DocumentEditor.master.vb">
+      <DependentUpon>DocumentEditor.master</DependentUpon>
+    </Compile>
+    <Compile Include="LogOn.aspx.vb">
+      <DependentUpon>LogOn.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="RichTextEdit.aspx.vb">
+      <DependentUpon>RichTextEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RichTextEdit.aspx.designer.vb">
+      <DependentUpon>RichTextEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Site.master.vb">
+      <DependentUpon>Site.master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.master.designer.vb">
+      <DependentUpon>Site.master</DependentUpon>
+    </Compile>
+    <Compile Include="SpreadsheetEdit.aspx.vb">
+      <DependentUpon>SpreadsheetEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SpreadsheetEdit.aspx.designer.vb">
+      <DependentUpon>SpreadsheetEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\DocumentBrowser.ascx.vb">
+      <DependentUpon>DocumentBrowser.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\DocumentBrowser.ascx.designer.vb">
+      <DependentUpon>DocumentBrowser.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\SaveAsDocumentDialog.ascx.vb">
+      <DependentUpon>SaveAsDocumentDialog.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\SaveAsDocumentDialog.ascx.designer.vb">
+      <DependentUpon>SaveAsDocumentDialog.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\SampleData\Files\Article.rtf" />
+    <Content Include="App_Data\SampleData\Files\Budget.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Character Formatting.rtf" />
+    <Content Include="App_Data\SampleData\Files\Favorites\DevExpress.docx" />
+    <Content Include="App_Data\SampleData\Files\Favorites\Fairy Tales.rtf" />
+    <Content Include="App_Data\SampleData\Files\Favorites\Sport Results.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Favorites\The Seven Poor Travellers.rtf" />
+    <Content Include="App_Data\SampleData\Files\Paragraph Formatting.rtf" />
+    <Content Include="App_Data\SampleData\Files\Personal\Address Book.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Personal\Car Lease Vs Buy Calculator.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Personal\E-Commerce.doc" />
+    <Content Include="App_Data\SampleData\Files\Personal\Home Accounting.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Personal\Invoice.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Personal\Trendline Analysis.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Sections.rtf" />
+    <Content Include="App_Data\SampleData\Files\Work\Breakeven Analysis.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Work\Employee Information.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Work\Expense Report.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Work\Investment Portfolio.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Work\Loan Amortization Schedule.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Work\Profit And Loss.xlsx" />
+    <Content Include="App_Data\SampleData\Files\Work\Schedule.xlsx" />
+    <Content Include="DocumentEditor.master" />
+    <Content Include="Site.master" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
+    <PackageReference Include="EntityFramework" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="System.Security.AccessControl" />
+    <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="Microsoft.Identity.Client" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:61002/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

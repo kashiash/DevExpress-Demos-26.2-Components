@@ -1,0 +1,199 @@
+﻿@model DevExtreme.NETCore.Demos.ViewModels.EditorsViewModel
+
+@using (Html.BeginForm()) {
+
+    using (Html.DevExtreme().ValidationGroup()) {
+
+        <div class="dx-fieldset">
+            <div class="dx-fieldset-header">Credentials</div>
+
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.Email)
+                </div>
+                <div class="dx-field-value">
+                    @Html.DevExtreme().TextBoxFor(m => m.Email)
+                </div>
+            </div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.Password)
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().TextBoxFor(m => m.Password)
+                        .Mode(TextBoxMode.Password)
+                        .ID("Password")
+                        .OnValueChanged("onPasswordChanged")
+                        .Buttons(buttons =>
+                        {
+                            buttons.Add()
+                            .Name("password")
+                            .Location(TextEditorButtonLocation.After)
+                            .Widget(w => w.Button()
+                            .StylingMode(ButtonStylingMode.Text)
+                            .Icon("eyeopen")
+                            .OnClick("() => changePasswordMode('Password')"));
+
+                        })
+                    )
+                </div>
+            </div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.ConfirmPassword, "Confirm Password")
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().TextBoxFor(m => m.ConfirmPassword)
+                        .Mode(TextBoxMode.Password)
+                        .ID("ConfirmPassword")
+                        .Buttons(buttons =>
+                        {
+                            buttons.Add()
+                            .Name("password")
+                            .Location(TextEditorButtonLocation.After)
+                            .Widget(w => w.Button()
+                            .StylingMode(ButtonStylingMode.Text)
+                            .Icon("eyeopen")
+                            .OnClick("() => changePasswordMode('ConfirmPassword')"));
+                        })
+                    )
+                </div>
+            </div>
+        </div>
+        <div class="dx-fieldset">
+            <div class="dx-fieldset-header">Personal Data</div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.Name)
+                </div>
+                <div class="dx-field-value">
+                    @Html.DevExtreme().TextBoxFor(m => m.Name)
+                </div>
+            </div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.Date, "Date of birth")
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().DateBoxFor(m => m.Date)
+                        .InvalidDateMessage("The date must have the following format: MM/dd/yyyy")
+                        )
+                </div>
+            </div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.VacationDates, "Vacation Dates")
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().DateRangeBoxFor(m => m.VacationDates)
+                        .ID("DateRangeBox")
+                        .OnValueChanged("onVacationDatesChange")
+                    )
+                </div>
+            </div>
+        </div>
+        <div class="dx-fieldset">
+            <div class="dx-fieldset-header">Billing address</div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.Country)
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().SelectBoxFor(m => m.Country)
+                        .DataSource(d => d.Mvc().Controller("GeoNames").LoadAction("Countries").Key("this"))
+                        .ValidationMessagePosition(Position.Left)
+                        )
+                </div>
+            </div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.City)
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().TextBoxFor(m => m.City)
+                        .ValidationMessagePosition(Position.Left)
+                        )
+                </div>
+            </div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.Address)
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().TextBoxFor(m => m.Address)
+                        .ValidationMessagePosition(Position.Left)
+                        )
+                </div>
+            </div>
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @Html.LabelFor(m => m.Phone) <i>(optional)</i>
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().TextBoxFor(m => m.Phone)
+                        .Mask("(X00) 000-0000")
+                        .MaskRules(new { X = new JS("/[02-9]/") })
+                        .MaskInvalidMessage("The phone must have a correct USA phone format")
+                        .ValidationMessagePosition(Position.Left)
+                        )
+                </div>
+            </div>
+        </div>
+
+        <div class="dx-fieldset">
+            <div class="dx-field">
+                <div class="dx-field-label">
+                    @(Html.DevExtreme().CheckBoxFor(m => m.Accepted)
+                        .ID("check")
+                        .Text("I agree to the Terms and Conditions")
+                        .ValidationMessagePosition(Position.Right)
+                    )
+                </div>
+                <div class="dx-field-value">
+                    @(Html.DevExtreme().Button()
+                        .Width("120px")
+                        .Text("Register")
+                        .Type(ButtonType.Default)
+                        .UseSubmitBehavior(true)
+                    )
+                </div>
+            </div>
+            @(Html.DevExtreme().ValidationSummary()
+                .ID("summary")
+            )
+        </div>
+    }
+}
+
+<script>
+    function changePasswordMode(name) {
+        let editor = $(`#${name}`).dxTextBox("instance");
+        editor.option('mode', editor.option('mode') === 'text' ? 'password' : 'text');
+    }
+
+    function onPasswordChanged(e) {
+        let editor = $("#ConfirmPassword").dxTextBox("instance");
+        if (editor.option("value")) {
+            editor.element().dxValidator("validate")
+        }
+    }
+
+    function onVacationDatesChange(e) {
+        const editor = $("#DateRangeBox").dxDateRangeBox("instance");
+        const [startDate, endDate] = editor.option("value");
+        let isValid;
+
+        if (startDate === null && endDate === null) {
+            isValid = true;
+        } else {
+            isValid = startDate !== null && endDate !== null;
+        }
+
+        if (!isValid) {
+            editor.option({
+                validationStatus: "invalid",
+                validationErrors: [{ message: "Both start and end dates must be selected" }]
+            });
+        }
+    }
+</script>

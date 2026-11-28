@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core Dialog and Notification UI components are jQuery-powered client-side components that add interactivity to an ASP.NET Core app. You can configure each component with Razor C# syntax to use them in MVC views and Razor Pages.
+<!--split-->

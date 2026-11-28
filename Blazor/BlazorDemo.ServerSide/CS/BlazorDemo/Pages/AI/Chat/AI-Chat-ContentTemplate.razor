@@ -1,0 +1,31 @@
+﻿@page "/AI/Chat/ContentTemplate"
+
+@inject ICarouselImageDataProvider CarouselImageDataProvider
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+
+<DemoPageSectionComponent Id="AIChat-UICustomization-ContentTemplate"
+                          ShowSizeMode="true">
+    <ChildContentWithParameters Context="Params">
+        <div class="chat-demo-container">
+            <DxAIChat CssClass="demo-chat" Initialized="ChatInitialized" SizeMode="Params.SizeMode" ResponseContentFormat="ResponseContentFormat.Markdown">
+                <MessageContentTemplate>
+                    <div class="demo-chat-content">
+                        @if(context.Role == ChatMessageRole.Assistant) {
+                            <AIGeneratedLabel />
+                        }
+                        @(new MarkupString(MarkdownRenderHelper.ToHtml(context.Text)))
+                    </div>
+                </MessageContentTemplate>
+            </DxAIChat>
+        </div>
+        @code {
+            void ChatInitialized(IAIChat chat) {
+                chat.LoadMessages(new[] {
+                    new BlazorChatMessage(Microsoft.Extensions.AI.ChatRole.User, "Hello, AI!"),
+                    new BlazorChatMessage(Microsoft.Extensions.AI.ChatRole.Assistant, "Hey there, human! What's on your mind? 😊")
+                });
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

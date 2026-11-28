@@ -1,0 +1,37 @@
+[
+
+  {
+    "outputFileName": "wwwroot/bundle.min.css",
+    "inputFiles": [
+      "wwwroot/css/dx-diagram.min.css",
+      "wwwroot/css/dx-gantt.min.css",
+      "wwwroot/DemoShell/hljs/github.min.css"
+    ]
+  },
+
+  {
+    "outputFileName": "wwwroot/bundle.min.js",
+    "inputFiles": [
+      "wwwroot/js/dx-diagram.min.js",
+      "wwwroot/js/dx-gantt.min.js",
+
+      "wwwroot/js/jquery.min.js",
+      "wwwroot/js/jszip.min.js",
+
+      "wwwroot/js/dx.all.js",
+      "wwwroot/js/dx.ai-integration.js",
+      "wwwroot/js/dx.aspnet.mvc.js",
+      "wwwroot/js/dx.aspnet.data.js",
+
+      "wwwroot/js/vectormap-data/world.js",
+      "wwwroot/js/vectormap-data/usa.js",
+
+      "wwwroot/DemoShell/hljs/highlight.min.js",
+      "wwwroot/DemoShell/hljs/cshtml-razor.min.js"
+    ],
+    "minify": {
+      "enabled": false
+    }
+  }
+
+]

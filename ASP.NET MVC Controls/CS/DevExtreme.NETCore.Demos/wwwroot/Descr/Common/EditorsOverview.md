@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core Editors offer jQuery-based client-side components for editing data, including TextBox, Calendar, DateBox, and Switch. These editors support strongly-typed HTML helpers and allow client-side validation with Data Annotations. You can configure them with Razor C# syntax and use them in Razor Pages.
+<!--split-->

@@ -1,0 +1,14 @@
+﻿[
+	{ "rpm": 1000, "power": 20, "torque": 110 },
+	{ "rpm": 1500, "power": 25, "torque": 115 },
+	{ "rpm": 2000, "power": 30, "torque": 125 },
+	{ "rpm": 2500, "power": 45, "torque": 133 },
+	{ "rpm": 3000, "power": 55, "torque": 135 },
+	{ "rpm": 3500, "power": 70, "torque": 143 },
+	{ "rpm": 4000, "power": 82, "torque": 145 },
+	{ "rpm": 4500, "power": 92, "torque": 143 },
+	{ "rpm": 5000, "power": 95, "torque": 134 },
+	{ "rpm": 5500, "power": 97, "torque": 125 },
+  { "rpm": 6000, "power": 95, "torque": 112 },
+  { "rpm": 6500, "power": 90, "torque": 109 }
+]

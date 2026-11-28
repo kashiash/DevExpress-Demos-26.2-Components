@@ -1,0 +1,3 @@
+The ASP.NET Core Spreadsheet control allows you to sort data against column values. Use the commands located on the **Data** tab or a table header’s dropdown menu to sort column data or change column sort order (from ascending to descending, and vice versa).  
+
+The auto filter allows end-users to filter data by columns and to display only rows that meet specific conditions. Use the commands located on the **Data** tab or a table header’s dropdown menu to activate or reapply the filter, or completely remove all filters in a worksheet.  

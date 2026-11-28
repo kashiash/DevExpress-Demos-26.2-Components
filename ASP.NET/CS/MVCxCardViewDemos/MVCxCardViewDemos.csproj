@@ -1,0 +1,437 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="18.0" DefaultTargets="Build">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0BB1171A-3E02-4E3D-BD54-442B1CC597DC}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DevExpress.Web.Demos</RootNamespace>
+    <AssemblyName>MVCxCardViewDemos</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>false</UseIISExpress>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.Linq">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.Entity">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Entity">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.ApplicationServices">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Extensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Abstractions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Routing">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Configuration">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Services">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.EnterpriseServices">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.CodeParser.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.DemoReports.v26.2, Version=26.2.0.0, Culture=neutral, PublicKeyToken=79868b8147b5eae4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Data.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v26.2.Export">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Drawing">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Pdf.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Drawing.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.ASPxThemes.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.Mvc5.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Web.v26.2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+    <ProjectReference Include="..\..\CS\Web.DemoData\Web.DemoData.csproj">
+      <Project>{B681C0F5-978D-45A0-A3B5-6D3860FD749D}</Project>
+      <Name>Web.DemoData</Name>
+    </ProjectReference>
+    <Reference Include="DevExpress.SpellChecker.v26.2.Core">
+      <HintPath>
+      </HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DevExpress.Printing.v26.2.Core">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>
+      </HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNet.Mvc" />
+    <PackageReference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform" />
+    <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="EntityFramework" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="System.Security.AccessControl" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Code\Helpers\BatchEditingHelper.cs" />
+    <Compile Include="Code\Helpers\PagingAndScrollingHelper.cs" />
+    <Compile Include="Code\Helpers\FilterBuilderHelper.cs" />
+    <Compile Include="Code\Helpers\PagerHelper.cs" />
+    <Compile Include="Code\Helpers\EditingHelper.cs" />
+    <Compile Include="Code\PhotoUtils.cs" />
+    <Compile Include="Controllers\AccessibilityController.cs" />
+    <Compile Include="Controllers\Accessibility\AccessibilityController.Compliance.cs" />
+    <Compile Include="Controllers\AdaptivityController.cs" />
+    <Compile Include="Controllers\Adaptivity\AdaptivityController.AdaptiveLayout.cs" />
+    <Compile Include="Controllers\Adaptivity\AdaptivityController.Ellipsis.cs" />
+    <Compile Include="Controllers\AppearanceCustomizationController.cs" />
+    <Compile Include="Controllers\DataBindingAndSummaries\DataBindingAndSummariesController.ColumnBindingViaLambdas.cs" />
+    <Compile Include="Controllers\DataBindingAndSummaries\DataBindingAndSummariesController.CustomBinding.cs" />
+    <Compile Include="Controllers\DataBindingAndSummaries\DataBindingAndSummariesController.DataBindingToLargeDatabase.cs" />
+    <Compile Include="Controllers\DataBindingAndSummaries\DataBindingAndSummariesController.TotalSummary.cs" />
+    <Compile Include="Controllers\ExportingController.cs" />
+    <Compile Include="Controllers\Exporting\ExportingController.ExportSelected.cs" />
+    <Compile Include="Controllers\Exporting\ExportingController.ExportWithFormatConditions.cs" />
+    <Compile Include="Controllers\SortingAndGroupingController.cs" />
+    <Compile Include="Controllers\FocusingAndSelectionController.cs" />
+    <Compile Include="Controllers\AppearanceCustomization\AppearanceCustomizationController.ConditionalFormatting.cs" />
+    <Compile Include="Controllers\FocusingAndSelection\FocusingAndSelectionController.Focusing.cs" />
+    <Compile Include="Controllers\FocusingAndSelection\FocusingAndSelectionController.Selection.cs" />
+    <Compile Include="Controllers\FullScreenViewerController.cs" />
+    <Compile Include="Controllers\PagingAndScrollingController.cs" />
+    <Compile Include="Controllers\PagingAndScrolling\PagingAndScrollingController.EndlessPaging.cs" />
+    <Compile Include="Controllers\PagingAndScrolling\PagingAndScrollingController.PagerSettings.cs" />
+    <Compile Include="Controllers\PagingAndScrolling\PagingAndScrollingController.Scrolling.cs" />
+    <Compile Include="Controllers\SortingAndGrouping\SortingAndGroupingController.Grouping.cs" />
+    <Compile Include="Controllers\TemplatesController.cs" />
+    <Compile Include="Controllers\DataBindingAndSummariesController.cs" />
+    <Compile Include="Controllers\DbGenController.cs" />
+    <Compile Include="Controllers\DemoController.cs" />
+    <Compile Include="Controllers\EditingController.cs" />
+    <Compile Include="Controllers\Editing\EditingController.EditModes.cs" />
+    <Compile Include="Controllers\Editing\EditingController.BatchEditing.cs" />
+    <Compile Include="Controllers\FilteringController.cs" />
+    <Compile Include="Controllers\Filtering\FilteringController.HeaderFilter.cs" />
+    <Compile Include="Controllers\Filtering\FilteringController.FilterBuilder.cs" />
+    <Compile Include="Controllers\Filtering\FilteringController.SearchPanel.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\SortingAndGrouping\SortingAndGroupingController.Sorting.cs" />
+    <Compile Include="Controllers\Templates\TemplatesController.Card.cs" />
+    <Compile Include="Controllers\CustomizationController.cs" />
+    <Compile Include="Controllers\Customization\CustomizationController.Toolbar.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CardViewCustomBindingModel.cs" />
+    <Compile Include="Models\Options\BatchEditingOptions.cs" />
+    <Compile Include="Models\Options\PagingAndScrollingOptions.cs" />
+    <Compile Include="Models\Options\FilterBuilderOptions.cs" />
+    <Compile Include="Models\Options\PagerOptions.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\Headphones.xml" />
+    <Content Include="App_Data\Homes.xml" />
+    <Content Include="App_Data\LargeDatabase.mdf" />
+    <Content Include="App_Data\NWind.mdf" />
+    <Content Include="Content\1x1.gif" />
+    <Content Include="Content\CodeFormatter.css" />
+    <Content Include="Content\Components.css" />
+    <Content Include="Content\ComponentsSpriteImage.png" />
+    <Content Include="Content\DemoIcons\CardViewBatch.png" />
+    <Content Include="Content\DemoIcons\EndlessPaging.png" />
+    <Content Include="Content\DemoIcons\SearchPanel.png" />
+    <Content Include="Content\DemoIcons\Selection.jpg" />
+    <Content Include="Content\DemoIcons\Toolbar.png" />
+    <Content Include="Content\deviceViewer.css" />
+    <Content Include="Content\feedback.css" />
+    <Content Include="Content\FeedbackIcons\icon-cancel-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-cancel.svg" />
+    <Content Include="Content\FeedbackIcons\icon-chat-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-chat.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-down-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-down.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-up-hover.svg" />
+    <Content Include="Content\FeedbackIcons\icon-thumb-up.svg" />
+    <Content Include="Content\IconsDark\angle-down.svg" />
+    <Content Include="Content\IconsDark\angle-right.svg" />
+    <Content Include="Content\IconsDark\arrow-left.svg" />
+    <Content Include="Content\IconsDark\arrow-right.svg" />
+    <Content Include="Content\IconsDark\copy.svg" />
+    <Content Include="Content\IconsDark\drop-down.svg" />
+    <Content Include="Content\IconsDark\font.svg" />
+    <Content Include="Content\IconsDark\phone-selected.svg" />
+    <Content Include="Content\IconsDark\phone.svg" />
+    <Content Include="Content\IconsDark\rotate.svg" />
+    <Content Include="Content\IconsDark\search.svg" />
+    <Content Include="Content\IconsDark\tablet-selected.svg" />
+    <Content Include="Content\IconsDark\tablet.svg" />
+    <Content Include="Content\IconsDark\three-dots.svg" />
+    <Content Include="Content\IconsDark\sprite.svg" />
+    <Content Include="Content\IconsDark\arrowDown.svg" />
+    <Content Include="Content\IconsDark\arrowUp.svg" />
+    <Content Include="Content\IconsDark\scrollLeft.svg" />
+    <Content Include="Content\IconsDark\scrollRight.svg" />
+    <Content Include="Content\arrowDown.svg" />
+    <Content Include="Content\arrowUp.svg" />
+    <Content Include="Content\Loading.gif" />
+    <Content Include="Content\Platform.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\sprite.css" />
+    <Content Include="Content\sprite.svg" />
+    <Content Include="Content\Templates\Card.css" />
+    <Content Include="Content\VideoBanner.png" />
+    <Content Include="Content\VideoButton.png" />
+    <Content Include="Content\WAVE.png" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\Demo.js" />
+    <Content Include="Scripts\Feedback.js" />
+    <Content Include="Scripts\jquery.js" />
+    <Content Include="Scripts\jquery.min.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\Shared\SearchPartial.cshtml" />
+    <Content Include="Views\Shared\DemoTabsPartial.cshtml" />
+    <Content Include="Views\Shared\SearchListPartial.cshtml" />
+    <Content Include="Views\Shared\ErrorMessage.cshtml" />
+    <Content Include="Views\Shared\HeadPartial.cshtml" />
+    <Content Include="Views\Filtering\FilterBuilder.cshtml" />
+    <Content Include="Views\Filtering\FilterBuilderPartial.cshtml" />
+    <Content Include="Views\Filtering\SearchPanel.cshtml" />
+    <Content Include="Views\Filtering\SearchPanelPartial.cshtml" />
+    <Content Include="Views\Filtering\HeaderFilter.cshtml" />
+    <Content Include="Views\Filtering\HeaderFilterPartial.cshtml" />
+    <Content Include="Views\Editing\EditModes.cshtml" />
+    <Content Include="Views\Editing\EditModesPartial.cshtml" />
+    <Content Include="Views\Editing\BatchEditing.cshtml" />
+    <Content Include="Views\Editing\BatchEditingPartial.cshtml" />
+    <Content Include="Views\DataBindingAndSummaries\DataBindingToLargeDatabase.cshtml" />
+    <Content Include="Views\DataBindingAndSummaries\DataBindingToLargeDatabasePartial.cshtml" />
+    <Content Include="Views\DataBindingAndSummaries\PerformanceTestPartial.cshtml" />
+    <Content Include="Views\Shared\CreateDatabasePartial.cshtml" />
+    <Compile Include="Controllers\Exporting\ExportingController.Export.cs" />
+    <Content Include="Content\Fonts\CustomFont0.woff" />
+    <Content Include="Content\Fonts\CustomFont1.woff" />
+    <Content Include="Content\Fonts\CustomFont2.woff" />
+    <Content Include="Views\DataBindingAndSummaries\ColumnBindingViaLambdas.cshtml" />
+    <Content Include="Views\DataBindingAndSummaries\ColumnBindingViaLambdasPartial.cshtml" />
+    <Content Include="Views\SortingAndGrouping\Sorting.cshtml" />
+    <Content Include="Views\SortingAndGrouping\SortingPartial.cshtml" />
+    <Content Include="Views\Templates\Card.cshtml" />
+    <Content Include="Views\Templates\CardPartial.cshtml" />
+    <Content Include="Views\PagingAndScrolling\PagerSettingsPartial.cshtml" />
+    <Content Include="Views\PagingAndScrolling\PagerSettings.cshtml" />
+    <Content Include="Views\PagingAndScrolling\PagerOptionsPartial.cshtml" />
+    <Content Include="Views\PagingAndScrolling\EndlessPagingPartial.cshtml" />
+    <Content Include="Views\PagingAndScrolling\EndlessPaging.cshtml" />
+    <Content Include="Views\PagingAndScrolling\ScrollingPartial.cshtml" />
+    <Content Include="Views\PagingAndScrolling\Scrolling.cshtml" />
+    <Content Include="Views\FocusingAndSelection\Selection.cshtml" />
+    <Content Include="Views\FocusingAndSelection\SelectionPartial.cshtml" />
+    <Content Include="Views\DataBindingAndSummaries\CustomBinding.cshtml" />
+    <Content Include="Views\DataBindingAndSummaries\CustomBindingPartial.cshtml" />
+    <Content Include="Views\DataBindingAndSummaries\TotalSummary.cshtml" />
+    <Content Include="Views\DataBindingAndSummaries\TotalSummaryPartial.cshtml" />
+    <Content Include="Views\AppearanceCustomization\ConditionalFormatting.cshtml" />
+    <Content Include="Views\AppearanceCustomization\ConditionalFormattingPartial.cshtml" />
+    <Content Include="Views\Exporting\Export.cshtml" />
+    <Content Include="Views\Exporting\ExportPartial.cshtml" />
+    <Content Include="Views\Exporting\ExportSelected.cshtml" />
+    <Content Include="Views\Exporting\ExportSelectedPartial.cshtml" />
+    <Content Include="Views\Adaptivity\Ellipsis.cshtml" />
+    <Content Include="Views\Adaptivity\EllipsisPartial.cshtml" />
+    <Content Include="Views\Adaptivity\AdaptiveLayout.cshtml" />
+    <Content Include="Views\Adaptivity\AdaptiveLayoutPage.cshtml" />
+    <Content Include="Views\Adaptivity\AdaptiveLayoutPagePartial.cshtml" />
+    <Content Include="Views\FocusingAndSelection\Focusing.cshtml" />
+    <Content Include="Views\FocusingAndSelection\FocusingPartial.cshtml" />
+    <Content Include="Views\Exporting\ExportWithFormatConditions.cshtml" />
+    <Content Include="Views\Exporting\ExportWithFormatConditionsPartial.cshtml" />
+    <Content Include="Views\Accessibility\Compliance.cshtml" />
+    <Content Include="Views\Accessibility\CompliancePartial.cshtml" />
+    <Content Include="Views\Shared\SkipRepetitiveNavigationLinks.cshtml" />
+    <Content Include="Views\Shared\AccessibilityValidatorLink.cshtml" />
+    <Content Include="Views\Shared\ThemeParametersSelectorPartial.cshtml" />
+    <Content Include="Views\Customization\Toolbar.cshtml" />
+    <Content Include="Views\Customization\ToolbarPartial.cshtml" />
+    <Content Include="Content\Fonts\OpenSans-CondBold.woff" />
+    <Content Include="Content\Fonts\overpass-semibold.woff" />
+    <Content Include="Content\Site.scss" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Views\Shared\DeviceViewer.cshtml" />
+    <Content Include="Views\SortingAndGrouping\Grouping.cshtml" />
+    <Content Include="Views\SortingAndGrouping\GroupingPartial.cshtml" />
+    <Content Include="Views\Shared\FeedbackPanel.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\NavigationPartial.cshtml" />
+    <Content Include="Views\Shared\ThemeSelectorPartial.cshtml" />
+    <Content Include="Views\Shared\FooterTextPartial.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Content\FeatureIcons\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>60461</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+  </PropertyGroup>
+</Project>

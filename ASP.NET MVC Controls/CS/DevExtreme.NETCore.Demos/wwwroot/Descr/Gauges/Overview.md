@@ -1,0 +1,2 @@
+DevExtreme ASP.NET Core Gauges is a set of interactive jQuery-powered client-side components for dashboards. DevExtreme ships circular and linear gauges. Their key features include multiple animated value indicators, shape customization, scale adjustment, theming support, and more. You can configure each component with Razor C# syntax to use them in Razor Pages.
+<!--split-->

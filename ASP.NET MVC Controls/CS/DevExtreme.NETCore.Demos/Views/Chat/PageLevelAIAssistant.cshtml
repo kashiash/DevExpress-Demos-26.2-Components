@@ -1,0 +1,324 @@
+@model DevExtreme.NETCore.Demos.ViewModels.ChatViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+
+@{
+    var azureOpenAIDeployment = Configuration["AzureOpenAI:ModelName"];
+    var azureOpenAIEndpoint = Configuration["AzureOpenAI:Endpoint"];
+    var azureOpenAIApiKey = Configuration["AzureOpenAI:ApiKey"];
+}
+
+@section ExternalDependencies {
+    <script type="module">
+        import { AzureOpenAI } from "https://esm.sh/openai@4.73.1";
+
+        const deployment = @Json.Serialize(azureOpenAIDeployment);
+        const endpoint = @Json.Serialize(azureOpenAIEndpoint);
+        const apiKey = @Json.Serialize(azureOpenAIApiKey);
+        const apiVersion = "2024-02-01";
+
+        window.aiService = new AzureOpenAI({
+            dangerouslyAllowBrowser: true,
+            deployment,
+            endpoint,
+            apiVersion,
+            apiKey,
+        });
+    </script>
+}
+
+@await Html.PartialAsync("PageLevelAIAssistantForm", Model)
+@await Html.PartialAsync("PageLevelAIAssistantGrid", Model)
+@await Html.PartialAsync("PageLevelAIAssistantChat", Model)
+
+<script>
+    DevExpress.config({
+        floatingActionButtonConfig: {
+            position: {
+                my: "right bottom",
+                at: "right bottom",
+                of: "#grid-container",
+                offset: "-16 -16",
+            },
+        },
+        editorStylingMode: "filled",
+    });
+
+    DevExpress.localization.loadMessages({
+        en: {
+            "dxChat-textareaPlaceholder": "Enter a prompt...",
+        },
+    });
+
+    const currentUserId = "@Model.CurrentUser.Id";
+
+    const SMART_PASTE_TIMEOUT_MS = 30000;
+    const MAX_USER_MESSAGE_LENGTH = 2000;
+    const FIELD_OR_VALUE_NOT_FOUND_MESSAGE =
+        "❌ No field or column exists with such a name, or the entered value is invalid. Please check the name and value and try again.";
+    const ROUTER_TARGETS = new Set(["form", "grid", "mixed", "none"]);
+    const FORM_ACTION_TYPES = new Set(["clear_field", "clear_all", "smart_paste"]);
+
+    const deployment = @Json.Serialize(azureOpenAIDeployment);
+
+    class ChatCommandError extends Error {}
+
+    function extractJson(text) {
+        const match = text.match(/\{[\s\S]*\}/);
+
+        try {
+            return JSON.parse(match[0]);
+        } catch {
+            throw new ChatCommandError(
+                "❌ I received an unexpected response from the AI service. Please rephrase your request and try again.",
+            );
+        }
+    }
+
+    function executeAiCommand(text, aiIntegration) {
+        return new Promise((resolve, reject) => {
+            aiIntegration.execute(
+                { text },
+                {
+                    onComplete: (finalResponse) => {
+                        try {
+                            resolve(extractJson(finalResponse));
+                        } catch (error) {
+                            reject(error);
+                        }
+                    },
+                    onError: reject,
+                },
+            );
+        });
+    }
+
+    async function classifyRequest(text, aiIntegration, form) {
+        if (!aiIntegration) {
+            return { target: "mixed", formAction: null };
+        }
+
+        const prompt = `
+            Decide which UI area should handle the user's request.
+            Return STRICT JSON only, without markdown fences.
+            Format: {"target": "form" | "grid" | "mixed" | "none", "formAction": <see below> | null, "reason": "short explanation" }
+            Rules:
+            - Use 'form' for profile/customer form updates, field clearing, or smart-paste style data entry.
+            - Use 'grid' for sorting, filtering, showing/hiding columns, or other DataGrid tasks.
+            - Use 'mixed' when the request clearly asks for both a form change and a grid change together.
+            - Use 'none' when the request is unrelated to both areas.
+            If you are not confident, return mixed.
+
+            ${buildFormActionPromptSection(form)}
+
+            User request: "${text}"
+        `;
+
+        try {
+            const parsed = await executeAiCommand(prompt, aiIntegration);
+            const target = String(parsed?.target ?? "mixed")
+                .trim()
+                .toLowerCase();
+            const rawFormAction = parsed?.formAction;
+            const formAction =
+                rawFormAction && FORM_ACTION_TYPES.has(rawFormAction.type)
+                    ? rawFormAction
+                    : null;
+
+            return {
+                target: ROUTER_TARGETS.has(target) ? target : "mixed",
+                formAction,
+            };
+        } catch {
+            return { target: "mixed", formAction: null };
+        }
+    }
+
+    function formatFailures(failed) {
+        return failed.map((message) => `❌ ${message}`).join("\n");
+    }
+
+    function formatSucceeded(succeeded) {
+        return succeeded.map((message) => `✅ Done. ${message}`).join("\n");
+    }
+
+    function joinSucceededOrThrow(results, fallbackError) {
+        const succeeded = results
+            .filter((r) => r.status === "success")
+            .map((r) => r.message);
+        const failed = results
+            .filter((r) => r.status === "failure")
+            .map((r) => r.message);
+
+        if (succeeded.length === 0) {
+            throw failed.length > 0
+                ? new ChatCommandError(formatFailures(failed))
+                : (fallbackError ?? new ChatCommandError(FIELD_OR_VALUE_NOT_FOUND_MESSAGE));
+        }
+
+        return failed.length > 0
+            ? `${formatSucceeded(succeeded)}\n${formatFailures(failed)}`
+            : formatSucceeded(succeeded);
+    }
+
+    async function runCommand(text, { form, gridInstance, aiIntegration }) {
+        if (text.length > MAX_USER_MESSAGE_LENGTH) {
+            return Promise.reject(
+                new ChatCommandError(
+                    "❌ This message is too long for me to process. Please shorten it and try again.",
+                ),
+            );
+        }
+
+        const { target, formAction } = await classifyRequest(
+            text,
+            aiIntegration,
+            form,
+        );
+
+        if (target === "none") {
+            throw new ChatCommandError(
+                "❌ This request doesn't appear to be related to Form or DataGrid. Please try rephrasing it.",
+            );
+        }
+
+        if (target === "form") {
+            const { results: formResults, error: formError } =
+                await buildFormResultsPromise(form, formAction, text);
+
+            return joinSucceededOrThrow(formResults, formError);
+        }
+
+        if (target === "grid") {
+            gridInstance?.beginCustomLoading("");
+
+            const { results: gridResults, error: gridError } =
+                await buildGridResultsPromise(gridInstance, aiIntegration, text);
+
+            return joinSucceededOrThrow(gridResults, gridError);
+        }
+
+        const [
+            { results: formResults, error: formError },
+            { results: gridResults, error: gridError },
+        ] = await Promise.all([
+            buildFormResultsPromise(form, formAction, text),
+            buildGridResultsPromise(gridInstance, aiIntegration, text),
+        ]);
+
+        if (gridError) {
+            console.warn(
+                "DataGrid AI request failed, but the Form request may have succeeded:",
+                gridError,
+            );
+        }
+
+        if (formError) {
+            console.warn(
+                "Form AI request failed, but the DataGrid request may have succeeded:",
+                formError,
+            );
+        }
+
+        return joinSucceededOrThrow(
+            [...formResults, ...gridResults],
+            gridError ?? formError,
+        );
+    }
+
+    function reportAiResult(promise, pushMessage) {
+        return promise
+            .then((message) => {
+                pushMessage({
+                    author: { id: "ai", name: "AI Assistant" },
+                    text: message,
+                });
+            })
+            .catch((error) => {
+                const text =
+                    error instanceof ChatCommandError
+                        ? error.message
+                        : "❌ I couldn't reach the AI service. Please check your connection and try again.";
+
+                pushMessage({
+                    author: { id: "ai", name: "AI Assistant" },
+                    text,
+                });
+            });
+    }
+
+    function routeMessage(
+        text,
+        { form, gridInstance, aiIntegration, pushMessage },
+    ) {
+        return reportAiResult(
+            runCommand(text, { form, gridInstance, aiIntegration }),
+            pushMessage,
+        );
+    }
+
+    async function getAIResponse(messages, signal) {
+        const params = {
+            messages,
+            model: deployment,
+            max_completion_tokens: 1000,
+            temperature: 0,
+        };
+
+        const response = await window.aiService.chat.completions.create(params, {
+            signal,
+        });
+
+        return response.choices[0].message?.content;
+    }
+
+    async function getAIResponseRecursive(messages, signal) {
+        return getAIResponse(messages, signal).catch(async (error) => {
+            if (!error.message.includes("Connection error")) {
+                throw error;
+            }
+
+            DevExpress.ui.notify({
+                message: "Our demo AI service reached a temporary request limit. Retrying in 30 seconds.",
+                width: "auto",
+                type: "error",
+                displayTime: 5000,
+            });
+
+            await new Promise((resolve) => setTimeout(resolve, 30000));
+
+            return getAIResponseRecursive(messages, signal);
+        });
+    }
+
+    const aiIntegration = new DevExpress.aiIntegration.AIIntegration({
+        sendRequest({ prompt, data }) {
+            const isValidRequest = JSON.stringify(prompt.user).length < 20000;
+            if (!isValidRequest) {
+                return {
+                    promise: Promise.reject(new ChatCommandError("❌ This message is too long for me to process. Please shorten it and try again.")),
+                    abort: () => {},
+                };
+            }
+            const controller = new AbortController();
+            const signal = controller.signal;
+
+            const isSmartPasteRequest = Array.isArray(data?.fields);
+            const system = isSmartPasteRequest
+                ? `${prompt.system ?? ""} IMPORTANT: reply on a SINGLE line with no line breaks of any kind - use ';;;' as the only separator between fields.`
+                : prompt.system ?? "";
+
+            const aiPrompt = [
+                { role: "system", content: system },
+                { role: "user", content: prompt.user },
+            ];
+            const promise = getAIResponseRecursive(aiPrompt, signal);
+
+            return {
+                promise,
+                abort: () => {
+                    controller.abort();
+                },
+            };
+        },
+    });
+</script>

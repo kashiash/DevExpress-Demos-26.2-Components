@@ -1,0 +1,6 @@
+﻿@(Html.DevExtreme().DataGrid()
+    .ID("gridContainer")
+    .DataSource(d => d.Mvc().Controller("DataGridColumns").LoadAction("Get").Key("OrderNumber"))
+    .ShowBorders(true)
+    .Pager(p => p.Visible(true))
+)

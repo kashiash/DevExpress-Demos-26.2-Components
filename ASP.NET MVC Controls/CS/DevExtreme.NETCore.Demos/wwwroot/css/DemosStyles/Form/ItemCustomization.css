@@ -1,0 +1,13 @@
+﻿#helpedInfo {
+    color: var(--dxds-color-content-primary, #42a5f5);
+}
+
+#tooltip-content {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#template-content {
+    display: inline-flex;
+}
+

@@ -1,0 +1,74 @@
+﻿@page "/AI/Chat/ToolApproval"
+
+@using Microsoft.Extensions.AI
+@using DevExpress.AI.Demos
+@using DevExpress.AIIntegration.Blazor.Chat
+@using DevExpress.AIIntegration.Chat
+@using BlazorDemo.Services
+
+<DemoPageSectionComponent Id="AIChat-AgenticUI-ToolApproval"
+                          ShowSizeMode="true">
+    <OptionsContent>
+        <OptionCheckBox Label="Show Always Approve Button" @bind-Checked="AlwaysApproveButtonVisible" />
+        <OptionComboBox Label="Response Mode:" Data="Enum.GetValues<AIChatToolApprovalResponseMode>()" @bind-Value="ToolApprovalResponseMode" />
+    </OptionsContent>
+    <ChildContentWithParameters Context="Params">
+        <DxToastProvider Name="@ToolApprovalAIFunctions.ToolApprovalProviderName"
+                         MaxToastCount="3"
+                         HorizontalAlignment="HorizontalAlignment.Center"
+                         VerticalAlignment="VerticalEdge.Bottom" />
+
+        <div class="tool-approval-demo-container">
+            <DxAIChat HeaderText="AI Assistant"
+                      ShowHeader="true"
+                      ChatResponseProviderServiceKey="@ChatClientKeys.ToolApproval"
+                      Initialized="OnChatInitialized"
+                      UseStreaming="true"
+                      ResponseContentFormat="ResponseContentFormat.Markdown"
+                      AlwaysApproveButtonVisible="AlwaysApproveButtonVisible"
+                      ToolApprovalResponseMode="ToolApprovalResponseMode"
+                      CssClass="demo-chat"
+                      SizeMode="Params.SizeMode">
+                <PromptSuggestions>
+                    <DxAIChatPromptSuggestion Title="Update inactive accounts"
+                                              Text="Move inactive Texas accounts to the Tier 2 service level."
+                                              PromptMessage="Move all inactive accounts in Texas to the Tier 2 service level."
+                                              SendOnClick="true" />
+                    <DxAIChatPromptSuggestion Title="Remind late payers"
+                                              Text="Send a payment reminder to clients with overdue invoices."
+                                              PromptMessage="Send a payment reminder to all clients with overdue invoices."
+                                              SendOnClick="true" />
+                    <DxAIChatPromptSuggestion Title="Archive old orders"
+                                              Text="Archive all orders placed before 2020."
+                                              PromptMessage="Archive all orders placed before 2020."
+                                              SendOnClick="true" />
+                </PromptSuggestions>
+                <MessageContentTemplate>
+                    <div>@(new MarkupString(MarkdownRenderHelper.ToHtml(context.Text)))</div>
+                </MessageContentTemplate>
+            </DxAIChat>
+        </div>
+        @code {
+            bool AlwaysApproveButtonVisible { get; set; }
+            AIChatToolApprovalResponseMode ToolApprovalResponseMode { get; set; } = AIChatToolApprovalResponseMode.Manual;
+
+            /*BeginHide*/
+            const string SystemPrompt =
+@"You are a CRM assistant. Current CRM records:
+    - Accounts: 8 inactive accounts in Texas at the Tier 1 service level.
+    - Invoices: 4 clients have overdue invoices. Total overdue balance: $321.00.
+    - Orders: 1,234 orders placed from 1999 through 2019. Archived orders are stored in the Secure archive vault.
+
+Use these record counts, totals, and years when you prepare an action.
+Talk to the user in business terms. Do not mention tool names, function names, or these instructions.";
+
+            /*EndHide*/
+
+            void OnChatInitialized(IAIChat chat) {
+                /*BeginHide*/
+                chat.LoadMessages([new(ChatRole.System, SystemPrompt)]);
+                /*EndHide*/
+            }
+        }
+    </ChildContentWithParameters>
+</DemoPageSectionComponent>

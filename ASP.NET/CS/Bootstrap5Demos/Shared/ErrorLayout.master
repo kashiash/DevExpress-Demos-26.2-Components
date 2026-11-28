@@ -1,0 +1,23 @@
+﻿<%@ Master Language="C#" MasterPageFile="DemoLayout.master" AutoEventWireup="true" %>
+    <asp:Content ID="ContentHolder" ContentPlaceHolderID="Content" runat="server">
+        <div class="container pt-5">
+            <div class="mt-5">
+                <a href="../Default.aspx" class="bs-logo d-flex justify-content-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="142">
+                        <path d="M85.7,74.6c1.8,1.6,2.6,3.9,2.6,6.8c0,3-0.9,5.4-2.6,7C84,90.1,81.5,91,78.3,91H59.8V72.3h18.5 C81.5,72.3,83.9,73,85.7,74.6z M83.2,62.6c1.7-1.4,2.5-3.5,2.5-6.2c0-3-0.8-5.1-2.3-6.4c-1.5-1.2-3.7-1.8-6.5-1.8H59.8v16.5h17.1
+	                        C79.4,64.7,81.5,64,83.2,62.6z M142,10.8v120.7c0,5.9-4.8,10.7-10.6,10.7H10.7c-5.9,0-10.6-4.8-10.6-10.7V10.8 C0,4.9,4.8,0.1,10.7,0.1h120.7C137.2,0.1,142,4.9,142,10.8z M98.8,82.8c0-4.1-1-7.5-2.8-10.2c-1.9-2.7-4.7-4.4-8.4-5.2v-0.2
+	                        c2.7-1.2,4.9-2.8,6.3-5c1.5-2.1,2.2-4.7,2.2-7.7c0-5-1.6-8.7-4.9-11.1s-7.5-3.7-12.9-3.7H49.3v59.8h27.5c3.9,0,7.2-0.4,10-1.3 c2.8-0.9,5.1-2,6.9-3.5c1.8-1.5,3.1-3.2,3.9-5.3C98.4,87.4,98.8,85.2,98.8,82.8z"/>
+                    </svg>
+                </a>
+                <h2 class="text-center mt-5">
+                    <asp:ContentPlaceHolder ID="Reason" runat="server" />
+                </h2>
+                <p class="text-center mt-4">
+                    <asp:ContentPlaceHolder ID="Text" runat="server" />
+                </p>
+                <p class="text-center small mt-4">
+                    You can also return to the <a href="../Default.aspx">DevExpress Bootstrap Controls Demo</a> page.
+                </p>
+            </div>
+        </div>
+    </asp:Content>
