@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przepływ AI — MainDemo EF Core</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#080d18;color:#e8edf7}
+*{box-sizing:border-box}body{margin:0;padding:26px;background:radial-gradient(ellipse at 50% 0,#18253a 0,#080d18 68%)}
+main{max-width:1680px;margin:auto}h1{font-size:28px;margin:0 0 7px;letter-spacing:-.03em}.intro{color:#9ba9bf;margin:0 0 22px;font-size:15px}
+svg{display:block;width:100%;height:auto;background:linear-gradient(145deg,#0e1727,#09111e 70%);border:1px solid #26354a;border-radius:16px;box-shadow:0 18px 65px #0008}
+.title{font-size:19px;font-weight:700;fill:#e8edf7}.sub{font-size:12px;fill:#91a2bb}.small{font-size:11px;fill:#9daec4}.body{font-size:14px;fill:#d6e1f0}.caption{font-size:13px;fill:#b6c5da}.box{fill:#111e30;stroke:#3c526e;stroke-width:1.5}.box.app{stroke:#35c9d8}.box.gateway{stroke:#e7ab48}.box.pii{stroke:#f07b9a}.box.model{stroke:#a889f5}.box.tools{stroke:#36c99b}.box.trace{stroke:#53a6ff}.box.audit{stroke:#bd8aff}
+.pill{fill:#19283c;stroke:#344963;stroke-width:1}.flow{fill:none;stroke-width:2.5;stroke-linecap:round}.request{stroke:#43d6bd}.reply{stroke:#a9bad4}.privacy{stroke:#f07b9a;stroke-dasharray:7 7}.telemetry{stroke:#55a5ff;stroke-dasharray:5 8}.tool{stroke:#45d2a4}.mutate{stroke:#f07b9a;stroke-dasharray:7 7}.logline{stroke:#bd8aff;stroke-dasharray:5 8}
+.pulse{fill:currentColor;filter:drop-shadow(0 0 7px currentColor)}.p1{color:#43d6bd}.p2{color:#f07b9a}.p3{color:#8e77ef}.p4{color:#55a5ff}.p5{color:#45d2a4}.flow-line{stroke-dasharray:8 9;animation:flow 1.15s linear infinite}.delayed{animation-delay:.34s}.slow{animation-duration:1.8s}
+.router-dot{fill:#f7c36c;filter:drop-shadow(0 0 5px #f7c36c);animation:router 2.2s ease-in-out infinite}.router-dot.d2{animation-delay:.7s}.router-dot.d3{animation-delay:1.4s}
+.node-glow{animation:glow 2.8s ease-in-out infinite alternate}.node-glow.delay{animation-delay:1s}.node-glow.delay2{animation-delay:2s}
+@keyframes flow{to{stroke-dashoffset:-34}}@keyframes router{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}@keyframes glow{from{filter:drop-shadow(0 0 0 #0000)}to{filter:drop-shadow(0 0 12px #4cccb855)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body><main>
+<h1>Przepływ AI w MainDemo</h1>
+<p class="intro">Od pytania użytkownika przez routing i ochronę danych do modelu, narzędzi XAF i śladów działania.</p>
+<svg viewBox="0 0 1600 980" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+<title id="title">Przepływ AI w MainDemo EF Core</title><desc id="desc">Animowana sekwencja pokazuje aplikację, wewnętrzny routing bramki modeli, opcjonalną anonimizację, model dostawcy, narzędzia XAF oraz ślady OpenTelemetry.</desc>
+<defs>
+ <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#43d6bd"/></marker>
+ <marker id="arr-gray" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#a9bad4"/></marker>
+ <marker id="arr-pink" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#f07b9a"/></marker>
+ <marker id="arr-blue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#55a5ff"/></marker>
+</defs>
+<rect x="20" y="20" width="1560" height="940" rx="18" fill="none" stroke="#1c2a3d"/>
+<!-- participants -->
+<g><rect class="box" x="55" y="76" width="180" height="108" rx="14"/><text class="title" x="145" y="119" text-anchor="middle">Użytkownik</text><text class="sub" x="145" y="146" text-anchor="middle">pytanie · akceptacja</text></g>
+<g class="node-glow"><rect class="box app" x="270" y="76" width="230" height="108" rx="14"/><text class="title" x="385" y="116" text-anchor="middle">MainDemo · XAF</text><text class="sub" x="385" y="142" text-anchor="middle">guardrails · preflight · UI</text><text class="sub" x="385" y="162" text-anchor="middle">buforowana odpowiedź · postęp narzędzi</text></g>
+<g><rect class="box gateway" x="540" y="76" width="340" height="108" rx="14"/><text class="title" x="710" y="107" text-anchor="middle">LiteLLM · routing</text>
+ <rect class="pill" x="557" y="124" width="90" height="39" rx="8"/><text class="small" x="602" y="148" text-anchor="middle">klucz · limity</text>
+ <rect class="pill" x="660" y="124" width="94" height="39" rx="8"/><text class="small" x="707" y="148" text-anchor="middle">alias · router</text>
+ <rect class="pill" x="767" y="124" width="96" height="39" rx="8"/><text class="small" x="815" y="148" text-anchor="middle">retry · fallback</text>
+ <circle class="router-dot" cx="648" cy="143" r="4"/><circle class="router-dot d2" cx="756" cy="143" r="4"/><circle class="router-dot d3" cx="865" cy="143" r="4"/></g>
+<g class="node-glow delay"><rect class="box pii" x="925" y="76" width="210" height="108" rx="14"/><text class="title" x="1030" y="111" text-anchor="middle">Ochrona PII</text><text class="sub" x="1030" y="138" text-anchor="middle">analiza · anonimizacja</text><text class="sub" x="1030" y="158" text-anchor="middle">usługa konfigurowana</text></g>
+<g class="node-glow delay2"><rect class="box model" x="1180" y="76" width="205" height="108" rx="14"/><text class="title" x="1282" y="112" text-anchor="middle">Model dostawcy</text><text class="sub" x="1282" y="139" text-anchor="middle">wybrany przez alias</text><text class="sub" x="1282" y="159" text-anchor="middle">szczegóły poza aplikacją</text></g>
+<g><rect class="box tools" x="1415" y="76" width="150" height="108" rx="14"/><text class="title" x="1490" y="112" text-anchor="middle">Narzędzia</text><text class="sub" x="1490" y="139" text-anchor="middle">XAF</text><text class="sub" x="1490" y="159" text-anchor="middle">odczyt / mutacja</text></g>
+<!-- lifelines -->
+<g stroke="#34455e" stroke-dasharray="3 8"><path d="M145 188V830"/><path d="M385 188V830"/><path d="M710 188V830"/><path d="M1030 188V830"/><path d="M1282 188V830"/><path d="M1490 188V830"/></g>
+<!-- sequence -->
+<g>
+ <path class="flow request flow-line" d="M145 250H385" marker-end="url(#arr)"/><text class="caption" x="265" y="239" text-anchor="middle">1 · pytanie</text><circle class="pulse p1" r="7"><animateMotion dur="2.2s" repeatCount="indefinite" path="M145 250H385"/></circle>
+ <path class="flow request flow-line" d="M385 305H710" marker-end="url(#arr)"/><text class="caption" x="548" y="294" text-anchor="middle">2 · prompt + alias funkcjonalny</text><circle class="pulse p1" r="7"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite" path="M385 305H710"/></circle>
+ <path class="flow privacy flow-line" d="M710 360H1030" marker-end="url(#arr-pink)"/><text class="caption" x="870" y="349" text-anchor="middle">3 · analiza i anonimizacja (jeśli włączona)</text><circle class="pulse p2" r="7"><animateMotion dur="2.1s" begin=".8s" repeatCount="indefinite" path="M710 360H1030"/></circle>
+ <path class="flow privacy flow-line" d="M1030 405H710" marker-end="url(#arr-pink)"/><text class="caption" x="870" y="394" text-anchor="middle">4 · bezpieczny prompt</text><circle class="pulse p2" r="7"><animateMotion dur="2s" begin="1.1s" repeatCount="indefinite" path="M1030 405H710"/></circle>
+ <path class="flow request flow-line" d="M710 460H1282" marker-end="url(#arr)"/><text class="caption" x="996" y="449" text-anchor="middle">5 · router wybiera model za aliasem</text><circle class="pulse p1" r="7"><animateMotion dur="2.7s" begin="1.4s" repeatCount="indefinite" path="M710 460H1282"/></circle>
+ <path class="flow reply flow-line" d="M1282 515H710" marker-end="url(#arr-gray)"/><text class="caption" x="996" y="504" text-anchor="middle">6 · tokeny odpowiedzi / wywołanie funkcji</text><circle class="pulse p3" r="7"><animateMotion dur="2.6s" begin="1.7s" repeatCount="indefinite" path="M1282 515H710"/></circle>
+ <path class="flow request flow-line" d="M710 570H385" marker-end="url(#arr)"/><text class="caption" x="548" y="559" text-anchor="middle">7 · odpowiedź do UI (tokeny dziś buforowane)</text><circle class="pulse p1" r="7"><animateMotion dur="2.4s" begin="2s" repeatCount="indefinite" path="M710 570H385"/></circle>
+ <path class="flow mutate flow-line" d="M385 625H145" marker-end="url(#arr-pink)"/><text class="caption" x="265" y="614" text-anchor="middle">8 · podgląd mutacji</text><circle class="pulse p2" r="7"><animateMotion dur="2.1s" begin="2.3s" repeatCount="indefinite" path="M385 625H145"/></circle>
+ <path class="flow reply flow-line" d="M145 670H385" marker-end="url(#arr-gray)"/><text class="caption" x="265" y="659" text-anchor="middle">9 · jednorazowa akceptacja</text><circle class="pulse p3" r="7"><animateMotion dur="2.1s" begin="2.6s" repeatCount="indefinite" path="M145 670H385"/></circle>
+ <path class="flow tool flow-line" d="M385 725H1490" marker-end="url(#arr)"/><text class="caption" x="940" y="714" text-anchor="middle">10 · FunctionInvoker po preflight</text><circle class="pulse p5" r="7"><animateMotion dur="2.9s" begin="2.9s" repeatCount="indefinite" path="M385 725H1490"/></circle>
+ <path class="flow reply flow-line" d="M1490 770H385" marker-end="url(#arr-gray)"/><text class="caption" x="940" y="759" text-anchor="middle">11 · wynik narzędzia → bariera → podsumowanie</text><circle class="pulse p3" r="7"><animateMotion dur="2.9s" begin="3.2s" repeatCount="indefinite" path="M1490 770H385"/></circle>
+ <path class="flow request flow-line" d="M385 815H710" marker-end="url(#arr)"/><text class="caption" x="548" y="804" text-anchor="middle">12 · kontynuacja rozmowy</text><circle class="pulse p1" r="7"><animateMotion dur="2.3s" begin="3.5s" repeatCount="indefinite" path="M385 815H710"/></circle>
+</g>
+<!-- telemetry -->
+<path class="flow telemetry flow-line slow" d="M385 850V900H710" marker-end="url(#arr-blue)"/><path class="flow telemetry flow-line slow" d="M710 850V900H1065" marker-end="url(#arr-blue)"/>
+<rect class="box trace" x="710" y="870" width="430" height="65" rx="12"/><text class="body" x="925" y="898" text-anchor="middle">OpenTelemetry → odbiornik śladów</text><text class="small" x="925" y="919" text-anchor="middle">traceparent · spany aplikacji / gateway</text>
+<rect class="box audit" x="65" y="870" width="555" height="65" rx="12"/><text class="body" x="342" y="898" text-anchor="middle">Logi operacyjne i audyt aplikacji — osobne warstwy</text><text class="small" x="342" y="919" text-anchor="middle">koszt / status / alias · wykonanie narzędzia · treść zależna od konfiguracji</text>
+<text class="small" x="1190" y="900">Model i usługi są wybierane przez konfigurację</text><text class="small" x="1190" y="921">Diagram pokazuje role, bez nazw ani adresów środowiska.</text>
+</svg>
+<p class="intro" style="margin:14px 0 0">Uwaga: diagram pokazuje opcjonalną usługę anonimizacji jako element środowiska. W kodzie aplikacji widoczne są obecnie guardrails po stronie klienta; połączenie z usługą zewnętrzną należy potwierdzić w konfiguracji środowiska.</p>
+</main></body></html>
